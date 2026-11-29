@@ -160,6 +160,7 @@ export type FupaMatch = {
   homeGoal: number | null;
   awayGoal: number | null;
   tickerType: string | null;
+  flags?: string[] | null;
   round?: { number?: number };
   competition?: { middleName?: string; shortName?: string };
 };
@@ -864,6 +865,10 @@ function isSpielfreiTeam(t: FupaMatch["homeTeam"]): boolean {
     re.test(t?.name?.middle ?? "") ||
     re.test(t?.name?.short ?? "")
   );
+}
+
+export function isFupaMatchCancelled(match: FupaMatch | null): boolean {
+  return match?.flags?.includes("cancelled") ?? false;
 }
 
 export function isSpielfreiMatch(m: FupaMatch): boolean {

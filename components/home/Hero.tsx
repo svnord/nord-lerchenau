@@ -11,6 +11,7 @@ import {
   fupaMatchUrl,
   getFupaStandingForTeam,
   getFupaUpcoming,
+  isFupaMatchCancelled,
   isOurClub,
   isOurTeam,
   pickNext,
@@ -96,6 +97,7 @@ export async function Hero({ hero, slides }: Props) {
 
   const usingFallback = !herrenMatch && Boolean(fallbackEntry);
   const nextMatch = herrenMatch ?? fallbackEntry?.fupa ?? null;
+  const cancelled = isFupaMatchCancelled(nextMatch);
   const matchSlug = usingFallback
     ? (fallbackEntry?.team.fupaSlug ?? herrenSlug)
     : herrenSlug;
@@ -124,7 +126,9 @@ export async function Hero({ hero, slides }: Props) {
     nextMatch?.competition?.shortName ??
     nextMatch?.competition?.middleName ??
     (usingFallback ? "Jugend-Liga" : "Landesliga");
-  const matchDayBadge = kickoffDate ? formatKickoff(kickoffDate) : "";
+  const matchDayBadge =
+    kickoffDate &&
+    (cancelled ? formatShortDate(kickoffDate) : formatKickoff(kickoffDate));
   const matchDateLine = kickoffDate
     ? usingFallback && teamLabel
       ? `${teamLabel} · ${formatShortDate(kickoffDate)} · ${venueLabel}`
@@ -257,11 +261,13 @@ export async function Hero({ hero, slides }: Props) {
                     className="size-1.5 rounded-full bg-nord-red"
                     style={{ animation: "live-pulse 1.8s infinite" }}
                   />
-                  {usingFallback
-                    ? `Herren spielfrei · ${teamLabel ?? "Jugend"} am Ball`
-                    : isHome
-                      ? "Heimspieltag · Eschengarten"
-                      : "Auswärts · Ligaspiel"}
+                  {cancelled
+                    ? "Spiel abgesagt"
+                    : usingFallback
+                      ? `Herren spielfrei · ${teamLabel ?? "Jugend"} am Ball`
+                      : isHome
+                        ? "Heimspieltag · Eschengarten"
+                        : "Auswärts · Ligaspiel"}
                 </span>
                 {matchDayBadge ? (
                   <span className="font-mono text-[11px] text-white/60">
@@ -338,7 +344,7 @@ export async function Hero({ hero, slides }: Props) {
 
         {/* RIGHT — 3D tilt / shine match card */}
         <HeroMatchCard
-          nextMatch={nextMatch}
+          cancelled={cancelled}
           opponent={opponent}
           opponentCrest={opponentCrest}
           kickoffTime={kickoffTime}

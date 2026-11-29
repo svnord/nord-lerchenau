@@ -10,6 +10,7 @@ import {
 } from "@/lib/cms";
 import {
   getFupaUpcoming,
+  isFupaMatchCancelled,
   isOurTeam,
   pickUpcoming,
   resolveLiveFupaSlug,
@@ -29,7 +30,7 @@ type FixtureRow = {
   md: string;
   home: string;
   away: string;
-  time: string;
+  time: string | null;
   date: string;
   venue: string;
   featured?: boolean;
@@ -110,6 +111,7 @@ function fupaMatchToRow(
   ourSlug: string,
   teamLabel?: string,
 ): FixtureRow {
+  const cancelled = isFupaMatchCancelled(m);
   const isHome = isOurTeam(m.homeTeam, ourSlug);
   const kickoff = new Date(m.kickoff);
   const timeStr = kickoff.toLocaleTimeString("de-DE", {
@@ -132,10 +134,10 @@ function fupaMatchToRow(
     md: m.round?.number ? `${m.round.number}. Spieltag` : "",
     home: isHome ? "SV N Lerchenau" : m.homeTeam.name.middle,
     away: isHome ? m.awayTeam.name.middle : "SV N Lerchenau",
-    time: timeStr,
+    time: cancelled ? null : timeStr,
     date: dateStr,
     venue: isHome ? "Eschengarten" : "auswärts",
-    featured: isHome,
+    featured: isHome && !cancelled,
     teamLabel,
   };
 }
@@ -292,12 +294,20 @@ export async function MatchdayBlock() {
                     }`}
                   >
                     <div className="text-center">
-                      <div className="font-display text-[22px] font-black leading-none text-nord-navy sm:text-[26px]">
-                        {f.time}
-                      </div>
-                      <div className="mt-1 font-mono text-[10px] tracking-[0.12em] text-nord-muted">
-                        {showRowDate ? f.date.split(" ·")[0] : "Uhr"}
-                      </div>
+                      {f.time === null ? (
+                        <span className="font-display text-xs font-bold text-nord-red">
+                          Abgesagt
+                        </span>
+                      ) : (
+                        <div className="font-display text-[22px] font-black leading-none text-nord-navy sm:text-[26px]">
+                          {f.time}
+                        </div>
+                      )}
+                      {(showRowDate || f.time !== null) && (
+                        <div className="mt-1 font-mono text-[10px] tracking-[0.12em] text-nord-muted">
+                          {showRowDate ? f.date.split(" ·")[0] : "Uhr"}
+                        </div>
+                      )}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">

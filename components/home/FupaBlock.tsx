@@ -9,6 +9,7 @@ import {
   getFupaPlayerStats,
   getFupaTeam,
   getFupaUpcoming,
+  isFupaMatchCancelled,
   isOurTeam,
   matchForm,
   pickNext,
@@ -177,7 +178,9 @@ function NextMatchCard({
               vs {opp.name.full}
             </div>
             <div className="mt-1 font-mono text-xs text-nord-gold">
-              {formatKickoff(kickoff)} · Anstoß
+              {isFupaMatchCancelled(match)
+                ? `${formatShortDate(kickoff)} · Abgesagt`
+                : `${formatKickoff(kickoff)} · Anstoß`}
             </div>
           </div>
         </div>
@@ -203,6 +206,7 @@ function NextMatchCard({
                     </span>
                     <span className="shrink-0 font-mono text-[11px] text-white/60">
                       {formatShortDate(new Date(m.kickoff))}
+                      {isFupaMatchCancelled(m) && " · Abgesagt"}
                     </span>
                   </li>
                 );
