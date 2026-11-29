@@ -300,48 +300,45 @@ export function LegalToc({ sections }: { sections: LegalSection[] }) {
 
 export function LegalSections({ sections }: { sections: LegalSection[] }) {
   return (
-    <>
-      <LegalToc sections={sections} />
-      <div className="space-y-6">
-        {sections.map((s) => (
-          <section
-            key={s.id}
-            id={s.id}
-            className="scroll-mt-24 border-b border-nord-line pb-6"
-          >
-            <header className="flex items-start gap-3">
-              <div className="mt-1 shrink-0 text-nord-gold-ink">
-                <Icon name={s.icon} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
-                    § {s.num}
-                  </span>
-                  {s.intro ? (
-                    <span className="hidden truncate text-[11px] text-nord-muted sm:inline">
-                      · {s.intro}
-                    </span>
-                  ) : null}
-                </div>
-                <h2 className="mt-1 font-display text-[20px] font-black tracking-tight text-nord-ink md:text-[24px]">
-                  {s.title}
-                </h2>
-              </div>
-              <a
-                href={`#${s.id}`}
-                className="hidden shrink-0 items-center gap-1 self-center px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted hover:text-nord-navy hover:underline md:inline-flex"
-                aria-label={`Direktlink zu Abschnitt ${s.num}`}
-              >
-                #
-              </a>
-            </header>
-            <div className="mt-4">
-              {s.blocks.map((b, i) => renderBlock(b, i))}
+    <div className="space-y-6">
+      {sections.map((s) => (
+        <section
+          key={s.id}
+          id={s.id}
+          className="scroll-mt-24 border-b border-nord-line pb-6"
+        >
+          <header className="flex items-start gap-3">
+            <div className="mt-1 shrink-0 text-nord-gold-ink">
+              <Icon name={s.icon} />
             </div>
-          </section>
-        ))}
-      </div>
-    </>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline gap-2">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+                  § {s.num}
+                </span>
+                {s.intro ? (
+                  <span className="hidden truncate text-[11px] text-nord-muted sm:inline">
+                    · {s.intro}
+                  </span>
+                ) : null}
+              </div>
+              <h2 className="mt-1 font-display text-[20px] font-black tracking-tight text-nord-ink md:text-[24px]">
+                {s.title}
+              </h2>
+            </div>
+            <a
+              href={`#${s.id}`}
+              className="hidden shrink-0 items-center gap-1 self-center px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted hover:text-nord-navy hover:underline md:inline-flex"
+              aria-label={`Direktlink zu Abschnitt ${s.num}`}
+            >
+              #
+            </a>
+          </header>
+          <div className="mt-4">
+            {s.blocks.map((b, i) => renderBlock(b, i))}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }
