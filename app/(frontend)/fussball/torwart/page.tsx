@@ -55,10 +55,10 @@ const TOPICS = [
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-nord-line py-10 first:border-t-0 md:py-12">
-      <h2 className="font-display text-[26px] font-black leading-tight tracking-tight text-nord-ink md:text-[32px]">
+      <h2 className="font-display text-heading font-black leading-tight tracking-tight text-nord-ink">
         {title}
       </h2>
-      <div className="mt-5 max-w-3xl space-y-4 text-[16px] leading-relaxed text-nord-muted">
+      <div className="mt-5 max-w-3xl space-y-4 text-body leading-relaxed text-nord-muted">
         {children}
       </div>
     </section>
@@ -69,7 +69,7 @@ function Int({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
       href={href}
-      className="font-semibold text-nord-navy underline-offset-2 transition hover:text-nord-gold hover:underline"
+      className="font-semibold text-nord-navy underline underline-offset-2 transition hover:text-nord-gold"
     >
       {children}
     </Link>
@@ -86,13 +86,13 @@ export default function TorwartPage() {
       />
 
       <div className="mx-auto max-w-6xl px-6 py-8 md:px-8 md:py-12">
-        <dl className="grid gap-px overflow-hidden rounded-2xl border border-nord-line bg-nord-line md:grid-cols-3">
+        <dl className="grid gap-x-8 border-y border-nord-line md:grid-cols-3">
           {FACTS.map((f) => (
-            <div key={f.title} className="bg-white p-6">
-              <dt className="font-display text-[22px] font-black text-nord-ink">
+            <div key={f.title} className="py-4">
+              <dt className="font-display text-heading font-black text-nord-ink">
                 {f.title}
               </dt>
-              <dd className="mt-1.5 text-[14.5px] leading-relaxed text-nord-muted">
+              <dd className="mt-1.5 text-body leading-relaxed text-nord-muted">
                 {f.text}
               </dd>
             </div>
@@ -115,13 +115,13 @@ export default function TorwartPage() {
         </Section>
 
         <Section title="Was Torhüter bei uns lernen">
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-nord-line bg-nord-line md:grid-cols-2">
+          <ul className="grid gap-x-8 md:grid-cols-2">
             {TOPICS.map((t) => (
-              <li key={t.title} className="bg-white p-5">
-                <div className="font-display text-[17px] font-extrabold text-nord-ink">
+              <li key={t.title} className="border-t border-nord-line py-4">
+                <div className="font-display text-body font-extrabold text-nord-ink">
                   {t.title}
                 </div>
-                <p className="mt-1 text-[14.5px] leading-relaxed">{t.text}</p>
+                <p className="mt-1 text-body leading-relaxed">{t.text}</p>
               </li>
             ))}
           </ul>
