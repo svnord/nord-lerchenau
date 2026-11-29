@@ -272,6 +272,10 @@ function renderBlock(block: LegalBlock, idx: number): ReactNode {
   }
 }
 
+export function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
+  return <div className="mt-4">{blocks.map(renderBlock)}</div>;
+}
+
 export function LegalToc({ sections }: { sections: LegalSection[] }) {
   return (
     <nav
@@ -334,9 +338,7 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
               #
             </a>
           </header>
-          <div className="mt-4">
-            {s.blocks.map((b, i) => renderBlock(b, i))}
-          </div>
+          <LegalBlocks blocks={s.blocks} />
         </section>
       ))}
     </div>
