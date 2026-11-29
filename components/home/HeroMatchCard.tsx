@@ -5,10 +5,10 @@ import gsap from "gsap";
 import { useEffect, useRef } from "react";
 
 import { ClubLogo } from "@/components/ClubLogo";
-import type { FupaMatch, FupaTeamRef } from "@/lib/fupa";
+import type { FupaTeamRef } from "@/lib/fupa";
 
 type Props = {
-  nextMatch: FupaMatch | null;
+  cancelled: boolean;
   opponent: FupaTeamRef | null;
   opponentCrest: string | null;
   kickoffTime: string;
@@ -22,7 +22,7 @@ const TILT_MAX_Y = 10;
 const INNER_PARALLAX = 10;
 
 export function HeroMatchCard({
-  nextMatch,
+  cancelled,
   opponent,
   opponentCrest,
   kickoffTime,
@@ -183,7 +183,7 @@ export function HeroMatchCard({
             {matchDateLine}
           </div>
 
-          {nextMatch && opponent ? (
+          {opponent ? (
             <>
               <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-4">
                 <div
@@ -233,10 +233,10 @@ export function HeroMatchCard({
               <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
                 <div style={{ transform: "translateZ(20px)" }}>
                   <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-                    Anstoß
+                    {cancelled ? "Spielstatus" : "Anstoß"}
                   </div>
                   <div className="font-display text-[28px] font-black leading-none text-nord-gold">
-                    {kickoffTime}
+                    {cancelled ? "Abgesagt" : kickoffTime}
                   </div>
                 </div>
                 {matchUrl ? (
