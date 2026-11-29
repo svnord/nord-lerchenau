@@ -18,11 +18,11 @@ export function Logo({ href = "/", variant = "light" }: Props) {
     >
       <ClubLogo size={64} priority />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[24px] font-black tracking-[-0.01em] md:text-[26px]">
+        <span className="font-display text-heading font-black tracking-[-0.01em]">
           SV NORD
         </span>
         <span
-          className={`text-[11px] font-semibold tracking-[0.22em] ${
+          className={`text-meta font-semibold tracking-[0.22em] ${
             isDark ? "text-white/60" : "text-nord-muted"
           }`}
         >

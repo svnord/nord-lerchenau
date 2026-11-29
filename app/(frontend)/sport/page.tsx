@@ -151,11 +151,11 @@ export default function SportPage() {
         lede="Sechs Abteilungen unter einem Dach: Fußball, Gymnastik, Volleyball, eSport, Schiedsrichter und Ski."
       />
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-        <div className="mb-10 rounded-2xl border border-nord-line bg-nord-paper-2 p-6 md:p-8">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+        <div className="mb-10 rounded-card border border-nord-line bg-nord-paper-2 p-6 md:p-8">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
             Qualifizierte Übungsleiter
           </div>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-nord-ink md:text-base">
+          <p className="mt-2 max-w-3xl text-body leading-relaxed text-nord-ink">
             Unsere Trainer und Übungsleiter besitzen{" "}
             <strong>Trainerlizenzen der C-Lizenz und höher</strong> und bilden
             sich kontinuierlich weiter, vom Bambini-Training bis zur Landesliga.
@@ -163,7 +163,7 @@ export default function SportPage() {
           <p className="mt-2">
             <a
               href="#trainerlizenzen"
-              className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-navy underline-offset-2 hover:underline"
+              className="font-mono text-body font-bold uppercase tracking-[0.18em] text-nord-navy underline-offset-2 hover:underline"
             >
               Liste ansehen →
             </a>
@@ -174,15 +174,13 @@ export default function SportPage() {
             <Link
               key={card.href}
               href={card.href}
-              className="group rounded-xl border border-nord-line bg-white p-8 transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group rounded-card border border-nord-line bg-white p-8 transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <h2 className="text-2xl font-bold tracking-tight text-nord-ink">
+              <h2 className="text-heading font-bold tracking-tight text-nord-ink">
                 {card.title}
               </h2>
-              <p className="mt-2 text-sm text-nord-muted md:text-base">
-                {card.desc}
-              </p>
-              <div className="mt-6 text-sm font-semibold text-nord-navy group-hover:text-nord-navy-2">
+              <p className="mt-2 text-body text-nord-muted">{card.desc}</p>
+              <div className="mt-6 text-body font-semibold text-nord-navy group-hover:text-nord-navy-2">
                 Mehr erfahren →
               </div>
             </Link>
@@ -192,14 +190,14 @@ export default function SportPage() {
         <section id="trainerlizenzen" className="mt-16 scroll-mt-28">
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 border-b border-nord-line pb-2">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 Übungsleiter mit Trainerlizenz
               </div>
-              <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 Trainerlizenzen C und B
               </h2>
             </div>
-            <div className="flex flex-wrap gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-nord-muted">
+            <div className="flex flex-wrap gap-2 font-mono text-meta font-semibold uppercase tracking-[0.14em] text-nord-muted">
               <span className="rounded-full bg-nord-paper-2 px-3 py-1 text-nord-ink">
                 {counts.total} Übungsleiter
               </span>
@@ -218,9 +216,9 @@ export default function SportPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-nord-line bg-white">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead className="bg-nord-paper-2 text-left font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-muted">
+          <div className="overflow-x-auto rounded-card border border-nord-line bg-white">
+            <table className="w-full min-w-[640px] text-body">
+              <thead className="bg-nord-paper-2 text-left font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-muted">
                 <tr>
                   <th className="w-12 px-4 py-3">Nr.</th>
                   <th className="px-4 py-3">Name</th>
@@ -235,14 +233,14 @@ export default function SportPage() {
                     key={`${t.nachname}-${t.vorname}-${t.sportart}`}
                     className="hover:bg-nord-paper-2/60"
                   >
-                    <td className="px-4 py-2 font-mono text-[11px] text-nord-muted">
+                    <td className="px-4 py-2 font-mono text-meta text-nord-muted">
                       {i + 1}
                     </td>
                     <td className="px-4 py-2 font-semibold">{t.nachname}</td>
                     <td className="px-4 py-2">{t.vorname}</td>
                     <td className="px-4 py-2">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${
+                        className={`inline-flex rounded-full px-2 py-0.5 font-mono text-meta font-bold uppercase tracking-[0.1em] ${
                           t.sportart === "Fußball"
                             ? "bg-nord-navy/10 text-nord-navy"
                             : "bg-nord-sky/30 text-nord-navy"
@@ -253,7 +251,7 @@ export default function SportPage() {
                     </td>
                     <td className="px-4 py-2">
                       <span
-                        className={`inline-flex rounded-full px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${
+                        className={`inline-flex rounded-full px-2 py-0.5 font-mono text-meta font-bold uppercase tracking-[0.1em] ${
                           t.lizenz === "B"
                             ? "bg-nord-gold/30 text-nord-ink"
                             : "bg-nord-paper-2 text-nord-ink"

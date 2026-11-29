@@ -65,17 +65,17 @@ export default async function JugendfoerderPage() {
             <RichText data={page.body as SerializedEditorState} />
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-body text-nord-muted">
             Haupttext im Admin pflegen —{" "}
             <em>Seiten → Jugendförderverein → Body</em>.
           </div>
         )}
 
-        <section className="mt-10 rounded-2xl border border-nord-line bg-white p-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+        <section className="mt-10 rounded-card border border-nord-line bg-white p-8">
+          <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
             Unsere Unterstützung
           </div>
-          <ul className="mt-4 space-y-2.5 text-base leading-relaxed text-nord-ink">
+          <ul className="mt-4 space-y-2.5 text-body leading-relaxed text-nord-ink">
             {bullets.map((b) => (
               <li key={b} className="flex gap-2">
                 <span className="select-none text-nord-gold-ink">›</span>
@@ -85,11 +85,11 @@ export default async function JugendfoerderPage() {
           </ul>
         </section>
 
-        <section className="mt-8 rounded-2xl bg-nord-paper-2 p-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+        <section className="mt-8 rounded-card bg-nord-paper-2 p-8">
+          <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
             Mitglied werden
           </div>
-          <p className="mt-3 text-base leading-relaxed text-nord-ink">
+          <p className="mt-3 text-body leading-relaxed text-nord-ink">
             Der Förderverein der Fußballjunioren erhebt einen{" "}
             <strong>Mindest­jahresbeitrag von {minFee}&nbsp;€</strong>. Der
             Beitrag ist bewusst niedrig gehalten, damit über darüber
@@ -101,13 +101,13 @@ export default async function JugendfoerderPage() {
               href={formPdfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+              className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-display text-body font-semibold uppercase tracking-[0.06em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
             >
               Beitrittserklärung (PDF) ↓
             </a>
             <a
               href={`mailto:${primaryEmail}`}
-              className="inline-flex items-center gap-2 rounded-full border border-nord-line bg-white px-5 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-nord-ink transition hover:border-nord-gold hover:text-nord-navy"
+              className="inline-flex items-center gap-2 rounded-full border border-nord-line bg-white px-5 py-3 font-display text-body font-semibold uppercase tracking-[0.06em] text-nord-ink transition hover:border-nord-gold hover:text-nord-navy"
             >
               {primaryEmail}
             </a>
@@ -115,24 +115,24 @@ export default async function JugendfoerderPage() {
         </section>
 
         {iban ? (
-          <section className="mt-8 rounded-2xl border border-nord-line bg-white p-6 md:p-8">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+          <section className="mt-8 rounded-card border border-nord-line bg-white p-6 md:p-8">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Direktspende
             </div>
             <div className="mt-3">
-              <div className="text-xs text-nord-muted">IBAN</div>
-              <div className="mt-0.5 font-mono text-base font-bold text-nord-ink">
+              <div className="text-meta text-nord-muted">IBAN</div>
+              <div className="mt-0.5 font-mono text-body font-bold text-nord-ink">
                 {iban}
               </div>
             </div>
           </section>
         ) : null}
 
-        <section className="mt-8 rounded-2xl border border-dashed border-nord-line p-6 md:p-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-muted">
+        <section className="mt-8 rounded-card border border-dashed border-nord-line p-6 md:p-8">
+          <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-muted">
             Vorstand
           </div>
-          <p className="mt-3 text-base leading-relaxed text-nord-ink">
+          <p className="mt-3 text-body leading-relaxed text-nord-ink">
             {boardName}, {boardRole} · Ebereschenstraße 17, 80935 München ·{" "}
             <a
               href={`mailto:${boardEmail}`}

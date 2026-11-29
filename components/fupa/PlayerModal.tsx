@@ -68,7 +68,7 @@ function PlayerCard({
     : "bg-nord-navy text-white";
 
   return (
-    <div className="relative flex h-full w-full max-w-[640px] flex-col overflow-hidden bg-white shadow-[0_24px_60px_-20px_rgba(11,27,63,0.5)] sm:h-auto sm:max-h-[92vh] sm:rounded-2xl">
+    <div className="relative flex h-full w-full max-w-[640px] flex-col overflow-hidden bg-white shadow-[0_24px_60px_-20px_rgba(11,27,63,0.5)] sm:h-auto sm:max-h-[92vh] sm:rounded-card">
       <Dialog.Close asChild>
         <button
           type="button"
@@ -118,23 +118,23 @@ function PlayerCard({
           <div className="flex flex-wrap items-center gap-2">
             {player.position ? (
               <span
-                className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${positionClass}`}
+                className={`rounded-full px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.18em] ${positionClass}`}
               >
                 {player.position}
               </span>
             ) : null}
             {player.jerseyNumber !== null &&
             player.jerseyNumber !== undefined ? (
-              <span className="rounded-full bg-nord-gold px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-navy">
+              <span className="rounded-full bg-nord-gold px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-navy">
                 Nr. {player.jerseyNumber}
               </span>
             ) : null}
             {player.isCaptain ? (
-              <span className="rounded-full bg-white px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-navy">
+              <span className="rounded-full bg-white px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-navy">
                 Kapitän
               </span>
             ) : player.isViceCaptain ? (
-              <span className="rounded-full bg-white/20 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white">
+              <span className="rounded-full bg-white/20 px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.18em] text-white">
                 Vize-Kapitän
               </span>
             ) : null}
@@ -143,11 +143,9 @@ function PlayerCard({
             asChild
             className="mt-3 block font-display font-black leading-[0.95] tracking-[-0.02em]"
           >
-            <h2 style={{ fontSize: "clamp(28px, 4vw, 40px)" }}>
-              {player.fullName}
-            </h2>
+            <h2 className="text-heading">{player.fullName}</h2>
           </Dialog.Title>
-          <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-white/70">
+          <div className="mt-1 font-mono text-meta uppercase tracking-[0.18em] text-white/70">
             {[player.age !== null ? `${player.age} Jahre` : null, teamName]
               .filter(Boolean)
               .join(" · ")}
@@ -169,7 +167,7 @@ function PlayerCard({
           />
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
+        <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 text-body sm:grid-cols-3">
           <SecondaryStat
             label="Minuten"
             value={minutesToReadable(player.minutesPlayed)}
@@ -222,14 +220,14 @@ function PlayerCard({
         </dl>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-nord-line pt-5">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+          <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
             Quelle · fupa.net
           </div>
           <a
             href={player.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
+            className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-4 py-2 font-display text-body font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
           >
             Profil auf fupa ↗
           </a>
@@ -250,19 +248,18 @@ function PrimaryStat({
 }) {
   return (
     <div
-      className={`rounded-xl border p-3 text-center ${
+      className={`rounded-card border p-3 text-center ${
         accent
           ? "border-nord-gold/50 bg-[linear-gradient(135deg,rgba(200,169,106,0.12),transparent)]"
           : "border-nord-line bg-nord-paper-2"
       }`}
     >
       <div
-        className={`font-display font-black leading-none ${accent ? "text-nord-gold" : "text-nord-ink"}`}
-        style={{ fontSize: "clamp(28px, 5vw, 40px)" }}
+        className={`text-heading font-display font-black leading-none ${accent ? "text-nord-gold" : "text-nord-ink"}`}
       >
         {value}
       </div>
-      <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+      <div className="mt-1 font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
         {label}
       </div>
     </div>
@@ -278,7 +275,7 @@ function SecondaryStat({
 }) {
   return (
     <div className="flex flex-col">
-      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+      <dt className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
         {label}
       </dt>
       <dd className="mt-0.5 font-display font-bold text-nord-ink">{value}</dd>
@@ -289,7 +286,7 @@ function SecondaryStat({
 function CardChip({ color, label }: { color: string; label: string }) {
   return (
     <span
-      className="inline-flex h-4 w-3 items-center justify-center rounded-sm text-[9px] font-black text-nord-ink"
+      className="inline-flex h-4 w-3 items-center justify-center rounded-sm text-meta font-black text-nord-ink"
       style={{ backgroundColor: color }}
     >
       {label !== "1" ? label : ""}

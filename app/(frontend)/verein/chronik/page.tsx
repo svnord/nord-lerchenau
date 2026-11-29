@@ -90,7 +90,7 @@ export default async function ChronikPage() {
           }}
         />
         <div className="relative mx-auto max-w-[1400px] px-6 py-10 md:px-8 md:py-14">
-          <div className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-nord-gold">
+          <div className="mb-6 flex items-center gap-3 font-mono text-meta uppercase tracking-[0.22em] text-nord-gold">
             <span className="size-1.5 rounded-full bg-nord-gold" />
             {yearsAlive} Jahre Vereinsgeschichte
           </div>
@@ -101,10 +101,10 @@ export default async function ChronikPage() {
                 className="relative flex flex-col items-start gap-1 border-l-2 border-nord-gold/70 pl-4"
               >
                 <span className="absolute -left-[7px] top-1 size-3 rounded-full border-2 border-nord-gold bg-nord-navy" />
-                <span className="font-display text-2xl font-black leading-none tracking-tight md:text-3xl">
+                <span className="font-display text-heading font-black leading-none tracking-tight">
                   {era.year}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+                <span className="font-mono text-meta uppercase tracking-[0.18em] text-white/70">
                   {String(i + 1).padStart(2, "0")} · {era.label}
                 </span>
               </li>
@@ -116,14 +116,14 @@ export default async function ChronikPage() {
       <div className="mx-auto max-w-[1400px] px-6 py-14 md:py-20">
         <nav
           aria-label="Chronik"
-          className="sticky top-2 z-20 mb-10 rounded-2xl border border-nord-line bg-white/90 p-3 shadow-sm backdrop-blur"
+          className="sticky top-2 z-20 mb-10 rounded-card border border-nord-line bg-white/90 p-3 shadow-sm backdrop-blur"
         >
           <ul className="flex flex-wrap gap-2">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-nord-line bg-white px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-nord-ink transition hover:border-nord-navy hover:bg-nord-navy hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-nord-line bg-white px-3 py-1.5 font-mono text-body font-semibold uppercase tracking-[0.12em] text-nord-ink transition hover:border-nord-navy hover:bg-nord-navy hover:text-white"
                 >
                   {s.label}
                 </a>
@@ -134,10 +134,10 @@ export default async function ChronikPage() {
 
         <section id="stats" className="mb-16 scroll-mt-28">
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
-            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+            <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold">
               01 · Highlights
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+            <span className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
               Eckpunkte
             </span>
           </div>
@@ -167,21 +167,20 @@ export default async function ChronikPage() {
               return (
                 <div
                   key={stat.label}
-                  className={`overflow-hidden rounded-2xl p-5 transition hover:-translate-y-0.5 hover:shadow-lg md:p-6 ${styles.card}`}
+                  className={`overflow-hidden rounded-card p-5 transition hover:-translate-y-0.5 hover:shadow-lg md:p-6 ${styles.card}`}
                 >
                   <div
-                    className={`font-display font-black leading-none tracking-tight ${styles.value}`}
-                    style={{ fontSize: "clamp(36px, 4vw, 56px)" }}
+                    className={`text-heading font-display font-black leading-none tracking-tight ${styles.value}`}
                   >
                     {stat.value}
                   </div>
                   <div
-                    className={`mt-3 font-display text-sm font-bold uppercase tracking-[0.08em] ${styles.label}`}
+                    className={`mt-3 font-display text-body font-bold uppercase tracking-[0.08em] ${styles.label}`}
                   >
                     {stat.label}
                   </div>
                   <div
-                    className={`mt-1 font-mono text-[10px] uppercase tracking-[0.14em] ${styles.sub}`}
+                    className={`mt-1 font-mono text-meta uppercase tracking-[0.14em] ${styles.sub}`}
                   >
                     {stat.sub}
                   </div>
@@ -193,10 +192,10 @@ export default async function ChronikPage() {
 
         <section id="eras" className="mb-16 scroll-mt-28">
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
-            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
               02 · Sieben Kapitel
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+            <span className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
               Übersicht
             </span>
           </div>
@@ -235,20 +234,20 @@ export default async function ChronikPage() {
             ].map((era, i) => (
               <article
                 key={era.k}
-                className="group rounded-2xl border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6"
+                className="group rounded-card border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-nord-gold-ink">
+                  <span className="font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-gold-ink">
                     Kap. {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+                  <span className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
                     {era.k}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-xl font-black leading-tight tracking-tight text-nord-ink md:text-2xl">
+                <h3 className="mt-3 font-display text-heading font-black leading-tight tracking-tight text-nord-ink">
                   {era.t}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-nord-muted md:text-[15px]">
+                <p className="mt-2 text-body leading-relaxed text-nord-muted">
                   {era.d}
                 </p>
               </article>
@@ -263,18 +262,18 @@ export default async function ChronikPage() {
         >
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 03 · Zeittafel
               </div>
-              <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-nord-ink md:text-4xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 Stationen seit 1947 — neueste zuerst.
               </h2>
             </div>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted md:inline">
+            <span className="hidden font-mono text-meta uppercase tracking-[0.14em] text-nord-muted md:inline">
               Filterbar
             </span>
           </div>
-          <p className="mb-5 text-sm leading-relaxed text-nord-muted">
+          <p className="mb-5 text-body leading-relaxed text-nord-muted">
             Filtere nach Kategorie oder Jahrzehnt — über 60 Stationen,
             chronologisch von 2026 zurück zu 1947.
           </p>
@@ -288,10 +287,10 @@ export default async function ChronikPage() {
         >
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 04 · Vorstandschaften
               </div>
-              <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-nord-ink md:text-4xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 79 Jahre Vorstandschaft, chronologisch.
               </h2>
             </div>
@@ -306,10 +305,10 @@ export default async function ChronikPage() {
         >
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 05 · Ehrentafel
               </div>
-              <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-nord-ink md:text-4xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 Ehrenvorstände und Ehrenmitglieder.
               </h2>
             </div>
@@ -324,18 +323,18 @@ export default async function ChronikPage() {
         >
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 06 · Erzählung
               </div>
-              <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-nord-ink md:text-4xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 Die Geschichte hinter den Zahlen.
               </h2>
             </div>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted md:inline">
+            <span className="hidden font-mono text-meta uppercase tracking-[0.14em] text-nord-muted md:inline">
               Langform
             </span>
           </div>
-          <p className="mb-5 text-sm leading-relaxed text-nord-muted">
+          <p className="mb-5 text-body leading-relaxed text-nord-muted">
             Wie aus 38 Gründern eine Gemeinschaft im Münchner Norden wurde.
           </p>
           <ChronikNarrative />
@@ -348,16 +347,16 @@ export default async function ChronikPage() {
         >
           <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-nord-line pb-2">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 07 · Chronik Zeitschriften
               </div>
-              <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-nord-ink md:text-4xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 Original-Vereinszeitschriften zum Stöbern.
               </h2>
             </div>
           </div>
-          <div className="rounded-2xl border border-nord-line bg-white p-6 md:p-8">
-            <p className="max-w-prose text-sm leading-relaxed text-nord-ink md:text-base">
+          <div className="rounded-card border border-nord-line bg-white p-6 md:p-8">
+            <p className="max-w-prose text-body leading-relaxed text-nord-ink">
               30 Jahre Vereinszeitung (1979–2009) als digitale Sammlung im
               HiDrive-Archiv. Geschichten, Fotos, Anekdoten — direkt aus erster
               Hand.
@@ -366,7 +365,7 @@ export default async function ChronikPage() {
               href={CHRONIK_ZEITSCHRIFTEN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-mono text-body font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
             >
               Zum Zeitschriften-Archiv ↗
             </a>
@@ -374,17 +373,17 @@ export default async function ChronikPage() {
         </section>
 
         <section id="kontakt" className="mt-16 scroll-mt-28">
-          <div className="overflow-hidden rounded-3xl border border-nord-line bg-gradient-to-br from-nord-paper-2 via-white to-white p-8 md:p-10">
+          <div className="overflow-hidden rounded-card border border-nord-line bg-gradient-to-br from-nord-paper-2 via-white to-white p-8 md:p-10">
             <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center md:gap-10">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-nord-gold/40 bg-nord-gold/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-navy">
+                <div className="inline-flex items-center gap-2 rounded-full border border-nord-gold/40 bg-nord-gold/10 px-3 py-1 font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-navy">
                   <span className="size-1.5 rounded-full bg-nord-gold" />
                   Chronik mitschreiben
                 </div>
-                <h3 className="mt-3 font-display text-2xl font-black leading-tight tracking-tight text-nord-ink md:text-3xl">
+                <h3 className="mt-3 font-display text-heading font-black leading-tight tracking-tight text-nord-ink">
                   Du hast eine Geschichte, ein Foto, eine Anekdote?
                 </h3>
-                <p className="mt-2 max-w-prose text-sm leading-relaxed text-nord-muted md:text-base">
+                <p className="mt-2 max-w-prose text-body leading-relaxed text-nord-muted">
                   Die Chronik lebt von Erinnerungen aus erster Hand. Schick uns
                   Bilder vom Aufstieg 1972, Fotos vom Eschengarten-Bau oder die
                   Anekdote aus dem D-Jugend-Turnier — wir nehmen sie auf.
@@ -393,13 +392,13 @@ export default async function ChronikPage() {
               <div className="flex flex-wrap gap-2 md:justify-end">
                 <Link
                   href="/kontakt?subject=Chronik"
-                  className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+                  className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-mono text-body font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
                 >
                   Erinnerung teilen →
                 </Link>
                 <a
                   href="mailto:info@svnord.de?subject=Chronik"
-                  className="inline-flex items-center gap-2 rounded-full border border-nord-line bg-white px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-nord-ink transition hover:border-nord-navy hover:text-nord-navy"
+                  className="inline-flex items-center gap-2 rounded-full border border-nord-line bg-white px-5 py-3 font-mono text-body font-bold uppercase tracking-[0.15em] text-nord-ink transition hover:border-nord-navy hover:text-nord-navy"
                 >
                   ✉ info@svnord.de
                 </a>

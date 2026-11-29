@@ -65,7 +65,7 @@ export function PhotoConsentAction({ action, token, consent }: Props) {
   return (
     <div>
       <ConsentFor consent={consent} />
-      <p className="mt-5 max-w-prose text-sm leading-relaxed text-nord-muted">
+      <p className="mt-5 max-w-prose text-body leading-relaxed text-nord-muted">
         {revoke
           ? consent.confirmed
             ? "Nach dem Widerruf zeigen wir das Mannschaftsfoto dieser Mannschaft nicht mehr auf der Website. Der Verein wird automatisch informiert und blendet es erst wieder ein, wenn es ein Foto ohne dein Kind gibt."
@@ -76,7 +76,7 @@ export function PhotoConsentAction({ action, token, consent }: Props) {
         type="button"
         onClick={run}
         disabled={status.state === "submitting"}
-        className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-nord-ink px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+        className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-nord-ink px-5 py-3 text-body font-semibold text-white transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60 sm:w-auto"
       >
         {status.state === "submitting"
           ? revoke
@@ -88,7 +88,7 @@ export function PhotoConsentAction({ action, token, consent }: Props) {
       </button>
       <div
         aria-live="polite"
-        className={`mt-3 text-sm ${status.state === "error" ? "text-red-600" : "sr-only"}`}
+        className={`mt-3 text-body ${status.state === "error" ? "text-red-600" : "sr-only"}`}
       >
         {status.state === "error" ? status.message : null}
       </div>
@@ -111,14 +111,14 @@ function doneText(
 
 function ConsentFor({ consent }: { consent: ConsentSummary }) {
   return (
-    <div className="rounded-xl border border-nord-line bg-nord-paper-2/60 px-5 py-4">
-      <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+    <div className="rounded-card border border-nord-line bg-nord-paper-2/60 px-5 py-4">
+      <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
         Zustimmung für
       </div>
-      <div className="mt-1 font-display text-xl font-black text-nord-ink">
+      <div className="mt-1 font-display text-heading font-black text-nord-ink">
         {consent.childName}
       </div>
-      <div className="text-sm text-nord-muted">{consent.teamName}</div>
+      <div className="text-body text-nord-muted">{consent.teamName}</div>
     </div>
   );
 }
@@ -140,10 +140,10 @@ export function ResultPanel({ title, body }: { title: string; body: string }) {
           <path d="M5 10.5l3.2 3.2L15 7" />
         </svg>
       </div>
-      <p className="mt-4 font-display text-2xl font-black text-nord-ink">
+      <p className="mt-4 font-display text-heading font-black text-nord-ink">
         {title}
       </p>
-      <p className="mt-2 max-w-prose text-sm leading-relaxed text-nord-muted">
+      <p className="mt-2 max-w-prose text-body leading-relaxed text-nord-muted">
         {body}
       </p>
     </div>

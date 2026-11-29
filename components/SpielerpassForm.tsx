@@ -304,7 +304,7 @@ export function SpielerpassForm() {
   const working = result.state === "working";
   const done = result.state === "done";
   const navButton =
-    "inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition disabled:opacity-60";
+    "inline-flex items-center justify-center rounded-lg px-5 py-3 text-body font-semibold transition disabled:opacity-60";
 
   return (
     <form
@@ -332,7 +332,7 @@ export function SpielerpassForm() {
                   }`}
                 />
                 <span
-                  className={`mt-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] ${
+                  className={`mt-1.5 block text-meta font-semibold uppercase tracking-[0.1em] ${
                     i + 1 === step
                       ? "text-nord-ink"
                       : "text-nord-muted group-hover:text-nord-ink"
@@ -451,8 +451,8 @@ export function SpielerpassForm() {
         />
 
         {abroad ? (
-          <div className="form-reveal space-y-4 rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
-            <p className="text-sm leading-relaxed text-nord-muted">
+          <div className="form-reveal space-y-4 rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+            <p className="text-body leading-relaxed text-nord-muted">
               Nur wenn die Spielerin oder der Spieler aus dem Ausland kommt.
               Sonst bleibt beides leer. Ab dem vollendeten 10. Lebensjahr muss
               dem Antrag eine Kopie von Reisepass oder Personalausweis
@@ -464,7 +464,7 @@ export function SpielerpassForm() {
         ) : null}
 
         {transfer ? (
-          <div className="form-reveal space-y-4 rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+          <div className="form-reveal space-y-4 rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
             <Field
               name="previousClub"
               label="Bisheriger Verein"
@@ -479,7 +479,7 @@ export function SpielerpassForm() {
               maxLength={12}
               error={passError}
             />
-            <p className="text-xs leading-relaxed text-nord-muted">
+            <p className="text-body leading-relaxed text-nord-muted">
               Die Passnummer steht auf dem alten Spielerpass bzw. in der
               Spielberechtigungsliste. Wenn du sie nicht kennst, lass das Feld
               leer.
@@ -497,8 +497,8 @@ export function SpielerpassForm() {
         ) : null}
 
         {vereinswechsel ? (
-          <details className="form-reveal group rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
-            <summary className="cursor-pointer text-sm font-semibold text-nord-ink">
+          <details className="form-reveal group rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+            <summary className="cursor-pointer text-body font-semibold text-nord-ink">
               Trifft einer der Sonderfälle zu, bei denen die Wartezeit entfällt?
               <span className="ml-2 font-normal text-nord-muted">
                 {waitReasons.length > 0
@@ -507,14 +507,14 @@ export function SpielerpassForm() {
               </span>
             </summary>
             <div className="mt-3 space-y-3">
-              <p className="text-sm leading-relaxed text-nord-muted">
+              <p className="text-body leading-relaxed text-nord-muted">
                 Nur ankreuzen, wenn einer dieser Fälle zutrifft (Seite 2 des
                 Formulars). Die nötigen Nachweise (zum Beispiel Meldebestätigung
                 oder Bestätigung des bisherigen Vereins) bitte per E-Mail an{" "}
                 {ANTRAG_RECIPIENT} nachreichen.
               </p>
               {adultTransferRules ? (
-                <p className="rounded-lg border border-nord-gold/60 bg-white px-3 py-2.5 text-sm leading-relaxed text-nord-ink">
+                <p className="rounded-card border border-nord-gold/60 bg-white px-3 py-2.5 text-body leading-relaxed text-nord-ink">
                   Für ältere A-Junioren und ältere B-Juniorinnen gelten diese
                   Fälle nicht. Es gilt § 44 Nr. 2 SpO: Die Wartezeit entfällt,
                   wenn Amateurspieler nachweislich sechs Monate nicht mehr
@@ -526,7 +526,7 @@ export function SpielerpassForm() {
               {(adultTransferRules ? [] : reasons).map((r) => (
                 <label
                   key={r.id}
-                  className="flex cursor-pointer items-start gap-3 rounded-lg border border-nord-line bg-white px-3 py-2.5 text-sm leading-relaxed text-nord-ink has-[:checked]:border-nord-navy-2 has-[:checked]:bg-nord-sky/10"
+                  className="flex cursor-pointer items-start gap-3 rounded-lg border border-nord-line bg-white px-3 py-2.5 text-body leading-relaxed text-nord-ink has-[:checked]:border-nord-navy-2 has-[:checked]:bg-nord-sky/10"
                 >
                   <input
                     type="checkbox"
@@ -565,14 +565,14 @@ export function SpielerpassForm() {
         </div>
 
         {transfer ? (
-          <div className="form-reveal space-y-3 rounded-lg border border-nord-gold/60 bg-nord-paper-2 p-4 sm:p-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-nord-gold-ink">
+          <div className="form-reveal space-y-3 rounded-card border border-nord-gold/60 bg-nord-paper-2 p-4 sm:p-5">
+            <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-gold-ink">
               Seite 3 des Formulars
             </div>
-            <h3 className="font-display text-lg font-black text-nord-ink">
+            <h3 className="font-display text-body font-black text-nord-ink">
               Einverständniserklärung zur Online-Abmeldung
             </h3>
-            <p className="rounded-lg border border-nord-line bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink">
+            <p className="rounded-card border border-nord-line bg-white px-4 py-3 text-body leading-relaxed text-nord-ink">
               Hiermit wird meinem neuen Verein <strong>{CLUB_NAME}</strong> die
               Erlaubnis erteilt, die stellvertretende Online-Abmeldung im Rahmen
               der Beantragung eines Vereinswechsels online beim bisherigen
@@ -580,7 +580,7 @@ export function SpielerpassForm() {
               <strong>{previousClub.trim() || "(bitte oben angeben)"}</strong>{" "}
               vorzunehmen.
             </p>
-            <p className="text-sm leading-relaxed text-nord-muted">
+            <p className="text-body leading-relaxed text-nord-muted">
               Bitte lies den Text und prüfe, dass der bisherige Verein stimmt.
               Mit „Ja“ wird Seite 3 des Formulars mit deiner Unterschrift
               versehen. Die Abmeldung ersetzt nicht die Kündigung der
@@ -623,11 +623,11 @@ export function SpielerpassForm() {
 
       {/* Schritt 3: Unterschrift */}
       <div data-step="3" hidden={step !== 3} className="space-y-5">
-        <h3 className="font-display text-lg font-black text-nord-ink">
+        <h3 className="font-display text-body font-black text-nord-ink">
           Unterschrift
         </h3>
         {insuranceNote ? (
-          <p className="rounded-lg border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-sm leading-relaxed text-nord-ink">
+          <p className="rounded-card border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-body leading-relaxed text-nord-ink">
             <strong>Hinweis des BFV zum Zweitspielrecht:</strong> Mit der
             Unterschrift wird auch bestätigt, dass beim BLSV für Spieler aus
             einem anderen Landesverband eine Sportversicherung besteht. Außerdem
@@ -636,14 +636,14 @@ export function SpielerpassForm() {
           </p>
         ) : null}
         {contractNote ? (
-          <p className="rounded-lg border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-sm leading-relaxed text-nord-ink">
+          <p className="rounded-card border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-body leading-relaxed text-nord-ink">
             <strong>Hinweis für Vertragsspieler:</strong> Der Spieler versichert
             mit seiner Unterschrift, dass er keine anderweitige Bindung als
             Vertragsspieler eingegangen ist.
           </p>
         ) : null}
         {needs === null ? (
-          <p className="text-sm text-nord-muted">
+          <p className="text-body text-nord-muted">
             Bitte gib im vorigen Schritt zuerst das Geburtsdatum an.
           </p>
         ) : (
@@ -668,11 +668,11 @@ export function SpielerpassForm() {
           </>
         )}
         {sigError ? (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-body text-red-600">
             {sigError}
           </p>
         ) : null}
-        <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-nord-ink">
+        <label className="flex cursor-pointer items-start gap-3 text-body leading-relaxed text-nord-ink">
           <input
             type="checkbox"
             name="confirm"
@@ -688,7 +688,7 @@ export function SpielerpassForm() {
 
       <div aria-live="polite">
         {result.state === "error" ? (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-body text-red-600">
             {result.message}
           </p>
         ) : null}
@@ -732,7 +732,7 @@ export function SpielerpassForm() {
 
 function Next({ result }: { result: Extract<Status, { state: "done" }> }) {
   return (
-    <div className="form-reveal rounded-lg border border-nord-navy-2/30 bg-white px-4 py-4 text-sm leading-relaxed text-nord-ink">
+    <div className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-4 text-body leading-relaxed text-nord-ink">
       {result.sent ? (
         <>
           <div className="font-semibold">
@@ -758,7 +758,7 @@ function Next({ result }: { result: Extract<Status, { state: "done" }> }) {
         </>
       )}
       {result.sent ? (
-        <p className="mt-3 rounded-md bg-nord-paper-2 px-3 py-2 text-nord-ink">
+        <p className="mt-3 rounded-card bg-nord-paper-2 px-3 py-2 text-nord-ink">
           Bitte kontrolliere im PDF noch einmal die Angaben, bei einem Wechsel
           auch <strong>Seite 2</strong> (Wartezeit) und <strong>Seite 3</strong>{" "}
           (Einverständniserklärung zur Online-Abmeldung).
@@ -767,12 +767,12 @@ function Next({ result }: { result: Extract<Status, { state: "done" }> }) {
       <a
         href={result.copy.url}
         download={result.copy.fileName}
-        className="mt-3 inline-flex rounded-lg border border-nord-ink px-4 py-2 text-sm font-semibold text-nord-ink transition hover:bg-nord-paper-2"
+        className="mt-3 inline-flex rounded-lg border border-nord-ink px-4 py-2 text-body font-semibold text-nord-ink transition hover:bg-nord-paper-2"
       >
         PDF speichern
       </a>
       {result.simplified ? (
-        <p className="mt-3 rounded-md bg-nord-paper-2 px-3 py-2 text-nord-ink">
+        <p className="mt-3 rounded-card bg-nord-paper-2 px-3 py-2 text-nord-ink">
           Einzelne Zeichen konnte das Formular nicht darstellen und hat sie
           vereinfacht. Bitte kontrolliere die Schreibweise von Namen und Orten
           im PDF.

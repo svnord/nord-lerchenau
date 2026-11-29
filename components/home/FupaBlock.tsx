@@ -79,14 +79,11 @@ export async function FupaBlock() {
               label="Liga · Live von fupa"
               className="text-white/70"
             />
-            <h2
-              className="mt-3 font-display font-black leading-[0.95]"
-              style={{ fontSize: "clamp(40px, 5vw, 72px)" }}
-            >
+            <h2 className="text-heading mt-3 font-display font-black leading-[0.95]">
               {compLabel}{" "}
               <span className="text-nord-gold">· {seasonLabel}</span>
             </h2>
-            <p className="mt-2 max-w-[52ch] text-sm text-white/60">
+            <p className="mt-2 max-w-[52ch] text-body text-white/60">
               Herren 1 · automatisch aktualisiert aus{" "}
               <a
                 href={teamUrl}
@@ -103,7 +100,7 @@ export async function FupaBlock() {
             href={teamUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] transition hover:border-nord-gold hover:text-nord-gold"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 font-mono text-body uppercase tracking-[0.16em] transition hover:border-nord-gold hover:text-nord-gold"
           >
             fupa profil ↗
           </a>
@@ -139,7 +136,7 @@ function NextMatchCard({
   if (!match) {
     return (
       <Card title="Nächstes Spiel" accent="gold">
-        <div className="px-5 py-10 text-center text-sm text-white/50">
+        <div className="px-5 py-10 text-center text-body text-white/50">
           Kein nächstes Spiel geplant.
         </div>
       </Card>
@@ -164,20 +161,20 @@ function NextMatchCard({
                 loading="lazy"
               />
             ) : (
-              <span className="font-display text-xl font-black text-white/40">
+              <span className="font-display text-heading font-black text-white/40">
                 {opp.name.short}
               </span>
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">
+            <div className="font-mono text-meta uppercase tracking-[0.16em] text-white/50">
               {venue} ·{" "}
               {match.round?.number ? `${match.round.number}. ST` : "Liga"}
             </div>
-            <div className="mt-1 truncate font-display text-xl font-extrabold">
+            <div className="mt-1 truncate font-display text-heading font-extrabold">
               vs {opp.name.full}
             </div>
-            <div className="mt-1 font-mono text-xs text-nord-gold">
+            <div className="mt-1 font-mono text-meta text-nord-gold">
               {isFupaMatchCancelled(match)
                 ? `${formatShortDate(kickoff)} · Abgesagt`
                 : `${formatKickoff(kickoff)} · Anstoß`}
@@ -187,7 +184,7 @@ function NextMatchCard({
 
         {upcoming.length ? (
           <div className="mt-5 border-t border-white/10 pt-4">
-            <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+            <div className="mb-2 font-mono text-meta uppercase tracking-[0.16em] text-white/40">
               Danach
             </div>
             <ul className="space-y-2">
@@ -196,7 +193,7 @@ function NextMatchCard({
                 return (
                   <li
                     key={m.id}
-                    className="flex items-center justify-between gap-3 text-sm"
+                    className="flex items-center justify-between gap-3 text-body"
                   >
                     <span className="truncate">
                       <span className="text-white/40">
@@ -204,7 +201,7 @@ function NextMatchCard({
                       </span>{" "}
                       vs {o.name.middle}
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] text-white/60">
+                    <span className="shrink-0 font-mono text-meta text-white/60">
                       {formatShortDate(new Date(m.kickoff))}
                       {isFupaMatchCancelled(m) && " · Abgesagt"}
                     </span>
@@ -229,7 +226,7 @@ function RecentResultsCard({
   if (!recent.length) {
     return (
       <Card title="Ergebnisse" accent="sky">
-        <div className="px-5 py-10 text-center text-sm text-white/50">
+        <div className="px-5 py-10 text-center text-body text-white/50">
           Noch keine Ergebnisse.
         </div>
       </Card>
@@ -244,14 +241,14 @@ function RecentResultsCard({
     <Card title="Ergebnisse" accent="sky">
       <div className="px-5 pb-5 pt-4">
         <div className="mb-3 flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+          <span className="font-mono text-meta uppercase tracking-[0.16em] text-white/40">
             Form
           </span>
           <div className="flex gap-1.5">
             {formSeq.map((f, i) => (
               <span
                 key={i}
-                className={`inline-flex size-6 items-center justify-center rounded-full font-display text-[11px] font-black ${FORM_STYLE[f]}`}
+                className={`inline-flex size-6 items-center justify-center rounded-full font-display text-meta font-black ${FORM_STYLE[f]}`}
                 aria-label={
                   f === "W"
                     ? "Sieg"
@@ -279,17 +276,17 @@ function RecentResultsCard({
                 className="grid grid-cols-[28px_1fr_auto] items-center gap-3 py-2.5"
               >
                 <span
-                  className={`inline-flex size-6 items-center justify-center rounded font-display text-[11px] font-black ${f ? FORM_STYLE[f] : "bg-white/10 text-white/60"}`}
+                  className={`inline-flex size-6 items-center justify-center rounded font-display text-meta font-black ${f ? FORM_STYLE[f] : "bg-white/10 text-white/60"}`}
                 >
                   {f ?? "–"}
                 </span>
-                <span className="min-w-0 truncate text-sm">
+                <span className="min-w-0 truncate text-body">
                   <span className="text-white/40">
                     {matchVenue(m, ourSlug) === "Heim" ? "H" : "A"}
                   </span>{" "}
                   vs {opp.name.middle}
                 </span>
-                <span className="font-display text-sm font-black tabular-nums">
+                <span className="font-display text-body font-black tabular-nums">
                   {us}:{them}
                 </span>
               </li>
@@ -305,7 +302,7 @@ function TopScorersCard({ scorers }: { scorers: FupaPlayerStat[] }) {
   if (!scorers.length) {
     return (
       <Card title="Torjäger" accent="red">
-        <div className="px-5 py-10 text-center text-sm text-white/50">
+        <div className="px-5 py-10 text-center text-body text-white/50">
           Noch keine Statistik.
         </div>
       </Card>
@@ -321,7 +318,7 @@ function TopScorersCard({ scorers }: { scorers: FupaPlayerStat[] }) {
               key={p.id}
               className="grid grid-cols-[28px_40px_1fr_auto] items-center gap-3 px-5 py-3"
             >
-              <span className="font-display text-sm font-black text-nord-gold">
+              <span className="font-display text-body font-black text-nord-gold">
                 {i + 1}
               </span>
               <span className="flex size-10 items-center justify-center overflow-hidden rounded-full bg-white/5 ring-1 ring-white/10">
@@ -334,25 +331,25 @@ function TopScorersCard({ scorers }: { scorers: FupaPlayerStat[] }) {
                     loading="lazy"
                   />
                 ) : (
-                  <span className="font-display text-[11px] font-black text-white/40">
+                  <span className="font-display text-meta font-black text-white/40">
                     {p.firstName[0]}
                     {p.lastName[0]}
                   </span>
                 )}
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-display text-sm font-bold">
+                <span className="block truncate font-display text-body font-bold">
                   {p.firstName} {p.lastName}
                 </span>
-                <span className="font-mono text-[10px] tracking-[0.1em] text-white/40">
+                <span className="font-mono text-meta tracking-[0.1em] text-white/40">
                   {p.matches} Sp · {p.minutesPlayed} Min
                 </span>
               </span>
               <span className="text-right tabular-nums">
-                <span className="block font-display text-base font-black text-nord-gold">
+                <span className="block font-display text-body font-black text-nord-gold">
                   {p.goals}
                 </span>
-                <span className="font-mono text-[10px] text-white/40">
+                <span className="font-mono text-meta text-white/40">
                   +{p.assists} A
                 </span>
               </span>
@@ -374,14 +371,14 @@ function NewsStrip({
   return (
     <div className="mt-10">
       <div className="mb-4 flex items-end justify-between gap-4">
-        <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+        <div className="font-mono text-meta uppercase tracking-[0.16em] text-white/50">
           Liga-News · fupa
         </div>
         <a
           href={`${teamUrl}/news`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[11px] uppercase tracking-[0.16em] text-nord-gold hover:underline"
+          className="font-mono text-body uppercase tracking-[0.16em] text-nord-gold hover:underline"
         >
           Alle News ↗
         </a>
@@ -395,7 +392,7 @@ function NewsStrip({
               href={`https://www.fupa.net/news/${n.activity.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 transition hover:ring-nord-gold"
+              className="group overflow-hidden rounded-card bg-white/[0.04] ring-1 ring-white/10 transition hover:ring-nord-gold"
             >
               <div className="aspect-[3/2] overflow-hidden bg-nord-navy">
                 {img ? (
@@ -410,14 +407,14 @@ function NewsStrip({
               </div>
               <div className="p-4">
                 {n.activity.subtitle ? (
-                  <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-gold">
+                  <div className="mb-1 font-mono text-meta uppercase tracking-[0.14em] text-nord-gold">
                     {n.activity.subtitle}
                   </div>
                 ) : null}
-                <div className="line-clamp-3 font-display text-sm font-bold leading-snug">
+                <div className="line-clamp-3 font-display text-body font-bold leading-snug">
                   {n.activity.title}
                 </div>
-                <div className="mt-2 font-mono text-[10px] text-white/40">
+                <div className="mt-2 font-mono text-meta text-white/40">
                   {formatShortDate(new Date(n.timestamp))}
                 </div>
               </div>
@@ -444,10 +441,10 @@ function Card({
     red: "bg-nord-red",
   }[accent];
   return (
-    <div className="overflow-hidden rounded-2xl bg-white/[0.03] ring-1 ring-white/10">
+    <div className="overflow-hidden rounded-card bg-white/[0.03] ring-1 ring-white/10">
       <div className="flex items-center gap-3 border-b border-white/10 px-5 py-3.5">
         <span className={`h-4 w-1 rounded-full ${accentBar}`} />
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
+        <span className="font-mono text-meta uppercase tracking-[0.18em]">
           {title}
         </span>
       </div>

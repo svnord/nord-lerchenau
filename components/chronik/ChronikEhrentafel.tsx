@@ -139,16 +139,16 @@ const EHRENMITGLIEDER: Ehrenperson[] = [
 
 function PersonCard({ p }: { p: Ehrenperson }) {
   return (
-    <article className="rounded-2xl border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6">
-      <h4 className="font-display text-lg font-black tracking-tight text-nord-ink md:text-xl">
+    <article className="rounded-card border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6">
+      <h4 className="font-display text-body font-black tracking-tight text-nord-ink md:text-heading">
         {p.name}
       </h4>
       {p.jahre ? (
-        <div className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-nord-muted">
+        <div className="mt-1 font-mono text-meta font-semibold uppercase tracking-[0.14em] text-nord-muted">
           {p.jahre}
         </div>
       ) : null}
-      <div className="mt-3 space-y-2 text-sm leading-relaxed text-nord-ink md:text-[15px]">
+      <div className="mt-3 space-y-2 text-body leading-relaxed text-nord-ink">
         {p.body.map((b, i) => (
           <p key={i}>{b}</p>
         ))}
@@ -162,10 +162,10 @@ export function ChronikEhrentafel() {
     <div className="space-y-10">
       <div>
         <div className="mb-4 flex items-baseline justify-between border-b border-nord-line pb-2">
-          <h3 className="font-display text-xl font-black tracking-tight text-nord-ink md:text-2xl">
+          <h3 className="font-display text-heading font-black tracking-tight text-nord-ink">
             Ehren-Vorstände
           </h3>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+          <span className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
             {EHRENVORSTAENDE.length}
           </span>
         </div>
@@ -178,10 +178,10 @@ export function ChronikEhrentafel() {
 
       <div>
         <div className="mb-4 flex items-baseline justify-between border-b border-nord-line pb-2">
-          <h3 className="font-display text-xl font-black tracking-tight text-nord-ink md:text-2xl">
+          <h3 className="font-display text-heading font-black tracking-tight text-nord-ink">
             Ehren-Mitglieder
           </h3>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+          <span className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
             {EHRENMITGLIEDER.length}
           </span>
         </div>

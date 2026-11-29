@@ -3,7 +3,7 @@ import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical
 import { lexicalHasContent } from "@/lib/lexical-text";
 
 import { LegalRichText } from "./LegalRichText";
-import { LegalSections } from "./LegalSections";
+import { LegalSections, LegalToc } from "./LegalSections";
 import type { LegalSection } from "./types";
 
 /**
@@ -26,5 +26,10 @@ export function LegalBody({
   if (lexicalHasContent(cms)) {
     return <LegalRichText data={cms as SerializedEditorState} />;
   }
-  return <LegalSections sections={fallback} />;
+  return (
+    <>
+      <LegalToc sections={fallback} />
+      <LegalSections sections={fallback} />
+    </>
+  );
 }

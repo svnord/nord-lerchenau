@@ -36,19 +36,19 @@ export default function Page() {
       />
       <section className="mx-auto max-w-7xl px-6 pb-14 md:px-10 md:pb-20">
         <div className="mb-5 border-b border-nord-line pb-2">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
             Anfahrt
           </div>
-          <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+          <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
             Waldmeisterschule
           </h2>
-          <p className="mt-1 text-sm text-nord-muted md:text-base">
+          <p className="mt-1 text-body text-nord-muted">
             Waldmeisterschule, Waldmeisterstraße 38, 80935 München
           </p>
         </div>
         {/* Cookielose Karte (OpenFreeMap) statt Google-iframe, konsistent mit
             /kontakt und der Zwei-Klick-Aussage in der Datenschutzerklärung. */}
-        <div className="aspect-video overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
+        <div className="aspect-video overflow-hidden rounded-card border border-nord-line bg-nord-paper-2">
           <MapEmbed
             lat={48.19648}
             lon={11.54988}

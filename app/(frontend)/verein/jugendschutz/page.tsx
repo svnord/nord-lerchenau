@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { PageHero } from "@/components/PageHero";
-import { LegalSections } from "@/components/legal/LegalSections";
-import type { LegalSection } from "@/components/legal/types";
+import { LegalBlocks } from "@/components/legal/LegalSections";
+import type { LegalBlock } from "@/components/legal/types";
+
+import styles from "./page.module.css";
 
 const LAST_UPDATED = "November 2026";
 
@@ -12,18 +14,16 @@ const BSJ_VERHALTENSREGELN =
 const BSJ_SELBSTVERPFLICHTUNG =
   "https://bsj.org/wp-content/uploads/2023/11/PsG-Selbstverpflichtung_2023.pdf";
 
-// Wir nutzen denselben strukturellen Baustein wie Impressum und Datenschutz
-// (LegalSections), damit die Seite zu den Textseiten passt. LegalLayout selbst
-// wird bewusst nicht verwendet, da dessen feste Badges (Rechtlich verbindlich,
-// DSGVO / TMG / MStV) und die Kopfzeile "Verantwortlicher" auf einer
-// Kinder- und Jugendschutzseite irreführend wären.
-const SECTIONS: LegalSection[] = [
+const SECTIONS: {
+  id: string;
+  navLabel: string;
+  title: string;
+  blocks: LegalBlock[];
+}[] = [
   {
     id: "ansprechpersonen",
-    num: "01",
+    navLabel: "Kontakt",
     title: "An wen kann ich mich wenden?",
-    icon: "user",
-    intro: "Ansprechpersonen und Hilfe",
     blocks: [
       {
         kind: "lead",
@@ -67,10 +67,8 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "schutzauftrag",
-    num: "02",
+    navLabel: "Auftrag",
     title: "Unser Auftrag",
-    icon: "shield",
-    intro: "Respektvoll und achtsam",
     blocks: [
       {
         kind: "lead",
@@ -87,10 +85,8 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "verhaltensregeln",
-    num: "03",
+    navLabel: "Regeln",
     title: "Unsere Verhaltensregeln",
-    icon: "doc",
-    intro: "Für Trainer, Betreuer und Helfer",
     blocks: [
       {
         kind: "p",
@@ -143,10 +139,8 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "trainer",
-    num: "04",
+    navLabel: "Trainer",
     title: "Unsere Trainer",
-    icon: "key",
-    intro: "Führungszeugnis und Selbstverpflichtung",
     blocks: [
       {
         kind: "ul",
@@ -162,10 +156,8 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "praevention",
-    num: "05",
+    navLabel: "Verdachtsfall",
     title: "Wenn etwas passiert",
-    icon: "gavel",
-    intro: "Ablauf im Verdachtsfall",
     blocks: [
       {
         kind: "p",
@@ -191,10 +183,8 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "hintergrund",
-    num: "06",
+    navLabel: "Hintergrund",
     title: "Hintergrund und Zahlen",
-    icon: "scale",
-    intro: "Daten der Bayerischen Sportjugend",
     blocks: [
       {
         kind: "p",
@@ -217,10 +207,8 @@ const SECTIONS: LegalSection[] = [
   },
   {
     id: "beratung",
-    num: "07",
+    navLabel: "Beratung",
     title: "Beratung und Hilfe",
-    icon: "globe",
-    intro: "Anlaufstellen",
     blocks: [
       {
         kind: "linkRow",
@@ -287,44 +275,70 @@ export default function JugendschutzPage() {
   return (
     <>
       <PageHero
-        eyebrow="Verein · Schutzkonzept"
         title="Kinder- & Jugendschutz"
         lede="Schutzkonzept des SV Nord München-Lerchenau e.V. für den respektvollen und sicheren Umgang mit den uns anvertrauten Kindern und Jugendlichen."
       />
 
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-nord-line pb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-nord-muted">
-          <span className="rounded-full border border-nord-line bg-white px-3 py-1">
-            Stand · {LAST_UPDATED}
-          </span>
-          <span className="rounded-full border border-nord-gold/40 bg-nord-gold/10 px-3 py-1 text-nord-navy">
-            Schutzkonzept
-          </span>
-          <span className="rounded-full border border-nord-line bg-white px-3 py-1">
-            Erweitertes Führungszeugnis
-          </span>
-        </div>
+        <p className="border-b border-nord-line pb-5 text-body leading-relaxed text-nord-muted">
+          Stand {LAST_UPDATED} · Schutzkonzept · Erweitertes Führungszeugnis
+        </p>
 
-        <div className="grid gap-10 md:grid-cols-[1fr_280px] md:gap-12">
-          <article className="min-w-0">
-            <LegalSections sections={SECTIONS} />
+        <nav
+          aria-label="Inhaltsverzeichnis"
+          className="mb-8 overflow-x-auto border-b border-nord-line"
+        >
+          <ol className="flex w-max items-center gap-3 px-1 py-2 lg:gap-6">
+            {SECTIONS.map(({ id, navLabel }, index) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="inline-flex min-h-11 items-center whitespace-nowrap text-body font-semibold text-nord-navy underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  {index + 1}. {navLabel}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+          <article className="min-w-0 space-y-9">
+            {SECTIONS.map(({ id, title, blocks }, index) => (
+              <section
+                key={id}
+                id={id}
+                aria-labelledby={`${id}-titel`}
+                className="scroll-mt-24 border-b border-nord-line pb-8"
+              >
+                <h2
+                  id={`${id}-titel`}
+                  className="font-display text-heading leading-tight font-bold text-nord-ink"
+                >
+                  {index + 1}. {title}
+                </h2>
+                <div className={styles.prose}>
+                  <LegalBlocks blocks={blocks} />
+                </div>
+              </section>
+            ))}
           </article>
 
-          <aside className="space-y-5 md:sticky md:top-24 md:h-fit md:self-start">
-            <div className="rounded-2xl bg-nord-ink p-6 text-white">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold">
+          <aside className="space-y-5 lg:sticky lg:top-24 lg:h-fit lg:self-start">
+            <div className="rounded-card bg-nord-ink p-6 text-white">
+              <h2 className="font-display text-heading leading-tight font-bold">
                 Hilfe und Kontakt
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-white/75">
+              </h2>
+              <p className="mt-3 text-body leading-relaxed text-white/75">
                 Sprechen Sie uns an. Wir nehmen jeden Hinweis ernst und
                 behandeln ihn auf Wunsch vertraulich.
               </p>
-              <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs">
+              <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-body">
                 <Link
                   href="/verein/vorstand"
-                  className="block text-white/85 transition hover:text-nord-gold"
+                  className="block text-white/85 underline underline-offset-4 transition hover:text-nord-gold"
                 >
-                  Jugendleitung und Vorstand →
+                  Jugendleitung und Vorstand
                 </Link>
                 <a
                   href="tel:+498915702555"
@@ -336,7 +350,7 @@ export default function JugendschutzPage() {
                   href="tel:116111"
                   className="block text-white/85 transition hover:text-nord-gold"
                 >
-                  Kinder- und Jugendtelefon · 116 111
+                  Kinder- und Jugendtelefon · 116 111
                 </a>
                 <a
                   href="tel:110"
@@ -347,16 +361,16 @@ export default function JugendschutzPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-dashed border-nord-line bg-nord-paper-2 p-6">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold">
+            <div className="border-t border-nord-line pt-5">
+              <h2 className="font-display text-heading leading-tight font-bold">
                 Auch nützlich
-              </div>
-              <ul className="mt-3 space-y-2 text-sm">
+              </h2>
+              <ul className="mt-3 space-y-2 text-body">
                 {SIDE_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className="inline-flex items-center gap-1.5 font-display font-semibold text-nord-navy transition hover:text-nord-gold"
+                      className="inline-flex items-center gap-1.5 font-semibold text-nord-navy transition hover:text-nord-gold"
                     >
                       {l.label} →
                     </Link>

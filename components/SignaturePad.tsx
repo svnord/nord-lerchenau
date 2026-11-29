@@ -185,7 +185,7 @@ export function SignaturePad({ legend, hint, onChange }: Props) {
         }
       }}
       aria-pressed={mode === value}
-      className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+      className={`rounded-md px-3 py-1.5 text-body font-semibold transition-colors ${
         mode === value
           ? "bg-nord-ink text-white"
           : "bg-nord-paper-2 text-nord-ink hover:bg-nord-line"
@@ -197,11 +197,11 @@ export function SignaturePad({ legend, hint, onChange }: Props) {
 
   return (
     <fieldset>
-      <legend className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
+      <legend className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-muted">
         {legend}
       </legend>
       {hint ? (
-        <p className="mt-1 text-xs leading-relaxed text-nord-muted">{hint}</p>
+        <p className="mt-1 text-body leading-relaxed text-nord-muted">{hint}</p>
       ) : null}
       <div className="mt-2 flex gap-2">
         {tab("draw", "Zeichnen")}
@@ -221,7 +221,7 @@ export function SignaturePad({ legend, hint, onChange }: Props) {
             onPointerCancel={up}
             className="aspect-[10/3] w-full touch-none rounded-lg border border-dashed border-nord-navy-2/50 bg-white"
           />
-          <div className="mt-1.5 flex items-center justify-between text-xs text-nord-muted">
+          <div className="mt-1.5 flex items-center justify-between text-meta text-nord-muted">
             <span>
               {hasInk
                 ? "Unterschrift erfasst."
@@ -243,9 +243,9 @@ export function SignaturePad({ legend, hint, onChange }: Props) {
             type="file"
             accept="image/*"
             onChange={(e) => void onFile(e.target.files?.[0])}
-            className="block w-full text-sm text-nord-ink file:mr-3 file:rounded-lg file:border-0 file:bg-nord-ink file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white"
+            className="block w-full text-body text-nord-ink file:mr-3 file:rounded-lg file:border-0 file:bg-nord-ink file:px-3 file:py-2 file:text-body file:font-semibold file:text-white"
           />
-          <p className="text-xs leading-relaxed text-nord-muted">
+          <p className="text-body leading-relaxed text-nord-muted">
             Foto oder Scan deiner Unterschrift auf weißem Papier. Das Bild
             bleibt auf deinem Gerät.
           </p>
@@ -262,7 +262,7 @@ export function SignaturePad({ legend, hint, onChange }: Props) {
         </div>
       )}
       {error ? (
-        <span role="alert" className="mt-1 block text-xs text-red-600">
+        <span role="alert" className="mt-1 block text-meta text-red-600">
           {error}
         </span>
       ) : null}

@@ -111,7 +111,7 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
       className="font-semibold text-nord-navy underline-offset-2 transition hover:text-nord-gold hover:underline"
     >
       {children}
-      <span aria-hidden className="ml-0.5 text-[0.85em]">
+      <span aria-hidden className="ml-0.5">
         ↗
       </span>
     </a>
@@ -143,10 +143,10 @@ function Section({
       id={id}
       className="scroll-mt-24 border-t border-nord-line py-10 first:border-t-0 md:py-14"
     >
-      <h2 className="font-display text-[28px] font-black leading-tight tracking-tight text-nord-ink md:text-[36px]">
+      <h2 className="font-display text-heading font-black leading-tight tracking-tight text-nord-ink">
         {title}
       </h2>
-      <div className="mt-5 max-w-3xl space-y-4 text-[16px] leading-relaxed text-nord-muted">
+      <div className="mt-5 max-w-3xl space-y-4 text-body leading-relaxed text-nord-muted">
         {children}
       </div>
     </section>
@@ -195,13 +195,13 @@ export default async function JugendkonzeptPage() {
 
       <div className="mx-auto max-w-6xl px-6 py-8 md:px-8 md:py-12">
         <div className="grid items-center gap-8 pb-4 md:grid-cols-[1fr_380px] md:gap-12">
-          <p className="max-w-2xl text-[18px] leading-relaxed text-nord-ink">
+          <p className="max-w-2xl text-body leading-relaxed text-nord-ink">
             Die Fußballabteilung des SV Nord gibt es seit 1947. Heute spielen
             bei uns {jugendCount} Jugendmannschaften, von den Bambini bis zur
             U19. Dieses Konzept zeigt, wofür wir stehen und welchen Weg wir
             Kindern und Jugendlichen bieten.
           </p>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-nord-line">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-nord-line">
             <Image
               src="/jugend-bg.jpg"
               alt="Ein Junge in blauem Trikot schießt auf dem Platz den Ball"
@@ -223,13 +223,13 @@ export default async function JugendkonzeptPage() {
               Einmal Nordler, immer Nordler.
             </strong>
           </p>
-          <dl className="grid gap-px overflow-hidden rounded-2xl border border-nord-line bg-nord-line md:grid-cols-3">
+          <dl className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line md:grid-cols-3">
             {VALUES.map((v) => (
               <div key={v.title} className="bg-white p-5">
-                <dt className="font-display text-[20px] font-black text-nord-ink">
+                <dt className="font-display text-heading font-black text-nord-ink">
                   {v.title}
                 </dt>
-                <dd className="mt-2 text-[14.5px] leading-relaxed">{v.text}</dd>
+                <dd className="mt-2 text-body leading-relaxed">{v.text}</dd>
               </div>
             ))}
           </dl>
@@ -245,19 +245,19 @@ export default async function JugendkonzeptPage() {
             kleine Felder, Spielnachmittage statt Meisterschaft. So bekommt
             jedes Kind viele Ballkontakte und gleiche Einsatzzeiten.
           </p>
-          <div className="overflow-hidden rounded-2xl border border-nord-line bg-white">
+          <div className="overflow-hidden rounded-card border border-nord-line bg-white">
             {STAGES.map((s) => (
               <div
                 key={s.name}
                 className="grid gap-1 border-t border-nord-line px-5 py-4 first:border-t-0 sm:grid-cols-[210px_100px_1fr] sm:gap-4"
               >
-                <div className="font-display text-[16px] font-extrabold text-nord-ink">
+                <div className="font-display text-body font-extrabold text-nord-ink">
                   {s.name}
                 </div>
-                <div className="font-mono text-[12px] font-bold text-nord-gold-ink sm:pt-1">
+                <div className="font-mono text-meta font-bold text-nord-gold-ink sm:pt-1">
                   {s.age}
                 </div>
-                <div className="text-[14.5px]">{s.focus}</div>
+                <div className="text-body">{s.focus}</div>
               </div>
             ))}
           </div>
@@ -291,19 +291,19 @@ export default async function JugendkonzeptPage() {
             Mannschaft spielt in der Landesliga. Der Weg dorthin führt über die
             Jugend:
           </p>
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-nord-line bg-nord-line md:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line md:grid-cols-4">
             {PATH.map((step, i) => (
               <li key={step.title} className="bg-white p-5">
-                <div className="font-display text-[13px] font-black text-nord-gold-ink">
+                <div className="font-display text-body font-black text-nord-gold-ink">
                   Stufe {i + 1}
                 </div>
-                <div className="mt-1 font-display text-[18px] font-black text-nord-ink">
+                <div className="mt-1 font-display text-body font-black text-nord-ink">
                   {step.title}
                 </div>
-                <div className="mt-0.5 text-[12px] font-semibold text-nord-muted">
+                <div className="mt-0.5 text-meta font-semibold text-nord-muted">
                   {step.meta}
                 </div>
-                <p className="mt-2 text-[14px] leading-relaxed">{step.text}</p>
+                <p className="mt-2 text-body leading-relaxed">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -452,7 +452,7 @@ export default async function JugendkonzeptPage() {
           />
         </Section>
 
-        <p className="border-t border-nord-line pt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-nord-muted">
+        <p className="border-t border-nord-line pt-6 font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
           Stand · November 2026
         </p>
       </div>

@@ -33,7 +33,7 @@ export function PersonCard({ person }: Props) {
     .toUpperCase();
 
   return (
-    <div className="overflow-hidden rounded-xl border border-nord-line bg-white p-5">
+    <div className="overflow-hidden rounded-card border border-nord-line bg-white p-5">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -43,17 +43,17 @@ export function PersonCard({ person }: Props) {
           loading="lazy"
         />
       ) : (
-        <div className="flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-nord-navy to-nord-navy-2 text-lg font-bold text-white">
+        <div className="flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-nord-navy to-nord-navy-2 text-body font-bold text-white">
           {initials}
         </div>
       )}
-      <h3 className="mt-4 text-base font-bold tracking-tight text-nord-ink">
+      <h3 className="mt-4 text-body font-bold tracking-tight text-nord-ink">
         {person.name}
       </h3>
-      <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-sky-ink">
+      <div className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-sky-ink">
         {person.role}
       </div>
-      <div className="mt-3 space-y-0.5 text-xs text-nord-muted">
+      <div className="mt-3 space-y-0.5 text-meta text-nord-muted">
         {person.phone ? (
           wa ? (
             <div>

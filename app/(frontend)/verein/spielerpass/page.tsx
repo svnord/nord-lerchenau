@@ -21,18 +21,15 @@ export default function SpielerpassPage() {
       />
 
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-10 md:py-20">
-        <section className="rounded-2xl border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
+        <section className="rounded-card border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
           <div className="mb-7 md:mb-9">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Dauert zwei Minuten
             </div>
-            <h2
-              className="mt-2 font-display font-black leading-[1.05] text-nord-ink"
-              style={{ fontSize: "clamp(26px, 3.2vw, 38px)" }}
-            >
+            <h2 className="text-heading mt-2 font-display font-black leading-[1.05] text-nord-ink">
               So funktioniert&apos;s.
             </h2>
-            <p className="mt-3 max-w-prose text-sm leading-relaxed text-nord-muted">
+            <p className="mt-3 max-w-prose text-body leading-relaxed text-nord-muted">
               Der Antrag wird in deinem Browser als PDF erstellt und mit deinem
               Klick per E-Mail an den Verein geschickt. Voraussetzung ist die
               Mitgliedschaft im SV Nord, siehe{" "}
