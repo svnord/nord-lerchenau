@@ -10,6 +10,7 @@ import {
 } from "@/lib/cms";
 import {
   getFupaUpcoming,
+  isFupaMatchCancelled,
   isOurTeam,
   pickUpcoming,
   resolveLiveFupaSlug,
@@ -29,7 +30,7 @@ type FixtureRow = {
   md: string;
   home: string;
   away: string;
-  time: string;
+  time: string | null;
   date: string;
   venue: string;
   featured?: boolean;
@@ -110,6 +111,7 @@ function fupaMatchToRow(
   ourSlug: string,
   teamLabel?: string,
 ): FixtureRow {
+  const cancelled = isFupaMatchCancelled(m);
   const isHome = isOurTeam(m.homeTeam, ourSlug);
   const kickoff = new Date(m.kickoff);
   const timeStr = kickoff.toLocaleTimeString("de-DE", {
@@ -132,10 +134,10 @@ function fupaMatchToRow(
     md: m.round?.number ? `${m.round.number}. Spieltag` : "",
     home: isHome ? "SV N Lerchenau" : m.homeTeam.name.middle,
     away: isHome ? m.awayTeam.name.middle : "SV N Lerchenau",
-    time: timeStr,
+    time: cancelled ? null : timeStr,
     date: dateStr,
     venue: isHome ? "Eschengarten" : "auswärts",
-    featured: isHome,
+    featured: isHome && !cancelled,
     teamLabel,
   };
 }
@@ -253,16 +255,13 @@ export async function MatchdayBlock() {
         <FadeUp className="mb-7 flex items-end justify-between gap-4">
           <div>
             <SectionEyebrow number="01" label="Matchday" />
-            <h2
-              className="mt-3 font-display font-black leading-[0.95] text-nord-ink"
-              style={{ fontSize: "clamp(40px, 5vw, 72px)" }}
-            >
+            <h2 className="text-heading mt-3 font-display font-black leading-[0.95] text-nord-ink">
               {isExtended ? "Nächste Spiele." : "Wochenendplan."}
             </h2>
           </div>
           <Link
             href="/fussball"
-            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
+            className="hidden min-h-11 items-center py-2 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2 md:inline-flex"
           >
             Alle Spiele →
           </Link>
@@ -270,8 +269,8 @@ export async function MatchdayBlock() {
 
         <div>
           {rows.length > 0 ? (
-            <div className="overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
-              <div className="flex items-center justify-between bg-nord-navy px-5 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-white">
+            <div className="overflow-hidden rounded-card border border-[#bfbab0] bg-nord-paper-2">
+              <div className="flex items-center justify-between bg-nord-navy px-5 py-3.5 font-mono text-meta uppercase tracking-[0.18em] text-white">
                 <span>
                   {isExtended
                     ? "Nächste Spiele"
@@ -292,44 +291,50 @@ export async function MatchdayBlock() {
                     }`}
                   >
                     <div className="text-center">
-                      <div className="font-display text-[22px] font-black leading-none text-nord-navy sm:text-[26px]">
-                        {f.time}
-                      </div>
-                      <div className="mt-1 font-mono text-[10px] tracking-[0.12em] text-nord-muted">
-                        {showRowDate ? f.date.split(" ·")[0] : "Uhr"}
-                      </div>
+                      {f.time === null ? (
+                        <span className="font-display text-meta font-bold text-nord-red">
+                          Abgesagt
+                        </span>
+                      ) : (
+                        <div className="font-display text-heading font-black leading-none text-nord-navy">
+                          {f.time}
+                        </div>
+                      )}
+                      {(showRowDate || f.time !== null) && (
+                        <div className="mt-1 font-mono text-meta tracking-[0.12em] text-nord-muted">
+                          {showRowDate ? f.date.split(" ·")[0] : "Uhr"}
+                        </div>
+                      )}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {f.teamLabel ? (
-                          <span className="inline-flex items-center rounded-full bg-nord-navy/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                          <span className="inline-flex items-center font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-navy">
                             {f.teamLabel}
                           </span>
                         ) : null}
-                        <span className="truncate font-mono text-[10px] uppercase tracking-[0.18em] text-nord-muted">
+                        <span className="truncate font-mono text-meta uppercase tracking-[0.18em] text-nord-muted">
                           {f.comp}
                           {f.md ? ` · ${f.md}` : ""}
                         </span>
                       </div>
-                      <div className="mt-1 font-display text-[16px] font-extrabold leading-snug sm:text-[20px]">
+                      <div className="mt-1 font-display text-body font-extrabold leading-snug sm:text-heading">
                         {f.home} <span className="text-nord-gold">vs</span>{" "}
                         {f.away}
                       </div>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-nord-muted sm:hidden">
+                      <div className="mt-1.5 flex flex-wrap items-center gap-2 text-meta text-nord-muted sm:hidden">
                         <span>{f.venue}</span>
                         {f.featured ? (
-                          <span className="inline-flex items-center rounded-full bg-nord-gold px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                          <span className="inline-flex items-center rounded-md bg-nord-gold px-2 py-0.5 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-navy">
                             Top-Spiel
                           </span>
                         ) : null}
                       </div>
                     </div>
                     <div className="hidden text-right sm:block">
-                      <div className="text-[11px] text-nord-muted">
-                        {f.venue}
-                      </div>
+                      <div className="text-meta text-nord-muted">{f.venue}</div>
                       {f.featured ? (
-                        <div className="mt-1.5 inline-flex items-center rounded-full border border-nord-gold bg-nord-gold px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                        <div className="mt-1.5 inline-flex items-center rounded-md border border-nord-gold bg-nord-gold px-2 py-0.5 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-navy">
                           Top-Spiel
                         </div>
                       ) : null}
@@ -339,7 +344,7 @@ export async function MatchdayBlock() {
               ))}
             </div>
           ) : (
-            <div className="flex items-center justify-center rounded-2xl border border-dashed border-nord-line bg-nord-paper-2 px-6 py-12 text-center text-sm text-nord-muted">
+            <div className="flex items-center justify-center rounded-card border border-dashed border-nord-line bg-nord-paper-2 px-6 py-12 text-center text-body text-nord-muted">
               Aktuell keine Spiele geplant.
             </div>
           )}

@@ -70,6 +70,9 @@ jobs:
           PAYLOAD_SECRET: ci-secret-ci-secret-ci-secret-ci
           NEXT_PUBLIC_SERVER_URL: http://localhost:3000
 
+      - name: Prepare typography test pages
+        run: psql postgres://ci:ci@localhost:5432/ci -v ON_ERROR_STOP=1 -f tests/browser/fixtures.sql
+
       - name: Build
         run: bun run build
         env:
@@ -77,3 +80,12 @@ jobs:
           PAYLOAD_SECRET: ci-secret-ci-secret-ci-secret-ci
           NEXT_PUBLIC_SERVER_URL: http://localhost:3000
           REVALIDATE_SECRET: ci
+
+      - name: Check typography on public pages
+        run: |
+          bunx playwright install --with-deps chromium --only-shell
+          bun run test:typography
+        env:
+          DATABASE_URI: postgres://ci:ci@localhost:5432/ci?sslmode=disable
+          PAYLOAD_SECRET: ci-secret-ci-secret-ci-secret-ci
+          NEXT_PUBLIC_SERVER_URL: http://localhost:3000

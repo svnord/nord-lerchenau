@@ -306,13 +306,13 @@ const ROWS: Row[] = [
 export function ChronikVorstandschaften() {
   return (
     <div>
-      <p className="mb-4 max-w-prose text-sm leading-relaxed text-nord-muted md:text-base">
+      <p className="mb-4 max-w-prose text-body leading-relaxed text-nord-muted">
         Die Amtszeiten unserer Vorstandschaft, chronologisch geordnet von heute
         bis zur Gründung 1947.
       </p>
-      <div className="overflow-x-auto rounded-2xl border border-nord-line bg-white">
-        <table className="w-full min-w-[760px] text-sm">
-          <thead className="bg-nord-paper-2 text-left font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-muted">
+      <div className="overflow-x-auto rounded-card border border-nord-line bg-white">
+        <table className="w-full min-w-[760px] text-body">
+          <thead className="bg-nord-paper-2 text-left font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-muted">
             <tr>
               <th className="px-4 py-3">Jahr</th>
               <th className="px-4 py-3">1. Vorstand</th>
@@ -336,7 +336,7 @@ export function ChronikVorstandschaften() {
           </tbody>
         </table>
       </div>
-      <ol className="mt-4 space-y-1 font-mono text-[11px] text-nord-muted">
+      <ol className="mt-4 space-y-1 font-mono text-meta text-nord-muted">
         <li>*) Amt 2013 niedergelegt</li>
         <li>**) Amt 2014 niedergelegt</li>
         <li>***) ab 2016 Höfer Birgit</li>

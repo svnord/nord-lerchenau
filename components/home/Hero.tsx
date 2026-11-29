@@ -11,6 +11,7 @@ import {
   fupaMatchUrl,
   getFupaStandingForTeam,
   getFupaUpcoming,
+  isFupaMatchCancelled,
   isOurClub,
   isOurTeam,
   pickNext,
@@ -96,6 +97,7 @@ export async function Hero({ hero, slides }: Props) {
 
   const usingFallback = !herrenMatch && Boolean(fallbackEntry);
   const nextMatch = herrenMatch ?? fallbackEntry?.fupa ?? null;
+  const cancelled = isFupaMatchCancelled(nextMatch);
   const matchSlug = usingFallback
     ? (fallbackEntry?.team.fupaSlug ?? herrenSlug)
     : herrenSlug;
@@ -124,7 +126,9 @@ export async function Hero({ hero, slides }: Props) {
     nextMatch?.competition?.shortName ??
     nextMatch?.competition?.middleName ??
     (usingFallback ? "Jugend-Liga" : "Landesliga");
-  const matchDayBadge = kickoffDate ? formatKickoff(kickoffDate) : "";
+  const matchDayBadge =
+    kickoffDate &&
+    (cancelled ? formatShortDate(kickoffDate) : formatKickoff(kickoffDate));
   const matchDateLine = kickoffDate
     ? usingFallback && teamLabel
       ? `${teamLabel} · ${formatShortDate(kickoffDate)} · ${venueLabel}`
@@ -252,19 +256,23 @@ export async function Hero({ hero, slides }: Props) {
           <HeroStagger>
             <HeroItem>
               <div className="mb-6 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
+                <span
+                  className={`inline-flex items-center gap-1.5 font-mono font-bold uppercase tracking-[0.05em] text-white/90 ${cancelled ? "text-body" : "text-meta"}`}
+                >
                   <span
                     className="size-1.5 rounded-full bg-nord-red"
                     style={{ animation: "live-pulse 1.8s infinite" }}
                   />
-                  {usingFallback
-                    ? `Herren spielfrei · ${teamLabel ?? "Jugend"} am Ball`
-                    : isHome
-                      ? "Heimspieltag · Eschengarten"
-                      : "Auswärts · Ligaspiel"}
+                  {cancelled
+                    ? "Spiel abgesagt"
+                    : usingFallback
+                      ? `Herren spielfrei · ${teamLabel ?? "Jugend"} am Ball`
+                      : isHome
+                        ? "Heimspieltag · Eschengarten"
+                        : "Auswärts · Ligaspiel"}
                 </span>
                 {matchDayBadge ? (
-                  <span className="font-mono text-[11px] text-white/60">
+                  <span className="font-mono text-meta text-white/60">
                     {matchDayBadge.toUpperCase()}
                   </span>
                 ) : null}
@@ -273,20 +281,19 @@ export async function Hero({ hero, slides }: Props) {
 
             <HeroItem>
               {/* Vollständiger Vereinsname als Kicker mit geschütztem Leerzeichen vor e.V. */}
-              <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
+              <p className="mb-3 font-mono text-meta font-bold uppercase tracking-[0.05em] text-nord-gold/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]">
                 SV Nord München-Lerchenau&nbsp;e.V.
               </p>
               <h1
-                className="font-display font-black text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
+                className="text-title font-display font-black text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
                 style={{
-                  fontSize: "clamp(38px, 4.6vw, 80px)",
                   lineHeight: 0.92,
                   letterSpacing: "-0.025em",
                   margin: 0,
                 }}
               >
                 <span className="block uppercase">{line1}</span>
-                <span className="block font-serif italic font-bold text-nord-gold-ink">
+                <span className="block font-serif italic font-bold text-nord-gold">
                   {line2}
                 </span>
               </h1>
@@ -296,19 +303,19 @@ export async function Hero({ hero, slides }: Props) {
           <HeroStagger className="flex flex-wrap items-end gap-6 md:gap-10">
             <HeroItem>
               <div className="max-w-[440px]">
-                <p className="m-0 text-base leading-relaxed text-white/75">
+                <p className="m-0 text-body leading-relaxed text-white/75">
                   {subline}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   <Link
                     href={primary.href}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-nord-gold px-[18px] py-3 font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-nord-navy transition hover:-translate-y-px hover:shadow-[0_8px_20px_rgba(200,169,106,0.4)]"
+                    className="inline-flex items-center gap-2.5 rounded-[9px] bg-nord-gold px-[18px] py-3 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-navy transition hover:-translate-y-px hover:shadow-[0_8px_20px_rgba(200,169,106,0.4)]"
                   >
                     {primary.label}
                   </Link>
                   <Link
                     href={secondary.href}
-                    className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/5 px-[18px] py-3 font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-white backdrop-blur-sm transition hover:bg-white hover:text-nord-navy"
+                    className="inline-flex items-center gap-2.5 px-2 py-3 font-display text-body font-semibold uppercase tracking-[0.04em] text-white underline decoration-white/60 underline-offset-4 hover:text-nord-gold"
                   >
                     {secondary.label}
                   </Link>
@@ -318,16 +325,16 @@ export async function Hero({ hero, slides }: Props) {
 
             <HeroItem>
               <div className="border-l border-white/20 pl-5">
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+                <div className="font-mono text-meta uppercase tracking-[0.05em] text-white/60">
                   Gegründet
                 </div>
-                <div className="font-display text-[32px] font-black leading-none text-white">
+                <div className="font-display text-heading font-black leading-none text-white">
                   1947
                 </div>
-                <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+                <div className="mt-2 font-mono text-meta uppercase tracking-[0.05em] text-white/60">
                   Tabelle
                 </div>
-                <div className="font-display text-[32px] font-black leading-tight text-white">
+                <div className="font-display text-heading font-black leading-tight text-white">
                   {ourRank ?? "—"}
                   <span className="text-nord-gold">.</span>
                 </div>
@@ -336,9 +343,8 @@ export async function Hero({ hero, slides }: Props) {
           </HeroStagger>
         </div>
 
-        {/* RIGHT — 3D tilt / shine match card */}
         <HeroMatchCard
-          nextMatch={nextMatch}
+          cancelled={cancelled}
           opponent={opponent}
           opponentCrest={opponentCrest}
           kickoffTime={kickoffTime}

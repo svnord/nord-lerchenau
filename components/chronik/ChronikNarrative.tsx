@@ -121,31 +121,31 @@ export function ChronikNarrative() {
       {CHAPTERS.map((chapter) => (
         <article
           key={chapter.num}
-          className="overflow-hidden rounded-2xl border border-nord-line bg-white"
+          className="overflow-hidden rounded-card border border-nord-line bg-white"
         >
           <header className="border-b border-nord-line bg-nord-paper-2 px-6 py-5 md:px-10 md:py-7">
-            <div className="flex flex-wrap items-baseline gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-muted">
+            <div className="flex flex-wrap items-baseline gap-3 font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-muted">
               <span className="rounded-full bg-nord-navy px-2.5 py-1 text-white">
                 Kapitel {chapter.num}
               </span>
               <span className="text-nord-gold-ink">{chapter.era}</span>
             </div>
-            <h3 className="mt-3 font-display text-3xl font-black leading-[1.05] tracking-tight text-nord-ink md:text-4xl">
+            <h3 className="mt-3 font-display text-heading font-black leading-[1.05] tracking-tight text-nord-ink">
               {chapter.title}
             </h3>
-            <p className="mt-3 max-w-2xl font-display text-base leading-relaxed text-nord-muted md:text-lg">
+            <p className="mt-3 max-w-2xl font-display text-body leading-relaxed text-nord-muted">
               {chapter.lede}
             </p>
           </header>
 
           <div className="space-y-6 px-6 py-7 md:px-10 md:py-10">
-            <div className="space-y-5 text-base leading-[1.7] text-nord-ink">
+            <div className="space-y-5 text-body leading-[1.7] text-nord-ink">
               {chapter.paragraphs.map((p, idx) => (
                 <p
                   key={idx}
                   className={
                     idx === 0
-                      ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-6xl first-letter:font-black first-letter:leading-[0.85] first-letter:text-nord-navy"
+                      ? "first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-heading first-letter:font-black first-letter:leading-[0.85] first-letter:text-nord-navy"
                       : ""
                   }
                 >
@@ -155,11 +155,11 @@ export function ChronikNarrative() {
 
               {chapter.quote ? (
                 <blockquote className="mt-6 border-l-4 border-nord-gold bg-nord-paper-2 px-5 py-4">
-                  <p className="font-display text-lg italic leading-snug text-nord-ink md:text-xl">
+                  <p className="font-display text-body italic leading-snug text-nord-ink md:text-heading">
                     &bdquo;{chapter.quote.text}&ldquo;
                   </p>
                   {chapter.quote.source ? (
-                    <footer className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+                    <footer className="mt-2 font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
                       {chapter.quote.source}
                     </footer>
                   ) : null}
@@ -169,19 +169,19 @@ export function ChronikNarrative() {
 
             {chapter.highlights ? (
               <div>
-                <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+                <div className="mb-2 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                   Highlights
                 </div>
                 <ul className="grid gap-2 sm:grid-cols-3">
                   {chapter.highlights.map((h) => (
                     <li
                       key={h.label}
-                      className="rounded-xl border border-nord-line bg-nord-paper-2 p-4"
+                      className="rounded-card border border-nord-line bg-nord-paper-2 p-4"
                     >
-                      <div className="font-display text-xl font-black leading-none tracking-tight text-nord-ink">
+                      <div className="font-display text-heading font-black leading-none tracking-tight text-nord-ink">
                         {h.value}
                       </div>
-                      <div className="mt-1.5 text-[11px] leading-snug text-nord-muted">
+                      <div className="mt-1.5 text-meta leading-snug text-nord-muted">
                         {h.label}
                       </div>
                     </li>

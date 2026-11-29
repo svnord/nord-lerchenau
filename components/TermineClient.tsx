@@ -196,10 +196,10 @@ export function TermineClient({
           {byMonth.map(([key, group]) => (
             <section key={key} className="mt-14">
               <div className="mb-5 flex items-baseline justify-between border-b border-nord-line pb-2">
-                <h2 className="font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+                <h2 className="font-display text-heading font-black tracking-tight text-nord-ink">
                   {group.label}
                 </h2>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+                <span className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
                   {group.items.length}{" "}
                   {group.items.length === 1 ? "Termin" : "Termine"}
                 </span>
@@ -234,7 +234,7 @@ function Toolbar(props: {
   total: number;
 }) {
   return (
-    <div className="sticky top-2 z-20 mb-8 rounded-2xl border border-nord-line bg-white/85 p-4 shadow-sm backdrop-blur md:p-5">
+    <div className="sticky top-2 z-20 mb-8 rounded-card border border-nord-line bg-white/85 p-4 shadow-sm backdrop-blur md:p-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
           <svg
@@ -253,13 +253,13 @@ function Toolbar(props: {
             value={props.query}
             onChange={(e) => props.setQuery(e.target.value)}
             placeholder="Suche nach Team, Gegner, Termin…"
-            className="w-full rounded-lg border border-nord-line bg-white py-2.5 pl-10 pr-3 text-sm text-nord-ink placeholder:text-nord-muted focus:border-nord-navy focus:outline-none focus:ring-2 focus:ring-nord-navy/20"
+            className="w-full rounded-lg border border-nord-line bg-white py-2.5 pl-10 pr-3 text-body text-nord-ink placeholder:text-nord-muted focus:border-nord-navy focus:outline-none focus:ring-2 focus:ring-nord-navy/20"
           />
         </div>
         <select
           value={props.teamSlug}
           onChange={(e) => props.setTeamSlug(e.target.value)}
-          className="rounded-lg border border-nord-line bg-white px-3 py-2.5 text-sm text-nord-ink focus:border-nord-navy focus:outline-none focus:ring-2 focus:ring-nord-navy/20"
+          className="rounded-lg border border-nord-line bg-white px-3 py-2.5 text-body text-nord-ink focus:border-nord-navy focus:outline-none focus:ring-2 focus:ring-nord-navy/20"
         >
           <option value="">Alle Mannschaften</option>
           {props.teams.map((t) => (
@@ -272,7 +272,7 @@ function Toolbar(props: {
           <button
             type="button"
             onClick={props.onReset}
-            className="shrink-0 rounded-lg border border-nord-line bg-nord-paper-2 px-3 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-nord-ink transition hover:bg-nord-line"
+            className="shrink-0 rounded-lg border border-nord-line bg-nord-paper-2 px-3 py-2.5 font-mono text-body font-semibold uppercase tracking-[0.12em] text-nord-ink transition hover:bg-nord-line"
           >
             Zurücksetzen
           </button>
@@ -307,7 +307,7 @@ function Toolbar(props: {
           value={props.side}
           onChange={(v) => props.setSide(v as "all" | "home" | "away")}
         />
-        <span className="ml-auto self-center font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-nord-muted">
+        <span className="ml-auto self-center font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-muted">
           {props.total} {props.total === 1 ? "Treffer" : "Treffer"}
         </span>
       </div>
@@ -338,7 +338,7 @@ function FilterGroup({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(opt.value)}
-            className={`px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition ${
+            className={`px-3 py-1.5 font-mono text-body font-semibold uppercase tracking-[0.12em] transition ${
               active
                 ? "bg-nord-navy text-white"
                 : "text-nord-muted hover:bg-nord-paper-2 hover:text-nord-ink"
@@ -358,10 +358,10 @@ function HerrenShowcase({ entries }: { entries: ShowcaseEntry[] }) {
   return (
     <section className="mb-10">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="font-display text-xl font-black tracking-tight text-nord-ink md:text-2xl">
+        <h2 className="font-display text-heading font-black tracking-tight text-nord-ink">
           Herrenmannschaften
         </h2>
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+        <span className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
           Nächstes Spiel
         </span>
       </div>
@@ -377,11 +377,11 @@ function HerrenShowcase({ entries }: { entries: ShowcaseEntry[] }) {
 function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
   if (!entry.match) {
     return (
-      <div className="rounded-xl border border-dashed border-nord-line bg-white p-5 text-center">
-        <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+      <div className="rounded-card border border-dashed border-nord-line bg-white p-5 text-center">
+        <div className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
           {entry.teamName}
         </div>
-        <div className="mt-3 text-xs text-nord-muted">
+        <div className="mt-3 text-meta text-nord-muted">
           Kein geplantes Spiel.
         </div>
       </div>
@@ -405,13 +405,13 @@ function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
       href={m.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative overflow-hidden rounded-xl border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
+      className="group relative overflow-hidden rounded-card border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-nord-navy">
+        <div className="font-mono text-meta font-bold uppercase tracking-[0.15em] text-nord-navy">
           {entry.teamName}
         </div>
-        <span className="rounded-full bg-nord-navy/10 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-nord-navy">
+        <span className="rounded-full bg-nord-navy/10 px-2 py-0.5 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-navy">
           {countdown}
         </span>
       </div>
@@ -428,22 +428,22 @@ function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
           />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-display text-base font-bold leading-tight tracking-tight text-nord-ink">
+          <div className="truncate font-display text-body font-bold leading-tight tracking-tight text-nord-ink">
             {m.side === "home" ? "SV Nord" : m.opponent}
           </div>
-          <div className="mt-0.5 text-[11px] text-nord-muted">vs</div>
-          <div className="truncate font-display text-base font-bold leading-tight tracking-tight text-nord-ink">
+          <div className="mt-0.5 text-meta text-nord-muted">vs</div>
+          <div className="truncate font-display text-body font-bold leading-tight tracking-tight text-nord-ink">
             {m.side === "home" ? m.opponent : "SV Nord"}
           </div>
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-nord-line pt-3 text-[11px]">
+      <div className="mt-4 flex items-center justify-between border-t border-nord-line pt-3 text-meta">
         <div className="font-mono font-semibold uppercase tracking-[0.12em] text-nord-ink">
           {day} {month} · {time}
         </div>
         <div
-          className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] ${
+          className={`rounded-full px-2 py-0.5 font-mono text-meta font-semibold uppercase tracking-[0.12em] ${
             m.side === "home"
               ? "bg-nord-sky/20 text-nord-navy"
               : "bg-nord-paper-2 text-nord-muted"
@@ -453,7 +453,7 @@ function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
         </div>
       </div>
       {m.competition ? (
-        <div className="mt-2 truncate text-[10px] text-nord-muted">
+        <div className="mt-2 truncate text-meta text-nord-muted">
           {m.competition}
         </div>
       ) : null}
@@ -463,7 +463,7 @@ function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
 
 function EmptyState({ hasFilters }: { hasFilters: boolean }) {
   return (
-    <div className="mt-8 rounded-2xl border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+    <div className="mt-8 rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-body text-nord-muted">
       {hasFilters ? (
         <>
           Keine Treffer für die gewählten Filter. Probier einen anderen Zeitraum
@@ -497,11 +497,11 @@ function StatChip({
         ? "bg-nord-gold text-nord-ink"
         : "bg-white border border-nord-line text-nord-ink";
   return (
-    <div className={`rounded-xl p-4 ${styles}`}>
-      <div className="font-display text-3xl font-black leading-none md:text-4xl">
+    <div className={`rounded-card p-4 ${styles}`}>
+      <div className="font-display text-heading font-black leading-none">
         {value}
       </div>
-      <div className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] opacity-80">
+      <div className="mt-2 font-mono text-meta font-semibold uppercase tracking-[0.15em] opacity-80">
         {label}
       </div>
     </div>
@@ -539,14 +539,14 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
         href={item.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative block overflow-hidden rounded-2xl bg-nord-navy p-8 text-white shadow-[0_30px_60px_-20px_rgba(11,27,63,0.5)] transition hover:-translate-y-0.5"
+        className="group relative block overflow-hidden rounded-card bg-nord-navy p-8 text-white shadow-[0_30px_60px_-20px_rgba(11,27,63,0.5)] transition hover:-translate-y-0.5"
       >
         <div
           aria-hidden
           className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(110,199,234,0.35)_0%,transparent_60%)]"
         />
         <div className="relative">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-gold">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold">
             <span className="rounded-full bg-nord-gold/20 px-2 py-1 text-nord-gold">
               Nächstes Spiel
             </span>
@@ -568,13 +568,13 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
               isUs={item.side === "home"}
             />
             <div className="flex flex-col items-center gap-1">
-              <span className="font-display text-4xl font-black leading-none text-white/40 md:text-5xl">
+              <span className="font-display text-heading font-black leading-none text-white/40">
                 vs
               </span>
-              <span className="font-display text-4xl font-black tracking-tight text-white md:text-5xl">
+              <span className="font-display text-heading font-black tracking-tight text-white">
                 {time}
               </span>
-              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white/60">
+              <span className="mt-1 font-mono text-meta uppercase tracking-[0.15em] text-white/60">
                 {dateLine}
               </span>
             </div>
@@ -586,7 +586,7 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
             />
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/70">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-meta text-white/70">
             <div className="font-mono uppercase tracking-[0.12em]">
               {item.teamName}
               {item.venue ? ` · ${item.venue}` : ""}
@@ -601,23 +601,23 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-nord-gold/40 bg-gradient-to-br from-nord-gold via-[#f0c44c] to-[#e6b035] p-8 text-nord-ink shadow-[0_30px_60px_-20px_rgba(201,160,46,0.4)]">
-      <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-navy">
+    <div className="relative overflow-hidden rounded-card border border-nord-gold/40 bg-gradient-to-br from-nord-gold via-[#f0c44c] to-[#e6b035] p-8 text-nord-ink shadow-[0_30px_60px_-20px_rgba(201,160,46,0.4)]">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-navy">
         <span className="rounded-full bg-nord-navy px-2 py-1 text-white">
           Nächster Termin
         </span>
         <span>·</span>
         <span>{countdown}</span>
       </div>
-      <h3 className="mt-5 font-display text-4xl font-black leading-[0.95] tracking-tight md:text-5xl">
+      <h3 className="mt-5 font-display text-heading font-black leading-[0.95] tracking-tight">
         {item.title}
       </h3>
-      <div className="mt-3 font-display text-lg font-semibold">
+      <div className="mt-3 font-display text-body font-semibold">
         {dateLine} · {time} Uhr
         {item.location ? ` · ${item.location}` : null}
       </div>
       {item.description ? (
-        <p className="mt-4 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-nord-ink/80">
+        <p className="mt-4 max-w-2xl whitespace-pre-line text-body leading-relaxed text-nord-ink/80">
           {item.description}
         </p>
       ) : null}
@@ -626,7 +626,7 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
           href={item.ctaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-nord-navy px-4 py-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.04em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-nord-navy px-4 py-2.5 font-display text-body font-semibold uppercase tracking-[0.04em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
         >
           Zur Anmeldung ↗
         </a>
@@ -666,7 +666,7 @@ function TeamBlock({
             loading="lazy"
           />
         ) : (
-          <span className="font-display text-lg font-black text-white">
+          <span className="font-display text-body font-black text-white">
             {name
               .split(/\s+/)
               .map((p) => p[0])
@@ -678,7 +678,7 @@ function TeamBlock({
         )}
       </div>
       <div
-        className={`font-display text-lg font-black leading-tight tracking-tight md:text-xl ${
+        className={`font-display text-body font-black leading-tight tracking-tight md:text-heading ${
           isUs ? "text-nord-gold" : "text-white"
         }`}
       >
@@ -707,7 +707,7 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-stretch gap-4 overflow-hidden rounded-xl border border-nord-line bg-white transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
+          className="group flex items-stretch gap-4 overflow-hidden rounded-card border border-nord-line bg-white transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
         >
           <DateTile weekday={weekday} day={day} month={month} tone="navy" />
           <div className="flex min-w-0 flex-1 items-center gap-4 py-3 pr-4">
@@ -717,7 +717,7 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
               side={item.side}
             />
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.12em]">
                 <span
                   className={`rounded-full px-2 py-0.5 ${
                     item.side === "home"
@@ -729,18 +729,18 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
                 </span>
                 <span className="text-nord-muted">{item.teamName}</span>
               </div>
-              <div className="mt-1.5 truncate font-display text-base font-bold tracking-tight text-nord-ink md:text-lg">
+              <div className="mt-1.5 truncate font-display text-body font-bold tracking-tight text-nord-ink">
                 {item.side === "home" ? "SV Nord" : item.opponent}{" "}
                 <span className="text-nord-muted">vs</span>{" "}
                 {item.side === "home" ? item.opponent : "SV Nord"}
               </div>
-              <div className="mt-0.5 truncate text-[11px] text-nord-muted">
+              <div className="mt-0.5 truncate text-meta text-nord-muted">
                 {time} Uhr
                 {item.competition ? ` · ${item.competition}` : null}
                 {item.venue ? ` · ${item.venue}` : null}
               </div>
             </div>
-            <div className="hidden shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-nord-muted group-hover:text-nord-navy md:block">
+            <div className="hidden shrink-0 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-muted group-hover:text-nord-navy md:block">
               bfv.de →
             </div>
           </div>
@@ -750,24 +750,24 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
   }
 
   return (
-    <li className="flex items-stretch gap-4 overflow-hidden rounded-xl border border-nord-gold/40 bg-gradient-to-br from-[#fffbef] to-white">
+    <li className="flex items-stretch gap-4 overflow-hidden rounded-card border border-nord-gold/40 bg-gradient-to-br from-[#fffbef] to-white">
       <DateTile weekday={weekday} day={day} month={month} tone="gold" />
       <div className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-4">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.12em]">
             <span className="rounded-full bg-nord-gold/25 px-2 py-0.5 text-nord-ink">
               Vereinstermin
             </span>
           </div>
-          <div className="mt-1.5 truncate font-display text-base font-bold tracking-tight text-nord-ink md:text-lg">
+          <div className="mt-1.5 truncate font-display text-body font-bold tracking-tight text-nord-ink">
             {item.title}
           </div>
-          <div className="mt-0.5 truncate text-[11px] text-nord-muted">
+          <div className="mt-0.5 truncate text-meta text-nord-muted">
             {time} Uhr
             {item.location ? ` · ${item.location}` : null}
           </div>
           {item.description ? (
-            <p className="mt-1.5 line-clamp-2 max-w-prose text-[12px] leading-snug text-nord-ink/70">
+            <p className="mt-1.5 line-clamp-2 max-w-prose text-body leading-snug text-nord-ink/70">
               {item.description}
             </p>
           ) : null}
@@ -776,7 +776,7 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
               href={item.ctaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
+              className="mt-2 inline-flex items-center gap-1 font-mono text-body font-bold uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
             >
               Zur Anmeldung ↗
             </a>
@@ -804,13 +804,13 @@ function DateTile({
     <div
       className={`flex w-16 shrink-0 flex-col items-center justify-center gap-0.5 ${toneClass} md:w-20`}
     >
-      <span className="font-mono text-[9px] uppercase tracking-[0.12em] opacity-80">
+      <span className="font-mono text-meta uppercase tracking-[0.12em] opacity-80">
         {weekday}
       </span>
-      <span className="font-display text-2xl font-black leading-none md:text-3xl">
+      <span className="font-display text-heading font-black leading-none">
         {day}
       </span>
-      <span className="font-mono text-[9px] uppercase tracking-[0.12em] opacity-80">
+      <span className="font-mono text-meta uppercase tracking-[0.12em] opacity-80">
         {month}
       </span>
     </div>
@@ -860,7 +860,7 @@ function Crest({
           loading="lazy"
         />
       ) : (
-        <span className="text-[10px] font-bold text-nord-muted">·</span>
+        <span className="text-meta font-bold text-nord-muted">·</span>
       )}
     </div>
   );

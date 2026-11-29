@@ -119,3 +119,7 @@ CREDENTIALS.local.md
 # Konten, Kosten und offenen Punkten und gehoert nicht in ein oeffentliches
 # Repository. Die Quelle liegt lokal unter Uebergabe/handbuch-quelle/.
 Uebergabe/
+
+# Playwright browser tests
+/test-results/
+/playwright-report/

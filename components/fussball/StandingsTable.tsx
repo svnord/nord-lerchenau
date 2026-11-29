@@ -38,20 +38,20 @@ export function StandingsTable({
       : `Saison ${season}`;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl bg-nord-ink text-white">
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.18em]">
+    <div className="flex flex-col overflow-hidden rounded-card bg-nord-ink text-white">
+      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-meta uppercase tracking-[0.18em]">
         <span>{competitionName ?? "Liga-Tabelle"}</span>
         <span className="text-nord-gold">{roundLabel}</span>
       </div>
 
       {rows.length === 0 ? (
-        <div className="px-5 py-10 text-center text-sm text-white/50">
+        <div className="px-5 py-10 text-center text-body text-white/50">
           Tabelle nicht verfügbar.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <div className="min-w-[420px]">
-            <div className="grid grid-cols-[32px_1fr_28px_28px_28px_28px_44px] items-center gap-2 border-b border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white/50 sm:grid-cols-[36px_1fr_28px_28px_28px_28px_36px_44px]">
+            <div className="grid grid-cols-[32px_1fr_28px_28px_28px_28px_44px] items-center gap-2 border-b border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-meta font-bold uppercase tracking-[0.12em] text-white/50 sm:grid-cols-[36px_1fr_28px_28px_28px_28px_36px_44px]">
               <span>#</span>
               <span>Team</span>
               <span className="text-right">Sp</span>
@@ -79,7 +79,7 @@ export function StandingsTable({
               return (
                 <div
                   key={r.team.slug}
-                  className={`grid grid-cols-[32px_1fr_28px_28px_28px_28px_44px] items-center gap-2 border-b border-white/[0.06] px-3 py-1.5 text-[13px] tabular-nums sm:grid-cols-[36px_1fr_28px_28px_28px_28px_36px_44px] ${
+                  className={`grid grid-cols-[32px_1fr_28px_28px_28px_28px_44px] items-center gap-2 border-b border-white/[0.06] px-3 py-1.5 text-body tabular-nums sm:grid-cols-[36px_1fr_28px_28px_28px_28px_36px_44px] ${
                     us
                       ? "bg-[linear-gradient(90deg,rgba(200,169,106,0.18),transparent_70%)]"
                       : ""
@@ -87,7 +87,7 @@ export function StandingsTable({
                 >
                   <span>
                     <span
-                      className={`inline-flex size-5 items-center justify-center rounded text-[11px] font-bold sm:size-6 ${
+                      className={`inline-flex size-5 items-center justify-center rounded text-meta font-bold sm:size-6 ${
                         us
                           ? "bg-nord-gold text-nord-navy"
                           : "bg-white/[0.08] text-white"
@@ -97,11 +97,11 @@ export function StandingsTable({
                     </span>
                   </span>
                   <span
-                    className={`min-w-0 truncate font-display text-sm ${us ? "font-black" : "font-bold"}`}
+                    className={`min-w-0 truncate font-display text-body ${us ? "font-black" : "font-bold"}`}
                   >
                     {r.team.name.middle}
                     {us ? (
-                      <span className="ml-2 text-[10px] tracking-[0.18em] text-nord-gold">
+                      <span className="ml-2 text-meta tracking-[0.18em] text-nord-gold">
                         WIR
                       </span>
                     ) : null}
@@ -128,7 +128,7 @@ export function StandingsTable({
           href={fupaUrl ?? FUPA_CLUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="border-t border-white/10 px-5 py-3 text-center font-mono text-[11px] uppercase tracking-[0.16em] text-white/60 transition hover:text-nord-gold"
+          className="border-t border-white/10 px-5 py-3 text-center font-mono text-body uppercase tracking-[0.16em] text-white/60 transition hover:text-nord-gold"
         >
           Komplette Tabelle auf fupa ↗
         </a>

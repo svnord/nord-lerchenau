@@ -187,12 +187,12 @@ export async function Footer() {
         <div className="border-b border-white/10">
           <div className="mx-auto w-full max-w-[1320px] px-6 py-8 md:px-7">
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-gold">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold">
                 Unsere Partner
               </div>
               <Link
                 href="/sponsoren"
-                className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/50 transition hover:text-nord-gold"
+                className="font-mono text-body font-bold uppercase tracking-[0.18em] text-white/50 transition hover:text-nord-gold"
               >
                 Alle Partner →
               </Link>
@@ -222,7 +222,7 @@ export async function Footer() {
                       className="h-7 w-[8.5rem] object-contain"
                     />
                   ) : (
-                    <span className="font-display text-[12px] font-semibold uppercase tracking-[0.05em]">
+                    <span className="font-display text-meta font-semibold uppercase tracking-[0.05em]">
                       {s.name}
                     </span>
                   );
@@ -273,21 +273,21 @@ export async function Footer() {
             size={60}
             className="drop-shadow-[0_4px_10px_rgba(0,0,0,0.25)]"
           />
-          <div className="mt-4 font-display text-[18px] font-black uppercase tracking-[-0.01em]">
+          <div className="mt-4 font-display text-body font-black uppercase tracking-[-0.01em]">
             SV NORD
           </div>
-          <div className="mt-0.5 font-mono text-[10px] tracking-[0.22em] text-white/60">
+          <div className="mt-0.5 font-mono text-meta tracking-[0.22em] text-white/60">
             MÜNCHEN-LERCHENAU · 1947
           </div>
           {firstAddress ? (
-            <div className="mt-5 text-[13px] leading-relaxed text-white/70">
+            <div className="mt-5 text-body leading-relaxed text-white/70">
               {firstAddress.street}
               <br />
               {firstAddress.postalCode} {firstAddress.city}
             </div>
           ) : null}
           {contact.email ? (
-            <div className="mt-3 space-y-1 text-[13px] text-white/70">
+            <div className="mt-3 space-y-1 text-body text-white/70">
               <div>
                 <a
                   href={`mailto:${contact.email}`}
@@ -297,7 +297,7 @@ export async function Footer() {
                 </a>
               </div>
               {contact.phone ? (
-                <div className="font-mono text-xs">{contact.phone}</div>
+                <div className="font-mono text-meta">{contact.phone}</div>
               ) : null}
             </div>
           ) : null}
@@ -305,7 +305,7 @@ export async function Footer() {
 
         {columns.map((col) => (
           <div key={col.title}>
-            <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+            <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold">
               {col.title}
             </div>
             <ul className="mt-4 space-y-2.5">
@@ -313,7 +313,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-display text-[14px] font-medium uppercase tracking-[0.04em] text-white/80 transition hover:text-nord-gold"
+                    className="font-display text-body font-medium uppercase tracking-[0.04em] text-white/80 transition hover:text-nord-gold"
                   >
                     {link.label}
                   </Link>
@@ -329,14 +329,14 @@ export async function Footer() {
           href="https://svnord.featurebase.app/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-nord-gold px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.04em] text-nord-navy transition hover:-translate-y-px hover:shadow-[0_8px_20px_rgba(200,169,106,0.4)]"
+          className="inline-flex items-center gap-2 rounded-full bg-nord-gold px-5 py-3 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-navy transition hover:-translate-y-px hover:shadow-[0_8px_20px_rgba(200,169,106,0.4)]"
         >
           Änderung beantragen <span aria-hidden="true">↗</span>
         </a>
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-3 px-6 py-6 text-[11px] text-white/50 md:flex-row md:items-center md:px-7">
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start justify-between gap-3 px-6 py-6 text-meta text-white/50 md:flex-row md:items-center md:px-7">
           <div className="font-mono tracking-[0.04em]">
             © {year} {siteName} · Einmal Nordler, immer Nordler.
           </div>

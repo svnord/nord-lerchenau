@@ -101,7 +101,7 @@ function IgScreenClone({
             href={IG_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 text-[13px] leading-snug"
+            className="flex-1 text-body leading-snug"
           >
             <div className="font-bold">Folge uns auf Instagram</div>
             <div className="mt-0.5 text-[#1f3a8a]">@{IG_HANDLE}</div>
@@ -112,7 +112,7 @@ function IgScreenClone({
         </div>
 
         {/* Name + bio */}
-        <div className="px-4 pt-3 text-[13px] leading-snug">
+        <div className="px-4 pt-3 text-body leading-snug">
           <div className="font-bold">SV Nord München-Lerchenau e.V.</div>
           <div className="text-black/55">Sportverein</div>
           <div className="mt-0.5">
@@ -138,7 +138,7 @@ function IgScreenClone({
             href={IG_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-lg bg-[#0095f6] py-1.5 text-center text-[13px] font-semibold text-white"
+            className="flex-1 rounded-lg bg-[#0095f6] py-1.5 text-center text-body font-semibold text-white"
           >
             Folgen
           </a>
@@ -146,7 +146,7 @@ function IgScreenClone({
             href={IG_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-lg bg-black/[0.06] py-1.5 text-center text-[13px] font-semibold"
+            className="flex-1 rounded-lg bg-black/[0.06] py-1.5 text-center text-body font-semibold"
           >
             Nachricht
           </a>
@@ -182,9 +182,7 @@ function IgScreenClone({
                   loading="lazy"
                 />
               </div>
-              <span className="max-w-[56px] truncate text-[10px]">
-                {h.label}
-              </span>
+              <span className="max-w-[56px] truncate text-meta">{h.label}</span>
             </div>
           ))}
         </div>
@@ -313,14 +311,11 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
           <div className="min-w-0">
             <SectionEyebrow number="04" label="Social" />
-            <h2
-              className="mt-3 font-display font-black leading-[0.95] text-nord-ink"
-              style={{ fontSize: "clamp(40px, 5vw, 72px)" }}
-            >
+            <h2 className="text-heading mt-3 font-display font-black leading-[0.95] text-nord-ink">
               Instagram &amp;{" "}
               <span className="text-nord-gold">Vereinsleben.</span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-nord-muted md:text-base">
+            <p className="mt-3 max-w-xl text-body leading-relaxed text-nord-muted">
               Vom Heimspiel im Eschengarten bis zum Trainerteam der U8 — alles,
               was uns als Verein bewegt, sammeln wir hier. Folge{" "}
               <Link
@@ -338,13 +333,13 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
             href={IG_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-full border border-nord-line bg-white px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
+            className="hidden rounded-full border border-nord-line bg-white px-4 py-2.5 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
           >
             Profil öffnen ↗
           </Link>
         </div>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.1fr_1fr]">
           {/* iPhone mockup embed column */}
           <div className="relative flex justify-center">
             <div className="absolute -inset-2 -z-10 rounded-[60px] bg-gradient-to-tr from-[#fdc468]/30 via-[#e1306c]/25 to-[#5851db]/25 blur-3xl" />
@@ -377,7 +372,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                   <div className="relative h-[760px] overflow-hidden rounded-[2.6rem] bg-white md:h-[800px]">
                     {/* Status bar */}
                     <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-12 items-center justify-between px-7 text-nord-ink">
-                      <span className="font-display text-[15px] font-bold tracking-tight tabular-nums">
+                      <span className="font-display text-body font-bold tracking-tight tabular-nums">
                         {clock || "—:—"}
                       </span>
                       <span className="flex items-center gap-1.5">
@@ -440,7 +435,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
 
           {/* Right column: stats + tags + related socials */}
           <div className="flex flex-col gap-5">
-            <div className="rounded-2xl border border-nord-line bg-white p-6 md:p-8">
+            <div className="rounded-card border border-nord-line bg-white p-6 md:p-8">
               <div className="flex items-center gap-3">
                 <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-tr from-[#fdc468] via-[#e1306c] to-[#5851db] text-white">
                   <svg
@@ -469,15 +464,15 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                   </svg>
                 </div>
                 <div className="min-w-0">
-                  <div className="font-display text-lg font-black tracking-tight text-nord-ink">
+                  <div className="font-display text-body font-black tracking-tight text-nord-ink">
                     @{IG_HANDLE}
                   </div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+                  <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
                     Hauptkanal · SV Nord
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-nord-muted">
+              <p className="mt-4 text-body leading-relaxed text-nord-muted">
                 Matchday, Vereinsleben, Jugendarbeit, Aufstieg und Ankündigungen
                 — direkt aus dem Eschengarten.
               </p>
@@ -487,17 +482,17 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                   href={IG_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-xl bg-nord-paper-2 px-4 py-3 transition hover:bg-nord-ink hover:text-nord-paper"
+                  className="group flex items-center justify-between gap-4 rounded-card bg-nord-paper-2 px-4 py-3 transition hover:bg-nord-ink hover:text-nord-paper"
                 >
                   <span className="min-w-0">
-                    <span className="block font-display text-sm font-black tracking-tight text-nord-ink transition group-hover:text-nord-paper">
+                    <span className="block font-display text-body font-black tracking-tight text-nord-ink transition group-hover:text-nord-paper">
                       Folge uns auf Instagram
                     </span>
-                    <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted transition group-hover:text-nord-paper/70">
+                    <span className="mt-0.5 block font-mono text-meta uppercase tracking-[0.14em] text-nord-muted transition group-hover:text-nord-paper/70">
                       @{IG_HANDLE} · tägliche Einblicke
                     </span>
                   </span>
-                  <span className="shrink-0 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-nord-gold-ink transition group-hover:translate-x-0.5">
+                  <span className="shrink-0 font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-gold-ink transition group-hover:translate-x-0.5">
                     Folgen ↗
                   </span>
                 </Link>
@@ -507,7 +502,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                 {HIGHLIGHT_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-nord-paper-2 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.06em] text-nord-muted"
+                    className="rounded-full bg-nord-paper-2 px-3 py-1 font-mono text-meta font-semibold tracking-[0.06em] text-nord-muted"
                   >
                     {tag}
                   </span>
@@ -515,11 +510,11 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-nord-line bg-nord-ink p-6 text-white md:p-7">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+            <div className="rounded-card border border-nord-line bg-nord-ink p-6 text-white md:p-7">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold">
                 Mehr vom SV Nord
               </div>
-              <h3 className="mt-2 font-display text-xl font-black tracking-tight">
+              <h3 className="mt-2 font-display text-heading font-black tracking-tight">
                 Folge uns auf allen Kanälen
               </h3>
               <ul className="mt-4 divide-y divide-white/10">
@@ -532,14 +527,14 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                       className="group flex items-center justify-between gap-4"
                     >
                       <div className="min-w-0">
-                        <div className="font-display text-sm font-black tracking-tight">
+                        <div className="font-display text-body font-black tracking-tight">
                           {s.label}
                         </div>
-                        <div className="mt-0.5 truncate text-[11px] text-white/60">
+                        <div className="mt-0.5 truncate text-meta text-white/60">
                           {s.desc}
                         </div>
                       </div>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold transition group-hover:translate-x-0.5">
+                      <span className="font-mono text-meta uppercase tracking-[0.16em] text-nord-gold transition group-hover:translate-x-0.5">
                         Öffnen ↗
                       </span>
                     </a>
@@ -555,15 +550,15 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-nord-line pb-5">
             <div className="flex items-end gap-4">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+                <div className="flex items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold">
                   <span className="size-1.5 rounded-full bg-nord-gold" />
                   Galerie
                 </div>
-                <h3 className="mt-2 font-display text-3xl font-black leading-none tracking-tight text-nord-ink md:text-4xl">
+                <h3 className="mt-2 font-display text-heading font-black leading-none tracking-tight text-nord-ink">
                   Aus dem Vereinsleben
                 </h3>
               </div>
-              <span className="mb-1 hidden rounded-full bg-nord-paper-2 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-muted sm:inline-flex">
+              <span className="mb-1 hidden rounded-full bg-nord-paper-2 px-3 py-1 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-muted sm:inline-flex">
                 {shots.length} Momente
               </span>
             </div>
@@ -571,7 +566,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
               href={IG_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#fdc468] via-[#e1306c] to-[#5851db] p-[1.5px] font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition hover:shadow-[0_8px_24px_-10px_rgba(225,48,108,0.6)]"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#fdc468] via-[#e1306c] to-[#5851db] p-[1.5px] font-mono text-body font-bold uppercase tracking-[0.14em] transition hover:shadow-[0_8px_24px_-10px_rgba(225,48,108,0.6)]"
             >
               <span className="inline-flex items-center gap-2 rounded-full bg-nord-paper-2 px-4 py-2 text-nord-ink transition group-hover:bg-transparent group-hover:text-white">
                 Mehr auf Instagram
@@ -592,7 +587,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className="group relative block w-full overflow-hidden rounded-[20px] bg-nord-navy text-left shadow-sm ring-1 ring-nord-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(11,27,63,0.55)] hover:ring-2 hover:ring-nord-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold motion-reduce:transform-none motion-reduce:transition-none"
+                  className="group relative block w-full overflow-hidden rounded-card bg-nord-navy text-left shadow-sm ring-1 ring-nord-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(11,27,63,0.55)] hover:ring-2 hover:ring-nord-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <Image
                     src={shot.src}
@@ -607,12 +602,12 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 top-1/2 bg-[linear-gradient(180deg,rgba(11,27,63,0)_0%,rgba(8,18,46,0.85)_100%)]" />
 
                   {/* index chip */}
-                  <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/25 bg-black/35 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/85 backdrop-blur-sm">
+                  <span className="absolute left-3 top-3 inline-flex items-center rounded-full border border-white/25 bg-black/35 px-2 py-0.5 font-mono text-meta font-bold uppercase tracking-[0.14em] text-white/85 backdrop-blur-sm">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
 
                   {/* hover IG pill */}
-                  <span className="absolute right-3 top-3 flex translate-y-1 items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-nord-navy opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="absolute right-3 top-3 flex translate-y-1 items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.12em] text-nord-navy opacity-0 backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -641,10 +636,10 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                   </span>
 
                   <div className="absolute inset-x-3.5 bottom-3.5 text-white">
-                    <div className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-nord-gold drop-shadow">
+                    <div className="font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-gold drop-shadow">
                       {shot.sub}
                     </div>
-                    <div className="mt-0.5 font-display text-[16px] font-black leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+                    <div className="mt-0.5 font-display text-body font-black leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
                       {shot.caption}
                     </div>
                   </div>
@@ -744,14 +739,14 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
               style={{ width: "auto", height: "auto" }}
               className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
-            <div className="w-full max-w-2xl rounded-2xl bg-white/[0.06] px-5 py-4 text-center backdrop-blur">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="w-full max-w-2xl rounded-card bg-white/[0.06] px-5 py-4 text-center backdrop-blur">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 {activeShot.sub}
               </div>
-              <div className="mt-1 font-display text-lg font-black text-white md:text-xl">
+              <div className="mt-1 font-display text-body font-black text-white md:text-heading">
                 {activeShot.caption}
               </div>
-              <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+              <div className="mt-2 font-mono text-meta uppercase tracking-[0.14em] text-white/50">
                 {(lightboxIdx ?? 0) + 1} / {shots.length} · Esc zum Schließen ·
                 ← / → zum Blättern
               </div>

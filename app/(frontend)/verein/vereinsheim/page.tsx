@@ -29,18 +29,18 @@ export default async function VereinsheimPage() {
         lede={page.intro ?? "Seit 1986 unser Zuhause im Eschenviertel."}
       />
       <article className="mx-auto max-w-3xl px-6 py-16 md:py-20">
-        <div className="mb-8 rounded-2xl border border-nord-line bg-nord-paper-2 p-5 md:p-6">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+        <div className="mb-8 rounded-card border border-nord-line bg-nord-paper-2 p-5 md:p-6">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
             SV Nord München-Lerchenau e.V.
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-nord-ink md:text-base">
+          <p className="mt-2 text-body leading-relaxed text-nord-ink">
             Heimat im Münchner Norden seit 1947.
           </p>
           <a
             href={ESCHENGARTEN_MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-2 rounded-full bg-nord-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-nord-ink px-4 py-2 font-mono text-body font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
           >
             Eschengarten · Saisonale Speisekarte · Ebereschenstraße 17 ↗
           </a>
@@ -50,7 +50,7 @@ export default async function VereinsheimPage() {
             <RichText data={page.body as SerializedEditorState} />
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-body text-nord-muted">
             Inhalt folgt. Pflege die Seite im Admin unter{" "}
             <em>Globals → Vereinsheim Page</em>.
           </div>

@@ -34,7 +34,7 @@ export function BfvPlayerAvatar({ name, src }: Props) {
           onError={() => setFailed(true)}
         />
       ) : (
-        <span className="font-display text-[11px] font-black text-nord-muted">
+        <span className="font-display text-meta font-black text-nord-muted">
           {initials}
         </span>
       )}

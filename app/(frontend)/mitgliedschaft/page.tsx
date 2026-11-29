@@ -90,35 +90,35 @@ export default async function MitgliedschaftPage() {
 
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
         <section id="online-formulare" className="mb-16 scroll-mt-24">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-nord-muted">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-body font-bold uppercase tracking-[0.15em] text-nord-muted">
               Online-Aufnahmeantrag
             </h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+            <span className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
               Direkt im Browser
             </span>
           </div>
-          <p className="mb-5 max-w-2xl text-sm text-nord-muted">
+          <p className="mb-5 max-w-2xl text-body text-nord-muted">
             Antrag inkl. SEPA-Lastschriftmandat online ausfüllen. Wähle die
             passende Variante. Einmalige Aufnahmegebühr 49 €.
           </p>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {ONLINE_FORMS.map((form) => (
               <a
                 key={form.href}
                 href={form.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-3 rounded-xl border border-nord-gold/40 bg-gradient-to-br from-nord-paper-2 to-white p-6 transition hover:border-nord-gold hover:shadow-sm"
+                className="group flex flex-col gap-3 rounded-card border border-nord-gold/40 bg-gradient-to-br from-nord-paper-2 to-white p-6 transition hover:border-nord-gold hover:shadow-sm"
               >
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold-ink">
+                <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-gold-ink">
                   {form.tag}
                 </div>
-                <h3 className="text-xl font-bold tracking-tight text-nord-ink">
+                <h3 className="text-heading font-bold tracking-tight text-nord-ink">
                   {form.title}
                 </h3>
-                <p className="text-sm text-nord-muted">{form.body}</p>
-                <span className="mt-auto inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-nord-navy group-hover:text-nord-navy-2">
+                <p className="text-body text-nord-muted">{form.body}</p>
+                <span className="mt-auto inline-flex items-center gap-2 text-body font-bold uppercase tracking-wide text-nord-navy group-hover:text-nord-navy-2">
                   Online anmelden{" "}
                   <span
                     aria-hidden
@@ -133,17 +133,17 @@ export default async function MitgliedschaftPage() {
         </section>
 
         <section className="mb-16" aria-labelledby="spielerpass-heading">
-          <div className="rounded-2xl border border-nord-gold/60 bg-gradient-to-br from-nord-paper-2 to-white p-6 md:p-8">
-            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold-ink">
+          <div className="rounded-card border border-nord-gold/60 bg-gradient-to-br from-nord-paper-2 to-white p-6 md:p-8">
+            <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-gold-ink">
               Fußball · Spielberechtigung
             </div>
             <h2
               id="spielerpass-heading"
-              className="mt-2 text-2xl font-bold tracking-tight text-nord-ink md:text-3xl"
+              className="mt-2 text-heading font-bold tracking-tight text-nord-ink"
             >
               Spielerpass online beantragen
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-nord-muted">
+            <p className="mt-3 max-w-2xl text-body leading-relaxed text-nord-muted">
               Angaben eingeben, am Handy oder mit der Maus unterschreiben,
               fertig. Der Antrag auf Spielberechtigung geht als fertiges
               BFV-Formular direkt an den Verein. Voraussetzung ist die
@@ -151,14 +151,14 @@ export default async function MitgliedschaftPage() {
             </p>
             <Link
               href="/verein/spielerpass"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-nord-ink px-5 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:opacity-90"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-nord-ink px-5 py-3 text-body font-bold uppercase tracking-wide text-white transition hover:opacity-90"
             >
               Spielerpass beantragen{" "}
               <span aria-hidden className="transition-transform">
                 →
               </span>
             </Link>
-            <p className="mt-5 text-xs leading-relaxed text-nord-muted">
+            <p className="mt-5 text-body leading-relaxed text-nord-muted">
               Weitere Dokumente (zum Beispiel Vereinswechsel oder Verträge)
               finden sich bei der{" "}
               <a
@@ -175,35 +175,35 @@ export default async function MitgliedschaftPage() {
         </section>
 
         <section className="mb-16">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-nord-muted">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-body font-bold uppercase tracking-[0.15em] text-nord-muted">
               So wirst du Mitglied
             </h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+            <span className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
               In 3 Schritten
             </span>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-nord-line bg-white p-6">
-              <div className="text-2xl font-bold text-nord-sky-ink">01</div>
-              <h3 className="mt-3 text-lg font-bold tracking-tight text-nord-ink">
+            <div className="rounded-card border border-nord-line bg-white p-6">
+              <div className="text-heading font-bold text-nord-sky-ink">01</div>
+              <h3 className="mt-3 text-body font-bold tracking-tight text-nord-ink">
                 Melde dich vorab zum Training
               </h3>
-              <p className="mt-2 text-sm text-nord-muted">
+              <p className="mt-2 text-body text-nord-muted">
                 Wir möchten dich gerne kennenlernen und freuen uns, wenn du dich
                 zu einem ersten Probetraining bei uns anmeldest.
               </p>
-              <ul className="mt-4 space-y-1.5 text-sm text-nord-ink">
+              <ul className="mt-4 space-y-1.5 text-body text-nord-ink">
                 {SPORTS_TREE.map((sport) => (
                   <li key={sport.name}>
                     <span className="font-semibold">{sport.name}</span>
                     {sport.children ? (
-                      <ul className="mt-1 ml-4 space-y-1 border-l border-nord-line pl-3 text-[13px] text-nord-muted">
+                      <ul className="mt-1 ml-4 space-y-1 border-l border-nord-line pl-3 text-body text-nord-muted">
                         {sport.children.map((child) => (
                           <li key={child.name}>
                             {child.name}
                             {child.children ? (
-                              <ul className="mt-0.5 ml-3 space-y-0.5 border-l border-nord-line/60 pl-3 text-[12px]">
+                              <ul className="mt-0.5 ml-3 space-y-0.5 border-l border-nord-line/60 pl-3 text-meta">
                                 {child.children.map((leaf) => (
                                   <li key={leaf}>· {leaf}</li>
                                 ))}
@@ -218,30 +218,30 @@ export default async function MitgliedschaftPage() {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-nord-line bg-white p-6">
-              <div className="text-2xl font-bold text-nord-sky-ink">02</div>
-              <h3 className="mt-3 text-lg font-bold tracking-tight text-nord-ink">
+            <div className="rounded-card border border-nord-line bg-white p-6">
+              <div className="text-heading font-bold text-nord-sky-ink">02</div>
+              <h3 className="mt-3 text-body font-bold tracking-tight text-nord-ink">
                 Antrag stellen
               </h3>
-              <p className="mt-2 text-sm text-nord-muted">
+              <p className="mt-2 text-body text-nord-muted">
                 Online-Antrag in vier Varianten: Jugend, Erwachsene,
                 Familienbeitrag oder beitragsfrei. Komplett im Browser ausfüllen
                 und absenden.
               </p>
               <a
                 href="#online-formulare"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-nord-navy hover:text-nord-navy-2"
+                className="mt-4 inline-flex items-center gap-2 text-body font-bold uppercase tracking-wide text-nord-navy hover:text-nord-navy-2"
               >
                 Zu den Online-Anträgen <span aria-hidden>↑</span>
               </a>
             </div>
 
-            <div className="rounded-xl border border-nord-line bg-white p-6">
-              <div className="text-2xl font-bold text-nord-sky-ink">03</div>
-              <h3 className="mt-3 text-lg font-bold tracking-tight text-nord-ink">
+            <div className="rounded-card border border-nord-line bg-white p-6">
+              <div className="text-heading font-bold text-nord-sky-ink">03</div>
+              <h3 className="mt-3 text-body font-bold tracking-tight text-nord-ink">
                 Bestätigung Mitgliedschaft
               </h3>
-              <p className="mt-2 text-sm text-nord-muted">
+              <p className="mt-2 text-body text-nord-muted">
                 Sobald dein Mitgliedsantrag von unserer Mitgliederverwaltung
                 geprüft und bearbeitet wurde, erhältst du eine Bestätigung per
                 E-Mail.
@@ -250,15 +250,15 @@ export default async function MitgliedschaftPage() {
           </div>
         </section>
 
-        <section className="mb-16 rounded-2xl border border-nord-line bg-white p-8 md:p-10">
-          <h2 className="text-lg font-bold tracking-tight text-nord-ink">
+        <section className="mb-16 rounded-card border border-nord-line bg-white p-8 md:p-10">
+          <h2 className="text-heading font-bold tracking-tight text-nord-ink">
             Was du davon hast
           </h2>
           <ul className="mt-4 grid gap-2 md:grid-cols-2">
             {BENEFITS.map((b) => (
               <li
                 key={b}
-                className="flex items-start gap-2.5 text-sm text-nord-muted"
+                className="flex items-start gap-2.5 text-body text-nord-muted"
               >
                 <span
                   aria-hidden
@@ -273,11 +273,11 @@ export default async function MitgliedschaftPage() {
         </section>
 
         <section className="mb-16">
-          <div className="mb-5 flex items-end justify-between gap-4">
-            <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-nord-muted">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-body font-bold uppercase tracking-[0.15em] text-nord-muted">
               Vereinsdokumente
             </h2>
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+            <span className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
               PDF · Direkt-Download
             </span>
           </div>
@@ -286,11 +286,11 @@ export default async function MitgliedschaftPage() {
               href={SATZUNG.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start justify-between gap-3 rounded-xl border border-nord-line bg-white px-5 py-4 transition hover:border-nord-gold hover:shadow-sm"
+              className="group flex items-start justify-between gap-3 rounded-card border border-nord-line bg-white px-5 py-4 transition hover:border-nord-gold hover:shadow-sm"
             >
-              <span className="flex-1 text-sm font-semibold text-nord-ink">
+              <span className="flex-1 text-body font-semibold text-nord-ink">
                 {SATZUNG.label}
-                <span className="block text-[11px] font-normal text-nord-muted">
+                <span className="block text-meta font-normal text-nord-muted">
                   {SATZUNG.hint}
                 </span>
               </span>
@@ -304,20 +304,20 @@ export default async function MitgliedschaftPage() {
           </div>
         </section>
 
-        <section className="mb-16 rounded-2xl border border-nord-line bg-nord-paper-2 p-8 md:p-10">
-          <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold-ink">
+        <section className="mb-16 rounded-card border border-nord-line bg-nord-paper-2 p-8 md:p-10">
+          <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-gold-ink">
             Kündigung
           </div>
-          <h2 className="mt-2 text-lg font-bold tracking-tight text-nord-ink">
+          <h2 className="mt-2 text-heading font-bold tracking-tight text-nord-ink">
             Mitgliedschaft beenden
           </h2>
-          <p className="mt-2 text-sm text-nord-muted">
+          <p className="mt-2 text-body text-nord-muted">
             Bitte kündige deine Mitgliedschaft schriftlich zum 31.12. des
             Jahres. Du kannst die Kündigung per E-Mail oder Post einreichen.
           </p>
-          <div className="mt-4 grid gap-3 text-sm text-nord-ink md:grid-cols-2">
+          <div className="mt-4 grid gap-3 text-body text-nord-ink md:grid-cols-2">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+              <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
                 E-Mail
               </div>
               <a
@@ -328,10 +328,10 @@ export default async function MitgliedschaftPage() {
               </a>
             </div>
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+              <div className="font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
                 Post
               </div>
-              <div className="mt-1 text-sm leading-snug">
+              <div className="mt-1 text-body leading-snug">
                 SV Nord München-Lerchenau e.V.
                 <br />
                 Ebereschenstraße 17
@@ -342,16 +342,16 @@ export default async function MitgliedschaftPage() {
           </div>
         </section>
 
-        <section className="grid gap-8 rounded-2xl border border-nord-line bg-white p-8 md:grid-cols-2 md:p-10">
+        <section className="grid gap-8 rounded-card border border-nord-line bg-white p-8 md:grid-cols-2 md:p-10">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-nord-ink">
+            <h2 className="text-heading font-bold tracking-tight text-nord-ink">
               Fragen?
             </h2>
-            <p className="mt-2 text-sm text-nord-muted">
+            <p className="mt-2 text-body text-nord-muted">
               Wir melden uns schnell zurück.
             </p>
           </div>
-          <div className="space-y-2 text-sm text-nord-muted">
+          <div className="space-y-2 text-body text-nord-muted">
             {contact.email ? (
               <div>
                 <a

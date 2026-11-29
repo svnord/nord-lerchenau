@@ -331,10 +331,7 @@ export function SportsGrid() {
         <div className="mb-7 flex items-end justify-between gap-4">
           <div>
             <SectionEyebrow number="03" label="Abteilungen" />
-            <h2
-              className="mt-3 font-display font-black leading-[0.95] text-nord-ink"
-              style={{ fontSize: "clamp(40px, 5vw, 72px)" }}
-            >
+            <h2 className="text-heading mt-3 font-display font-black leading-[0.95] text-nord-ink">
               Sechs Sportarten.
               <br />
               <span className="text-nord-gold">Eine Familie.</span>
@@ -342,7 +339,7 @@ export function SportsGrid() {
           </div>
           <Link
             href="/fussball"
-            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
+            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
           >
             Alle Abteilungen →
           </Link>
@@ -356,7 +353,7 @@ export function SportsGrid() {
               <FadeUp key={sport.slug} delay={(idx % 3) * 0.06}>
                 <Link
                   href={sport.href}
-                  className={`group relative block aspect-[4/5] overflow-hidden rounded-2xl text-white shadow-sm ring-1 ring-black/5 transition duration-300 ease-out hover:-translate-y-1 hover:ring-white/15 active:scale-[0.99] motion-reduce:transform-none hover:shadow-[0_24px_50px_-20px_rgba(11,27,63,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold focus-visible:ring-offset-2 ${theme.bg}`}
+                  className={`group relative block aspect-[4/5] overflow-hidden rounded-card text-white shadow-sm ring-1 ring-black/5 transition duration-300 ease-out hover:-translate-y-1 hover:ring-white/15 active:scale-[0.99] motion-reduce:transform-none hover:shadow-[0_24px_50px_-20px_rgba(11,27,63,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold focus-visible:ring-offset-2 ${theme.bg}`}
                 >
                   <Decor />
 
@@ -369,16 +366,15 @@ export function SportsGrid() {
 
                   <div className="absolute left-[18px] right-[18px] top-[18px] flex items-center justify-between">
                     <span
-                      className={`inline-flex items-center rounded-full border bg-black/35 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur ${theme.chip}`}
+                      className={`inline-flex items-center rounded-full border bg-black/35 px-2 py-1 font-mono text-meta font-bold uppercase tracking-[0.14em] backdrop-blur ${theme.chip}`}
                     >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <div
-                      className={`font-display font-black leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] ${theme.accent}`}
-                      style={{ fontSize: 36 }}
+                      className={`text-heading font-display font-black leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] ${theme.accent}`}
                     >
                       {sport.count}
-                      <span className="ml-1.5 text-[12px] text-white/85">
+                      <span className="ml-1.5 text-meta text-white/85">
                         {sport.sub}
                       </span>
                     </div>
@@ -386,31 +382,28 @@ export function SportsGrid() {
 
                   <div className="absolute inset-x-0 bottom-0 p-5 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.1,1)] md:translate-y-[28%] md:p-6 md:group-hover:translate-y-0">
                     <div
-                      className={`mb-1.5 font-serif text-[14px] italic leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] md:text-[15px] ${theme.accent}`}
+                      className={`mb-1.5 font-serif text-body italic leading-snug drop-shadow-[0_2px_10px_rgba(0,0,0,0.4)] ${theme.accent}`}
                     >
                       {sport.kicker}
                     </div>
-                    <h3
-                      className="m-0 font-display font-black leading-[0.95] tracking-[-0.01em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]"
-                      style={{ fontSize: "clamp(28px, 6vw, 38px)" }}
-                    >
+                    <h3 className="text-heading m-0 font-display font-black leading-[0.95] tracking-[-0.01em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.55)]">
                       {sport.name}
                     </h3>
-                    <p className="m-0 mt-3 max-w-[380px] text-[13px] leading-relaxed text-white/85 opacity-100 md:opacity-0 md:transition-opacity md:duration-400 md:group-hover:opacity-100 md:motion-reduce:opacity-100">
+                    <p className="m-0 mt-3 max-w-[380px] text-body leading-relaxed text-white/85 opacity-100 md:opacity-0 md:transition-opacity md:duration-400 md:group-hover:opacity-100 md:motion-reduce:opacity-100">
                       {sport.body}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-1.5 opacity-100 md:opacity-0 md:transition-opacity md:duration-400 md:group-hover:opacity-100 md:motion-reduce:opacity-100">
                       {sport.pills.map((p) => (
                         <span
                           key={p}
-                          className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white/90 backdrop-blur-sm"
+                          className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-2.5 py-0.5 font-mono text-meta font-bold uppercase tracking-[0.12em] text-white/90 backdrop-blur-sm"
                         >
                           {p}
                         </span>
                       ))}
                     </div>
                     <div
-                      className={`mt-3 flex items-center gap-1.5 font-display text-[12px] font-extrabold uppercase tracking-[0.12em] opacity-100 md:opacity-0 md:transition-opacity md:duration-400 md:group-hover:opacity-100 md:motion-reduce:opacity-100 ${theme.accent}`}
+                      className={`mt-3 flex items-center gap-1.5 font-display text-meta font-extrabold uppercase tracking-[0.12em] opacity-100 md:opacity-0 md:transition-opacity md:duration-400 md:group-hover:opacity-100 md:motion-reduce:opacity-100 ${theme.accent}`}
                     >
                       Zur Abteilung
                       <span className="transition group-hover:translate-x-0.5">

@@ -67,7 +67,7 @@ export function MobileMenu({ items, cta, theme = "light" }: Props) {
         <button
           type="button"
           aria-label="Menü öffnen"
-          className={`inline-flex size-10 items-center justify-center rounded-md transition duration-150 ease-out active:scale-[0.97] lg:hidden ${triggerColor}`}
+          className={`inline-flex size-10 items-center justify-center rounded-md transition duration-150 ease-out active:scale-[0.97] xl:hidden ${triggerColor}`}
         >
           <svg
             width="20"
@@ -132,7 +132,7 @@ export function MobileMenu({ items, cta, theme = "light" }: Props) {
               <Link
                 href={cta.href}
                 onClick={() => setOpen(false)}
-                className="block w-full rounded-lg bg-nord-gold px-4 py-3 text-center font-display text-sm font-semibold uppercase tracking-[0.04em] text-nord-navy transition duration-150 ease-out active:scale-[0.97]"
+                className="block w-full rounded-lg bg-nord-gold px-4 py-3 text-center font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-navy transition duration-150 ease-out active:scale-[0.97]"
               >
                 {cta.label}
               </Link>
@@ -178,8 +178,8 @@ function MobileNavItem({
           aria-current={isActive ? "page" : undefined}
           className={`flex min-h-11 flex-1 items-center rounded-md pr-3 transition-colors duration-150 ease-out hover:bg-black/5 ${
             depth === 0
-              ? "font-display text-[17px] font-semibold uppercase tracking-[0.04em]"
-              : "text-[15px]"
+              ? "font-display text-body font-semibold uppercase tracking-[0.04em]"
+              : "text-body"
           } ${isActive ? "text-nord-gold-ink" : "text-nord-ink"}`}
           style={{ paddingLeft: `${0.75 + depth * 0.875}rem` }}
         >

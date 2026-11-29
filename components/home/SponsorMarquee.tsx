@@ -65,12 +65,12 @@ export async function SponsorMarquee() {
     <section className="border-y border-nord-line bg-nord-paper-2">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-16">
         <div className="mb-7 flex items-baseline justify-between gap-4">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
             Unsere Sponsoren
           </div>
           <a
             href="/sponsoren"
-            className="hidden font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-muted transition hover:text-nord-navy md:inline"
+            className="hidden font-mono text-body font-bold uppercase tracking-[0.18em] text-nord-muted transition hover:text-nord-navy md:inline"
           >
             Alle Partner →
           </a>
@@ -82,7 +82,7 @@ export async function SponsorMarquee() {
               const tone = sponsorTone(s.name);
               const card = (
                 <div
-                  className={`flex h-24 w-52 shrink-0 items-center justify-center overflow-hidden rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:border-nord-gold md:h-28 md:w-60 md:p-5 ${
+                  className={`flex h-24 w-52 shrink-0 items-center justify-center overflow-hidden rounded-card border p-4 transition hover:-translate-y-0.5 hover:border-nord-gold md:h-28 md:w-60 md:p-5 ${
                     tone === "dark"
                       ? "border-nord-navy-2/40 bg-nord-navy shadow-[0_8px_22px_-10px_rgba(11,27,63,0.55)] hover:shadow-[0_14px_28px_-10px_rgba(11,27,63,0.65)]"
                       : "border-nord-line bg-white shadow-[0_8px_22px_-14px_rgba(11,27,63,0.35)] hover:shadow-[0_14px_28px_-14px_rgba(11,27,63,0.45)]"
@@ -98,7 +98,7 @@ export async function SponsorMarquee() {
                     />
                   ) : (
                     <span
-                      className={`text-center font-display text-sm font-bold uppercase tracking-[0.06em] ${
+                      className={`text-center font-display text-body font-bold uppercase tracking-[0.06em] ${
                         tone === "dark" ? "text-white" : "text-nord-ink"
                       }`}
                     >
