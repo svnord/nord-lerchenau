@@ -67,6 +67,9 @@ for (const route of routes) {
     expect(response?.status()).toBe(200);
     const title = page.locator("main h1").first();
     await expect(title).toBeVisible();
+    await expect(
+      page.getByText("404 · Seite nicht gefunden", { exact: true }),
+    ).toHaveCount(0);
     await expect(title).toHaveCSS("font-size", mobile ? "36px" : "80px");
     await page.evaluate(() => document.fonts.ready);
     expect(await unexpectedSizes(page, allowed)).toEqual([]);
