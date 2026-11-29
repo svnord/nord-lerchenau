@@ -82,7 +82,7 @@ export async function SponsorMarquee() {
               const tone = sponsorTone(s.name);
               const card = (
                 <div
-                  className={`flex h-24 w-52 shrink-0 items-center justify-center overflow-hidden rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:border-nord-gold md:h-28 md:w-60 md:p-5 ${
+                  className={`flex h-24 w-52 shrink-0 items-center justify-center overflow-hidden rounded-card border p-4 transition hover:-translate-y-0.5 hover:border-nord-gold md:h-28 md:w-60 md:p-5 ${
                     tone === "dark"
                       ? "border-nord-navy-2/40 bg-nord-navy shadow-[0_8px_22px_-10px_rgba(11,27,63,0.55)] hover:shadow-[0_14px_28px_-10px_rgba(11,27,63,0.65)]"
                       : "border-nord-line bg-white shadow-[0_8px_22px_-14px_rgba(11,27,63,0.35)] hover:shadow-[0_14px_28px_-14px_rgba(11,27,63,0.45)]"

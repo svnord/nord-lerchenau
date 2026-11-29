@@ -451,7 +451,7 @@ export function SpielerpassForm() {
         />
 
         {abroad ? (
-          <div className="form-reveal space-y-4 rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+          <div className="form-reveal space-y-4 rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
             <p className="text-sm leading-relaxed text-nord-muted">
               Nur wenn die Spielerin oder der Spieler aus dem Ausland kommt.
               Sonst bleibt beides leer. Ab dem vollendeten 10. Lebensjahr muss
@@ -464,7 +464,7 @@ export function SpielerpassForm() {
         ) : null}
 
         {transfer ? (
-          <div className="form-reveal space-y-4 rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+          <div className="form-reveal space-y-4 rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
             <Field
               name="previousClub"
               label="Bisheriger Verein"
@@ -497,7 +497,7 @@ export function SpielerpassForm() {
         ) : null}
 
         {vereinswechsel ? (
-          <details className="form-reveal group rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+          <details className="form-reveal group rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
             <summary className="cursor-pointer text-sm font-semibold text-nord-ink">
               Trifft einer der Sonderfälle zu, bei denen die Wartezeit entfällt?
               <span className="ml-2 font-normal text-nord-muted">
@@ -514,7 +514,7 @@ export function SpielerpassForm() {
                 {ANTRAG_RECIPIENT} nachreichen.
               </p>
               {adultTransferRules ? (
-                <p className="rounded-lg border border-nord-gold/60 bg-white px-3 py-2.5 text-sm leading-relaxed text-nord-ink">
+                <p className="rounded-card border border-nord-gold/60 bg-white px-3 py-2.5 text-sm leading-relaxed text-nord-ink">
                   Für ältere A-Junioren und ältere B-Juniorinnen gelten diese
                   Fälle nicht. Es gilt § 44 Nr. 2 SpO: Die Wartezeit entfällt,
                   wenn Amateurspieler nachweislich sechs Monate nicht mehr
@@ -565,14 +565,14 @@ export function SpielerpassForm() {
         </div>
 
         {transfer ? (
-          <div className="form-reveal space-y-3 rounded-lg border border-nord-gold/60 bg-nord-paper-2 p-4 sm:p-5">
+          <div className="form-reveal space-y-3 rounded-card border border-nord-gold/60 bg-nord-paper-2 p-4 sm:p-5">
             <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-nord-gold-ink">
               Seite 3 des Formulars
             </div>
             <h3 className="font-display text-lg font-black text-nord-ink">
               Einverständniserklärung zur Online-Abmeldung
             </h3>
-            <p className="rounded-lg border border-nord-line bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink">
+            <p className="rounded-card border border-nord-line bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink">
               Hiermit wird meinem neuen Verein <strong>{CLUB_NAME}</strong> die
               Erlaubnis erteilt, die stellvertretende Online-Abmeldung im Rahmen
               der Beantragung eines Vereinswechsels online beim bisherigen
@@ -627,7 +627,7 @@ export function SpielerpassForm() {
           Unterschrift
         </h3>
         {insuranceNote ? (
-          <p className="rounded-lg border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-sm leading-relaxed text-nord-ink">
+          <p className="rounded-card border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-sm leading-relaxed text-nord-ink">
             <strong>Hinweis des BFV zum Zweitspielrecht:</strong> Mit der
             Unterschrift wird auch bestätigt, dass beim BLSV für Spieler aus
             einem anderen Landesverband eine Sportversicherung besteht. Außerdem
@@ -636,7 +636,7 @@ export function SpielerpassForm() {
           </p>
         ) : null}
         {contractNote ? (
-          <p className="rounded-lg border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-sm leading-relaxed text-nord-ink">
+          <p className="rounded-card border border-nord-gold/60 bg-nord-paper-2 px-4 py-3 text-sm leading-relaxed text-nord-ink">
             <strong>Hinweis für Vertragsspieler:</strong> Der Spieler versichert
             mit seiner Unterschrift, dass er keine anderweitige Bindung als
             Vertragsspieler eingegangen ist.
@@ -732,7 +732,7 @@ export function SpielerpassForm() {
 
 function Next({ result }: { result: Extract<Status, { state: "done" }> }) {
   return (
-    <div className="form-reveal rounded-lg border border-nord-navy-2/30 bg-white px-4 py-4 text-sm leading-relaxed text-nord-ink">
+    <div className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-4 text-sm leading-relaxed text-nord-ink">
       {result.sent ? (
         <>
           <div className="font-semibold">
@@ -758,7 +758,7 @@ function Next({ result }: { result: Extract<Status, { state: "done" }> }) {
         </>
       )}
       {result.sent ? (
-        <p className="mt-3 rounded-md bg-nord-paper-2 px-3 py-2 text-nord-ink">
+        <p className="mt-3 rounded-card bg-nord-paper-2 px-3 py-2 text-nord-ink">
           Bitte kontrolliere im PDF noch einmal die Angaben, bei einem Wechsel
           auch <strong>Seite 2</strong> (Wartezeit) und <strong>Seite 3</strong>{" "}
           (Einverständniserklärung zur Online-Abmeldung).
@@ -772,7 +772,7 @@ function Next({ result }: { result: Extract<Status, { state: "done" }> }) {
         PDF speichern
       </a>
       {result.simplified ? (
-        <p className="mt-3 rounded-md bg-nord-paper-2 px-3 py-2 text-nord-ink">
+        <p className="mt-3 rounded-card bg-nord-paper-2 px-3 py-2 text-nord-ink">
           Einzelne Zeichen konnte das Formular nicht darstellen und hat sie
           vereinfacht. Bitte kontrolliere die Schreibweise von Namen und Orten
           im PDF.

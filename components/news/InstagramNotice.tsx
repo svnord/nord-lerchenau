@@ -10,7 +10,7 @@ export function InstagramNotice() {
   return (
     <aside
       aria-label="Instagram"
-      className="mb-8 flex flex-col gap-4 rounded-2xl border border-nord-line bg-white p-6 md:mb-10 md:flex-row md:items-center md:justify-between md:p-7"
+      className="mb-8 flex flex-col gap-4 rounded-card border border-nord-line bg-white p-6 md:mb-10 md:flex-row md:items-center md:justify-between md:p-7"
     >
       <div>
         <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">

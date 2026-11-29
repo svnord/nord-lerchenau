@@ -186,7 +186,7 @@ export function ContactForm({ defaultSubject, defaultDetail }: Props) {
         required
       />
       {isProbetraining ? (
-        <div className="form-reveal space-y-4 rounded-lg border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
+        <div className="form-reveal space-y-4 rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
           <p className="text-sm leading-relaxed text-nord-muted">
             Mit ein paar Angaben können wir deine Anfrage dem passenden Trainer
             geben.
@@ -218,7 +218,7 @@ export function ContactForm({ defaultSubject, defaultDetail }: Props) {
               {tooYoung ? (
                 <p
                   role="status"
-                  className="form-reveal rounded-lg border border-nord-navy-2/30 bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink"
+                  className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink"
                 >
                   {tooYoung}
                 </p>
@@ -524,7 +524,7 @@ function TeamHint({ suggestion }: { suggestion: TeamSuggestion }) {
     <div
       role="status"
       aria-live="polite"
-      className="form-reveal rounded-lg border border-nord-navy-2/30 bg-white px-4 py-3"
+      className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-3"
     >
       <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
         {suggestion.personal ? "Zuordnung" : "Passende Mannschaft"}

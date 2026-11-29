@@ -139,7 +139,7 @@ const EHRENMITGLIEDER: Ehrenperson[] = [
 
 function PersonCard({ p }: { p: Ehrenperson }) {
   return (
-    <article className="rounded-2xl border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6">
+    <article className="rounded-card border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6">
       <h4 className="font-display text-lg font-black tracking-tight text-nord-ink md:text-xl">
         {p.name}
       </h4>

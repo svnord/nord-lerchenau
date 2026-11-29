@@ -38,7 +38,7 @@ export function StandingsTable({
       : `Saison ${season}`;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl bg-nord-ink text-white">
+    <div className="flex flex-col overflow-hidden rounded-card bg-nord-ink text-white">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.18em]">
         <span>{competitionName ?? "Liga-Tabelle"}</span>
         <span className="text-nord-gold">{roundLabel}</span>

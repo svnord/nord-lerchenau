@@ -152,7 +152,7 @@ export default function VereinPage() {
               <Link
                 key={card.href}
                 href={card.href}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-[10px] p-7 transition hover:-translate-y-0.5 hover:shadow-xl md:p-9 ${tones.card} ${span}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-card p-7 transition hover:-translate-y-0.5 hover:shadow-xl md:p-9 ${tones.card} ${span}`}
               >
                 <div
                   aria-hidden
@@ -225,7 +225,7 @@ export default function VereinPage() {
           </ul>
         </section>
 
-        <aside className="mt-12 rounded-[10px] border border-dashed border-nord-line bg-white p-8 md:p-10">
+        <aside className="mt-12 rounded-card border border-dashed border-nord-line bg-white p-8 md:p-10">
           <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center">
             <div>
               <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">

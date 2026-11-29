@@ -63,7 +63,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
     return (
       <div
         role="status"
-        className="consent-result rounded-xl border border-nord-line bg-nord-paper-2 p-6"
+        className="consent-result rounded-card border border-nord-line bg-nord-paper-2 p-6"
       >
         <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
           Fast geschafft
@@ -153,7 +153,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
         autoComplete="email"
       />
 
-      <label className="flex gap-3 rounded-lg border border-nord-line bg-nord-paper-2 p-4">
+      <label className="flex gap-3 rounded-card border border-nord-line bg-nord-paper-2 p-4">
         <input
           type="checkbox"
           name="consent"

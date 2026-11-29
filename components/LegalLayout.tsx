@@ -37,24 +37,16 @@ export function LegalLayout({
       <PageHero eyebrow={eyebrow} title={title} lede={lede} />
 
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
-        <div className="mb-8 flex flex-wrap items-center gap-2 border-b border-nord-line pb-6 font-mono text-[11px] uppercase tracking-[0.16em] text-nord-muted">
-          <span className="rounded-full border border-nord-line bg-white px-3 py-1">
-            Stand · {lastUpdated}
-          </span>
-          <span className="rounded-full border border-nord-gold/40 bg-nord-gold/10 px-3 py-1 text-nord-navy">
-            Rechtlich verbindlich
-          </span>
-          <span className="rounded-full border border-nord-line bg-white px-3 py-1">
-            DSGVO · TMG · MStV
-          </span>
-        </div>
+        <p className="mb-8 border-b border-nord-line pb-5 text-sm leading-relaxed text-nord-muted">
+          Stand {lastUpdated} · Rechtlich verbindlich · DSGVO · TMG · MStV
+        </p>
 
         <div className="grid gap-10 md:grid-cols-[1fr_280px] md:gap-12">
           <article className="min-w-0">{children}</article>
 
           <aside className="space-y-5 md:sticky md:top-24 md:h-fit md:self-start">
             {contact ? (
-              <div className="rounded-2xl bg-nord-ink p-6 text-white">
+              <div className="rounded-card bg-nord-ink p-6 text-white">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold">
                   Verantwortlicher
                 </div>
@@ -88,7 +80,7 @@ export function LegalLayout({
             ) : null}
 
             {facts.length > 0 ? (
-              <div className="rounded-2xl border border-nord-line bg-white p-6">
+              <div className="rounded-card border border-nord-line bg-white p-6">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
                   Auf einen Blick
                 </div>
@@ -111,7 +103,7 @@ export function LegalLayout({
             ) : null}
 
             {sideLinks && sideLinks.length > 0 ? (
-              <div className="rounded-2xl border border-dashed border-nord-line bg-nord-paper-2 p-6">
+              <div className="rounded-card border border-dashed border-nord-line bg-nord-paper-2 p-6">
                 <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
                   Auch nützlich
                 </div>

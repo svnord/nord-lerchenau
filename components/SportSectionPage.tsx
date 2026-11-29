@@ -207,7 +207,7 @@ export async function SportSectionPage({
       <PageHero eyebrow={eyebrow} title={title} lede={fallbackLede} />
       {heroSrc ? (
         <div className="mx-auto max-w-7xl px-6 pt-8 md:px-10 md:pt-12">
-          <div className="relative overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
+          <div className="relative overflow-hidden rounded-card border border-nord-line bg-nord-paper-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={heroSrc}
@@ -259,7 +259,7 @@ export async function SportSectionPage({
                 {intro}
               </p>
             ) : (
-              <div className="rounded-xl border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
+              <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
                 Noch keine Beschreibung. Pflege die Seite im Admin unter{" "}
                 <em>Teams → {team.name}</em>.
               </div>
@@ -272,7 +272,7 @@ export async function SportSectionPage({
                   return (
                     <article
                       key={h.title}
-                      className={`rounded-2xl border p-6 ${s.wrap}`}
+                      className={`rounded-card border p-6 ${s.wrap}`}
                     >
                       <div
                         className={`font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${s.eyebrow}`}
@@ -292,7 +292,7 @@ export async function SportSectionPage({
             ) : null}
 
             {cta ? (
-              <section className="mt-10 overflow-hidden rounded-2xl bg-nord-ink p-7 text-white md:p-9">
+              <section className="mt-10 overflow-hidden rounded-card bg-nord-ink p-7 text-white md:p-9">
                 <div className="grid gap-5 md:grid-cols-[2fr_1fr] md:items-center">
                   <div>
                     <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold">
@@ -357,7 +357,7 @@ export async function SportSectionPage({
                   {(staticContacts ?? []).map((c) => (
                     <article
                       key={c.name}
-                      className="overflow-hidden rounded-2xl border border-nord-line bg-white p-5"
+                      className="overflow-hidden rounded-card border border-nord-line bg-white p-5"
                     >
                       {portraitByName.get(c.photoName ?? c.name) ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -414,7 +414,7 @@ export async function SportSectionPage({
           {/* SIDEBAR */}
           <aside className="space-y-5 md:sticky md:top-24 md:h-fit md:self-start">
             {effectiveStats && effectiveStats.length > 0 ? (
-              <div className="rounded-2xl bg-nord-ink p-6 text-white">
+              <div className="rounded-card bg-nord-ink p-6 text-white">
                 <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold">
                   Auf einen Blick
                 </div>
@@ -434,7 +434,7 @@ export async function SportSectionPage({
               </div>
             ) : null}
 
-            <div className="rounded-2xl border border-nord-line bg-white p-6">
+            <div className="rounded-card border border-nord-line bg-white p-6">
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 Kontakt
               </div>
@@ -455,7 +455,7 @@ export async function SportSectionPage({
             </div>
 
             {externalLinks.length > 0 ? (
-              <div className="rounded-2xl border border-nord-line bg-white p-6">
+              <div className="rounded-card border border-nord-line bg-white p-6">
                 <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-muted">
                   Extern
                 </div>

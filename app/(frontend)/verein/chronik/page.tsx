@@ -116,7 +116,7 @@ export default async function ChronikPage() {
       <div className="mx-auto max-w-[1400px] px-6 py-14 md:py-20">
         <nav
           aria-label="Chronik"
-          className="sticky top-2 z-20 mb-10 rounded-2xl border border-nord-line bg-white/90 p-3 shadow-sm backdrop-blur"
+          className="sticky top-2 z-20 mb-10 rounded-card border border-nord-line bg-white/90 p-3 shadow-sm backdrop-blur"
         >
           <ul className="flex flex-wrap gap-2">
             {SECTIONS.map((s) => (
@@ -167,7 +167,7 @@ export default async function ChronikPage() {
               return (
                 <div
                   key={stat.label}
-                  className={`overflow-hidden rounded-2xl p-5 transition hover:-translate-y-0.5 hover:shadow-lg md:p-6 ${styles.card}`}
+                  className={`overflow-hidden rounded-card p-5 transition hover:-translate-y-0.5 hover:shadow-lg md:p-6 ${styles.card}`}
                 >
                   <div
                     className={`font-display font-black leading-none tracking-tight ${styles.value}`}
@@ -235,7 +235,7 @@ export default async function ChronikPage() {
             ].map((era, i) => (
               <article
                 key={era.k}
-                className="group rounded-2xl border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6"
+                className="group rounded-card border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-md md:p-6"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-nord-gold-ink">
@@ -356,7 +356,7 @@ export default async function ChronikPage() {
               </h2>
             </div>
           </div>
-          <div className="rounded-2xl border border-nord-line bg-white p-6 md:p-8">
+          <div className="rounded-card border border-nord-line bg-white p-6 md:p-8">
             <p className="max-w-prose text-sm leading-relaxed text-nord-ink md:text-base">
               30 Jahre Vereinszeitung (1979–2009) als digitale Sammlung im
               HiDrive-Archiv. Geschichten, Fotos, Anekdoten — direkt aus erster
@@ -374,7 +374,7 @@ export default async function ChronikPage() {
         </section>
 
         <section id="kontakt" className="mt-16 scroll-mt-28">
-          <div className="overflow-hidden rounded-3xl border border-nord-line bg-gradient-to-br from-nord-paper-2 via-white to-white p-8 md:p-10">
+          <div className="overflow-hidden rounded-card border border-nord-line bg-gradient-to-br from-nord-paper-2 via-white to-white p-8 md:p-10">
             <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center md:gap-10">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-nord-gold/40 bg-nord-gold/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-navy">

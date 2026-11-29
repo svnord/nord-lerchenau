@@ -193,7 +193,7 @@ export default async function VorstandPage() {
         {/* 2026_06_02 Vereinswunsch: "Punkt unter dem Vorstand" zum Kinder- & Jugendschutz. */}
         <Link
           href="/verein/jugendschutz"
-          className="group mb-20 flex items-center justify-between gap-4 rounded-2xl border border-nord-line bg-nord-paper-2 px-5 py-4 transition hover:-translate-y-0.5 hover:border-nord-gold hover:bg-white md:px-7 md:py-5"
+          className="group mb-20 flex items-center justify-between gap-4 rounded-card border border-nord-line bg-nord-paper-2 px-5 py-4 transition hover:-translate-y-0.5 hover:border-nord-gold hover:bg-white md:px-7 md:py-5"
         >
           <div className="min-w-0">
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
@@ -324,7 +324,7 @@ function StatTile({
         ? "text-nord-ink/70"
         : "text-nord-muted";
   return (
-    <div className={`rounded-2xl p-5 ${styles[tone]}`}>
+    <div className={`rounded-card p-5 ${styles[tone]}`}>
       <div className="font-display text-4xl font-black leading-none tracking-tight md:text-5xl">
         {value}
       </div>
@@ -352,7 +352,7 @@ function FeaturedPersonCard({
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-2xl border transition hover:-translate-y-0.5 hover:shadow-lg ${
+      className={`group relative overflow-hidden rounded-card border transition hover:-translate-y-0.5 hover:shadow-lg ${
         isGold
           ? "border-nord-gold/40 bg-gradient-to-br from-[#fffbef] to-white"
           : "border-nord-line bg-white"
@@ -410,7 +410,7 @@ function CompactPersonCard({ person }: { person: Person }) {
   const initials = initialsOf(person.name);
 
   return (
-    <article className="group flex items-start gap-3 rounded-xl border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md">
+    <article className="group flex items-start gap-3 rounded-card border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

@@ -67,7 +67,7 @@ export default async function FussballPage() {
         lede={`Unsere Fußballabteilung existiert seit 1947. In der Saison 2026/27 stellen wir ${jugendCount} Jugendmannschaften sowie ${seniorenCount} Herren- und Seniorenmannschaften.`}
       />
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
-        <section className="mb-12 grid gap-6 rounded-[10px] bg-nord-paper-2 p-8 md:grid-cols-[1.4fr_1fr] md:p-10">
+        <section className="mb-12 grid gap-6 rounded-card bg-nord-paper-2 p-8 md:grid-cols-[1.4fr_1fr] md:p-10">
           <div>
             <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
               Herzlich Willkommen bei der Fußball-Abteilung
@@ -176,7 +176,7 @@ export default async function FussballPage() {
         {/* 2026_06_02 Vereinswunsch: Mithelfer-Aufruf + Social-Media-Team auf /fussball. */}
         <section id="mitmachen" className="mb-12 scroll-mt-24">
           <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-            <div className="relative overflow-hidden rounded-[10px] bg-nord-navy p-7 text-white md:p-9">
+            <div className="relative overflow-hidden rounded-card bg-nord-navy p-7 text-white md:p-9">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(110,199,234,0.3)_0%,transparent_60%)]"
@@ -207,7 +207,7 @@ export default async function FussballPage() {
                 </a>
               </div>
             </div>
-            <div className="rounded-[10px] border border-nord-line bg-white p-6 md:p-7">
+            <div className="rounded-card border border-nord-line bg-white p-6 md:p-7">
               <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
                 Social Media Abteilung
               </div>
@@ -297,7 +297,7 @@ function FussballPillar({
   return (
     <Link
       href={href}
-      className={`group flex flex-col justify-between ${featured ? "rounded-[10px] bg-nord-navy p-6 text-white md:p-8" : "border-t-2 border-nord-line py-6 text-nord-ink md:py-8"}`}
+      className={`group flex flex-col justify-between ${featured ? "rounded-card bg-nord-navy p-6 text-white md:p-8" : "border-t-2 border-nord-line py-6 text-nord-ink md:py-8"}`}
     >
       <div className="relative">
         <div

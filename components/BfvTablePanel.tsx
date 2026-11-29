@@ -13,7 +13,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
 
   if (!table || table.rows.length === 0) {
     return (
-      <section className="rounded-2xl border border-nord-line bg-nord-paper-2 p-6">
+      <section className="rounded-card border border-nord-line bg-nord-paper-2 p-6">
         <div className="flex items-center justify-between gap-3">
           <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
             BFV · Tabelle
@@ -43,7 +43,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
   const totalRows = table.rows.length;
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-nord-line bg-white">
+    <section className="overflow-hidden rounded-card border border-nord-line bg-white">
       <div className="flex items-center justify-between gap-3 border-b border-nord-line bg-nord-paper-2 px-6 py-4">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-nord-gold-ink">

@@ -6,7 +6,7 @@ export function MembershipCta() {
   return (
     <section className="border-b border-nord-line bg-nord-paper">
       <div className="mx-auto max-w-[1320px] px-6 py-14 md:px-7 md:py-20">
-        <FadeUp className="relative overflow-hidden rounded-[24px] bg-nord-ink p-10 md:p-16">
+        <FadeUp className="relative overflow-hidden rounded-card bg-nord-ink p-10 md:p-16">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full opacity-50 blur-3xl"

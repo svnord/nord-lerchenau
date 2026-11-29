@@ -68,7 +68,7 @@ function PlayerCard({
     : "bg-nord-navy text-white";
 
   return (
-    <div className="relative flex h-full w-full max-w-[640px] flex-col overflow-hidden bg-white shadow-[0_24px_60px_-20px_rgba(11,27,63,0.5)] sm:h-auto sm:max-h-[92vh] sm:rounded-2xl">
+    <div className="relative flex h-full w-full max-w-[640px] flex-col overflow-hidden bg-white shadow-[0_24px_60px_-20px_rgba(11,27,63,0.5)] sm:h-auto sm:max-h-[92vh] sm:rounded-card">
       <Dialog.Close asChild>
         <button
           type="button"
@@ -250,7 +250,7 @@ function PrimaryStat({
 }) {
   return (
     <div
-      className={`rounded-xl border p-3 text-center ${
+      className={`rounded-card border p-3 text-center ${
         accent
           ? "border-nord-gold/50 bg-[linear-gradient(135deg,rgba(200,169,106,0.12),transparent)]"
           : "border-nord-line bg-nord-paper-2"

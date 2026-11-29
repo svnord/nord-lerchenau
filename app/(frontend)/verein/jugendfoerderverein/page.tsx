@@ -65,13 +65,13 @@ export default async function JugendfoerderPage() {
             <RichText data={page.body as SerializedEditorState} />
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
             Haupttext im Admin pflegen —{" "}
             <em>Seiten → Jugendförderverein → Body</em>.
           </div>
         )}
 
-        <section className="mt-10 rounded-2xl border border-nord-line bg-white p-8">
+        <section className="mt-10 rounded-card border border-nord-line bg-white p-8">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
             Unsere Unterstützung
           </div>
@@ -85,7 +85,7 @@ export default async function JugendfoerderPage() {
           </ul>
         </section>
 
-        <section className="mt-8 rounded-2xl bg-nord-paper-2 p-8">
+        <section className="mt-8 rounded-card bg-nord-paper-2 p-8">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
             Mitglied werden
           </div>
@@ -115,7 +115,7 @@ export default async function JugendfoerderPage() {
         </section>
 
         {iban ? (
-          <section className="mt-8 rounded-2xl border border-nord-line bg-white p-6 md:p-8">
+          <section className="mt-8 rounded-card border border-nord-line bg-white p-6 md:p-8">
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
               Direktspende
             </div>
@@ -128,7 +128,7 @@ export default async function JugendfoerderPage() {
           </section>
         ) : null}
 
-        <section className="mt-8 rounded-2xl border border-dashed border-nord-line p-6 md:p-8">
+        <section className="mt-8 rounded-card border border-dashed border-nord-line p-6 md:p-8">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-muted">
             Vorstand
           </div>

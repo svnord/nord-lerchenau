@@ -51,9 +51,9 @@ export async function TeamCard({ team }: Props) {
   return (
     <Link
       href={`/fussball/${team.slug}`}
-      className="group flex min-w-0 items-start justify-between gap-4 border-b border-nord-line py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nord-navy"
+      className="group grid min-w-0 auto-cols-fr grid-flow-col items-start gap-4 border-b border-nord-line py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nord-navy"
     >
-      <div className="min-w-0">
+      <div className="min-w-0 wrap-anywhere">
         {sources && (
           <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-nord-muted">
             {sources}
@@ -84,7 +84,7 @@ export async function TeamCard({ team }: Props) {
         <img
           src={teamImage}
           alt={`Mannschaftsfoto ${team.name}`}
-          className="aspect-[3/2] w-20 shrink-0 rounded-sm object-cover sm:w-32"
+          className="aspect-[auto_16/9] h-auto w-full rounded-sm"
           loading="lazy"
         />
       )}

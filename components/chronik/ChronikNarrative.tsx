@@ -121,7 +121,7 @@ export function ChronikNarrative() {
       {CHAPTERS.map((chapter) => (
         <article
           key={chapter.num}
-          className="overflow-hidden rounded-2xl border border-nord-line bg-white"
+          className="overflow-hidden rounded-card border border-nord-line bg-white"
         >
           <header className="border-b border-nord-line bg-nord-paper-2 px-6 py-5 md:px-10 md:py-7">
             <div className="flex flex-wrap items-baseline gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-muted">
@@ -176,7 +176,7 @@ export function ChronikNarrative() {
                   {chapter.highlights.map((h) => (
                     <li
                       key={h.label}
-                      className="rounded-xl border border-nord-line bg-nord-paper-2 p-4"
+                      className="rounded-card border border-nord-line bg-nord-paper-2 p-4"
                     >
                       <div className="font-display text-xl font-black leading-none tracking-tight text-nord-ink">
                         {h.value}

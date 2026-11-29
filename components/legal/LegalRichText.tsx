@@ -130,7 +130,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ),
 
   quote: ({ node, nodesToJSX }) => (
-    <div className="mt-5 rounded-xl border border-nord-line bg-nord-paper-2 p-4 text-[14px] leading-relaxed text-nord-ink">
+    <div className="mt-5 rounded-card border border-nord-line bg-nord-paper-2 p-4 text-[14px] leading-relaxed text-nord-ink">
       {nodesToJSX({ nodes: node.children })}
     </div>
   ),
@@ -144,7 +144,7 @@ export function LegalRichText({ data }: { data: SerializedEditorState }) {
       {sections.length > 1 && (
         <nav
           aria-label="Abschnitte dieser Seite"
-          className="mb-10 rounded-xl border border-nord-line bg-nord-paper-2 p-4"
+          className="mb-10 rounded-card border border-nord-line bg-nord-paper-2 p-4"
         >
           <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-nord-muted">
             Abschnitte

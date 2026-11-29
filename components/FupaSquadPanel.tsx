@@ -32,7 +32,7 @@ export async function FupaSquadPanel({ fupa, teamName }: Props) {
 
   if (players.length === 0 && coaches.length === 0) {
     return (
-      <section className="rounded-2xl border border-dashed border-nord-line bg-nord-paper-2 p-6">
+      <section className="rounded-card border border-dashed border-nord-line bg-nord-paper-2 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">

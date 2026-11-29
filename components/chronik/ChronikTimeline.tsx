@@ -520,7 +520,7 @@ export function ChronikTimeline() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+        <p className="rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
           Keine Einträge für diese Auswahl.
         </p>
       ) : (
@@ -579,7 +579,7 @@ export function ChronikTimeline() {
                         ) : null}
                       </div>
 
-                      <div className="rounded-xl border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md md:p-5">
+                      <div className="rounded-card border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md md:p-5">
                         <h4 className="font-display text-base font-bold leading-snug tracking-tight text-nord-ink md:text-lg">
                           {entry.title}
                         </h4>

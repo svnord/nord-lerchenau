@@ -33,6 +33,9 @@
   --font-mono:
     var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, monospace;
 
+  /* Shared corner radius for public-facing cards and panels. */
+  --radius-card: 10px;
+
   /* Container width used across pages */
   --container-7xl: 82.5rem; /* 1320px */
 }

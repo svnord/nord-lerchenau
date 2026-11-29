@@ -70,7 +70,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   },
 
   listitem: ({ node, nodesToJSX }) => (
-    <li className="flex items-center gap-3 rounded-lg border border-nord-line bg-nord-paper-2 px-4 py-3 font-display text-[15px] font-extrabold uppercase tracking-[0.02em] text-nord-ink">
+    <li className="flex items-center gap-3 rounded-card border border-nord-line bg-nord-paper-2 px-4 py-3 font-display text-[15px] font-extrabold uppercase tracking-[0.02em] text-nord-ink">
       <span className="h-2 w-2 shrink-0 rounded-full bg-nord-gold" />
       {nodesToJSX({ nodes: node.children })}
     </li>

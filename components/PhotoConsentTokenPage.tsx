@@ -87,7 +87,7 @@ export async function PhotoConsentTokenPage({ action, token }: Props) {
     <>
       <PageHero eyebrow="Mannschaftsfoto" title={copy.title} lede={copy.lede} />
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-10 md:py-20">
-        <section className="rounded-2xl border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
+        <section className="rounded-card border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
           {result.kind === "ok" ? (
             <PhotoConsentAction
               action={action}

@@ -260,7 +260,7 @@ export function MapEmbed({
           padding: 4px 6px;
         }
         .maplibregl-popup-content {
-          border-radius: 10px !important;
+          border-radius: var(--radius-card) !important;
           padding: 6px 10px !important;
           box-shadow: 0 10px 24px rgba(11, 27, 63, 0.25) !important;
           border: 1px solid rgba(11, 27, 63, 0.08);

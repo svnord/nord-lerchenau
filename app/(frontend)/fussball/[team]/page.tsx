@@ -146,7 +146,7 @@ export default async function TeamPage({ params }: Props) {
 
       <div className="mx-auto max-w-5xl px-6 py-10 md:px-8 md:py-14">
         {hero ? (
-          <div className="mb-10 overflow-hidden rounded-2xl border border-nord-line bg-nord-ink">
+          <div className="mb-10 overflow-hidden rounded-card border border-nord-line bg-nord-ink">
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               {hero.source === "bfv" ? (
                 <>
@@ -222,7 +222,7 @@ export default async function TeamPage({ params }: Props) {
               <TeamRichText data={team.description as SerializedEditorState} />
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-nord-line bg-white p-8 text-base text-nord-muted">
+            <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-base text-nord-muted">
               Noch keine Beschreibung. Pflege die Mannschaftsseite im Admin
               unter <em>Teams → {team.name}</em>.
             </div>
@@ -231,7 +231,7 @@ export default async function TeamPage({ params }: Props) {
           <ProbetrainingBanner teamName={team.name} />
 
           {bfvUrl || hasFupaMeta ? (
-            <div className="overflow-hidden rounded-2xl bg-nord-ink p-8 text-white md:p-10">
+            <div className="overflow-hidden rounded-card bg-nord-ink p-8 text-white md:p-10">
               <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
                 <div className="min-w-0 flex-1">
                   <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-nord-gold">
@@ -263,7 +263,7 @@ export default async function TeamPage({ params }: Props) {
           ) : null}
 
           {fixturesResult.docs.length > 0 ? (
-            <section className="rounded-2xl border border-nord-line bg-white p-6 md:p-8">
+            <section className="rounded-card border border-nord-line bg-white p-6 md:p-8">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold">
                 Nächste Termine · Verein
               </div>
@@ -289,7 +289,7 @@ export default async function TeamPage({ params }: Props) {
           ) : null}
 
           {externalLinks.length > 0 ? (
-            <section className="rounded-2xl border border-nord-line bg-white p-6 md:p-8">
+            <section className="rounded-card border border-nord-line bg-white p-6 md:p-8">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold">
                 Externe Links
               </div>

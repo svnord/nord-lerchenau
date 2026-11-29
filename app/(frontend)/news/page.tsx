@@ -68,7 +68,7 @@ export default async function NewsIndex({ searchParams }: Props) {
       <div className="mx-auto max-w-[1320px] px-6 py-14 md:px-7 md:py-20">
         <InstagramNotice />
         {result.docs.length === 0 ? (
-          <div className="rounded-[10px] border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
             Noch keine Beiträge. Erstelle einen im Admin unter{" "}
             <em>Content → Posts</em>.
           </div>

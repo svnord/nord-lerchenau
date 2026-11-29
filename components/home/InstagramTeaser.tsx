@@ -440,7 +440,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
 
           {/* Right column: stats + tags + related socials */}
           <div className="flex flex-col gap-5">
-            <div className="rounded-2xl border border-nord-line bg-white p-6 md:p-8">
+            <div className="rounded-card border border-nord-line bg-white p-6 md:p-8">
               <div className="flex items-center gap-3">
                 <div className="flex size-12 items-center justify-center rounded-xl bg-gradient-to-tr from-[#fdc468] via-[#e1306c] to-[#5851db] text-white">
                   <svg
@@ -487,7 +487,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                   href={IG_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-xl bg-nord-paper-2 px-4 py-3 transition hover:bg-nord-ink hover:text-nord-paper"
+                  className="group flex items-center justify-between gap-4 rounded-card bg-nord-paper-2 px-4 py-3 transition hover:bg-nord-ink hover:text-nord-paper"
                 >
                   <span className="min-w-0">
                     <span className="block font-display text-sm font-black tracking-tight text-nord-ink transition group-hover:text-nord-paper">
@@ -515,7 +515,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-nord-line bg-nord-ink p-6 text-white md:p-7">
+            <div className="rounded-card border border-nord-line bg-nord-ink p-6 text-white md:p-7">
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold">
                 Mehr vom SV Nord
               </div>
@@ -592,7 +592,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className="group relative block w-full overflow-hidden rounded-[20px] bg-nord-navy text-left shadow-sm ring-1 ring-nord-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(11,27,63,0.55)] hover:ring-2 hover:ring-nord-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold motion-reduce:transform-none motion-reduce:transition-none"
+                  className="group relative block w-full overflow-hidden rounded-card bg-nord-navy text-left shadow-sm ring-1 ring-nord-line transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(11,27,63,0.55)] hover:ring-2 hover:ring-nord-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <Image
                     src={shot.src}
@@ -744,7 +744,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
               style={{ width: "auto", height: "auto" }}
               className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
-            <div className="w-full max-w-2xl rounded-2xl bg-white/[0.06] px-5 py-4 text-center backdrop-blur">
+            <div className="w-full max-w-2xl rounded-card bg-white/[0.06] px-5 py-4 text-center backdrop-blur">
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 {activeShot.sub}
               </div>

@@ -139,7 +139,7 @@ function CalloutBlock({
           };
   return (
     <div
-      className={`mt-5 rounded-xl border ${palette.border} ${palette.bg} p-4`}
+      className={`mt-5 rounded-card border ${palette.border} ${palette.bg} p-4`}
     >
       <div
         className={`font-mono text-[10px] font-bold uppercase tracking-[0.16em] ${palette.tag}`}
@@ -191,7 +191,7 @@ function renderBlock(block: LegalBlock, idx: number): ReactNode {
       return (
         <dl
           key={idx}
-          className="mt-4 divide-y divide-nord-line/70 overflow-hidden rounded-xl border border-nord-line bg-nord-paper-2"
+          className="mt-4 divide-y divide-nord-line/70 overflow-hidden rounded-card border border-nord-line bg-nord-paper-2"
         >
           {block.rows.map((row, i) => (
             <div
@@ -252,10 +252,10 @@ function renderBlock(block: LegalBlock, idx: number): ReactNode {
           rel={
             /^https?:\/\//.test(block.href) ? "noopener noreferrer" : undefined
           }
-          className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-nord-line bg-white px-4 py-3 transition hover:border-nord-gold hover:bg-nord-paper-2"
+          className="group mt-4 flex items-center justify-between gap-3 border-b border-nord-line py-3"
         >
           <div className="min-w-0">
-            <div className="font-display text-[14px] font-bold text-nord-ink">
+            <div className="font-display text-[14px] font-bold text-nord-navy underline underline-offset-4 group-hover:decoration-2">
               {block.label}
             </div>
             {block.sub ? (
@@ -274,13 +274,16 @@ function renderBlock(block: LegalBlock, idx: number): ReactNode {
 
 export function LegalToc({ sections }: { sections: LegalSection[] }) {
   return (
-    <nav className="mb-10 -mx-2 overflow-x-auto rounded-2xl border border-nord-line bg-white p-2">
-      <div className="flex min-w-max items-center gap-1 sm:flex-wrap sm:min-w-0">
+    <nav
+      aria-label="Inhaltsverzeichnis"
+      className="mb-8 border-b border-nord-line pb-4"
+    >
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
         {sections.map((s) => (
           <Link
             key={s.id}
             href={`#${s.id}`}
-            className="group inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted transition hover:bg-nord-paper-2 hover:text-nord-ink"
+            className="group inline-flex items-center gap-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted underline-offset-4 hover:text-nord-ink hover:underline"
           >
             <span className="font-display text-[12px] font-black text-nord-gold-ink group-hover:text-nord-navy">
               {s.num}
@@ -304,15 +307,15 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
           <section
             key={s.id}
             id={s.id}
-            className="scroll-mt-24 overflow-hidden rounded-2xl border border-nord-line bg-white"
+            className="scroll-mt-24 border-b border-nord-line pb-6"
           >
-            <header className="flex items-start gap-4 border-b border-nord-line bg-gradient-to-br from-nord-paper-2 to-white px-5 py-5 md:px-7 md:py-6">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-nord-navy text-nord-gold">
+            <header className="flex items-start gap-3">
+              <div className="mt-1 shrink-0 text-nord-gold-ink">
                 <Icon name={s.icon} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                     § {s.num}
                   </span>
                   {s.intro ? (
@@ -327,13 +330,13 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
               </div>
               <a
                 href={`#${s.id}`}
-                className="hidden shrink-0 items-center gap-1 self-center rounded-full border border-nord-line bg-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted transition hover:border-nord-gold hover:text-nord-navy md:inline-flex"
+                className="hidden shrink-0 items-center gap-1 self-center px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted hover:text-nord-navy hover:underline md:inline-flex"
                 aria-label={`Direktlink zu Abschnitt ${s.num}`}
               >
                 #
               </a>
             </header>
-            <div className="px-5 py-6 md:px-7 md:py-7">
+            <div className="mt-4">
               {s.blocks.map((b, i) => renderBlock(b, i))}
             </div>
           </section>

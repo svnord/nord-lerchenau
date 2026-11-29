@@ -151,7 +151,7 @@ export default function SportPage() {
         lede="Sechs Abteilungen unter einem Dach: Fußball, Gymnastik, Volleyball, eSport, Schiedsrichter und Ski."
       />
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20">
-        <div className="mb-10 rounded-2xl border border-nord-line bg-nord-paper-2 p-6 md:p-8">
+        <div className="mb-10 rounded-card border border-nord-line bg-nord-paper-2 p-6 md:p-8">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
             Qualifizierte Übungsleiter
           </div>
@@ -174,7 +174,7 @@ export default function SportPage() {
             <Link
               key={card.href}
               href={card.href}
-              className="group rounded-xl border border-nord-line bg-white p-8 transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group rounded-card border border-nord-line bg-white p-8 transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <h2 className="text-2xl font-bold tracking-tight text-nord-ink">
                 {card.title}
@@ -218,7 +218,7 @@ export default function SportPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-nord-line bg-white">
+          <div className="overflow-x-auto rounded-card border border-nord-line bg-white">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="bg-nord-paper-2 text-left font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-muted">
                 <tr>

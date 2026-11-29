@@ -272,7 +272,7 @@ export async function MatchdayBlock() {
 
         <div>
           {rows.length > 0 ? (
-            <div className="overflow-hidden rounded-[10px] border border-[#bfbab0] bg-nord-paper-2">
+            <div className="overflow-hidden rounded-card border border-[#bfbab0] bg-nord-paper-2">
               <div className="flex items-center justify-between bg-nord-navy px-5 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-white">
                 <span>
                   {isExtended
@@ -349,7 +349,7 @@ export async function MatchdayBlock() {
               ))}
             </div>
           ) : (
-            <div className="flex items-center justify-center rounded-[10px] border border-dashed border-nord-line bg-nord-paper-2 px-6 py-12 text-center text-sm text-nord-muted">
+            <div className="flex items-center justify-center rounded-card border border-dashed border-nord-line bg-nord-paper-2 px-6 py-12 text-center text-sm text-nord-muted">
               Aktuell keine Spiele geplant.
             </div>
           )}

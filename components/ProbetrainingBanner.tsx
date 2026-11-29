@@ -44,7 +44,7 @@ export async function ProbetrainingBanner({ teamName }: Props) {
   return (
     <section
       aria-label="Probetraining Kontakt"
-      className="relative overflow-hidden rounded-2xl border border-nord-line bg-gradient-to-br from-nord-navy via-nord-navy-2 to-[#0a1738] p-7 text-white md:p-10"
+      className="relative overflow-hidden rounded-card border border-nord-line bg-gradient-to-br from-nord-navy via-nord-navy-2 to-[#0a1738] p-7 text-white md:p-10"
     >
       <div
         aria-hidden
@@ -84,7 +84,7 @@ export async function ProbetrainingBanner({ teamName }: Props) {
         <div className="flex flex-col gap-3">
           <Link
             href={contactHref}
-            className="group inline-flex items-center justify-between gap-4 rounded-xl bg-nord-gold px-5 py-4 font-display font-bold text-nord-navy shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
+            className="group inline-flex items-center justify-between gap-4 rounded-card bg-nord-gold px-5 py-4 font-display font-bold text-nord-navy shadow-lg transition hover:-translate-y-0.5 hover:brightness-110"
           >
             <span className="flex items-center gap-3">
               <svg
@@ -118,7 +118,7 @@ export async function ProbetrainingBanner({ teamName }: Props) {
           {phoneTel ? (
             <a
               href={`tel:${phoneTel}`}
-              className="group inline-flex items-center justify-between gap-4 rounded-xl border border-white/20 bg-white/5 px-5 py-4 font-display font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-nord-gold hover:bg-white/10"
+              className="group inline-flex items-center justify-between gap-4 rounded-card border border-white/20 bg-white/5 px-5 py-4 font-display font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-nord-gold hover:bg-white/10"
             >
               <span className="flex items-center gap-3">
                 <svg

@@ -395,7 +395,7 @@ function NewsStrip({
               href={`https://www.fupa.net/news/${n.activity.slug}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10 transition hover:ring-nord-gold"
+              className="group overflow-hidden rounded-card bg-white/[0.04] ring-1 ring-white/10 transition hover:ring-nord-gold"
             >
               <div className="aspect-[3/2] overflow-hidden bg-nord-navy">
                 {img ? (
@@ -444,7 +444,7 @@ function Card({
     red: "bg-nord-red",
   }[accent];
   return (
-    <div className="overflow-hidden rounded-2xl bg-white/[0.03] ring-1 ring-white/10">
+    <div className="overflow-hidden rounded-card bg-white/[0.03] ring-1 ring-white/10">
       <div className="flex items-center gap-3 border-b border-white/10 px-5 py-3.5">
         <span className={`h-4 w-1 rounded-full ${accentBar}`} />
         <span className="font-mono text-[11px] uppercase tracking-[0.18em]">

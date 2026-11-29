@@ -111,7 +111,7 @@ function doneText(
 
 function ConsentFor({ consent }: { consent: ConsentSummary }) {
   return (
-    <div className="rounded-xl border border-nord-line bg-nord-paper-2/60 px-5 py-4">
+    <div className="rounded-card border border-nord-line bg-nord-paper-2/60 px-5 py-4">
       <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
         Zustimmung für
       </div>

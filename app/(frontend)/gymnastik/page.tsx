@@ -48,7 +48,7 @@ export default function Page() {
         </div>
         {/* Cookielose Karte (OpenFreeMap) statt Google-iframe, konsistent mit
             /kontakt und der Zwei-Klick-Aussage in der Datenschutzerklärung. */}
-        <div className="aspect-video overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
+        <div className="aspect-video overflow-hidden rounded-card border border-nord-line bg-nord-paper-2">
           <MapEmbed
             lat={48.19648}
             lon={11.54988}

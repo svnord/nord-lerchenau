@@ -73,7 +73,7 @@ export async function NewsGrid() {
           <FadeUp className="md:col-span-2 lg:col-span-1">
             <Link
               href={`/news/${featured.slug}`}
-              className="group relative block min-h-[360px] overflow-hidden rounded-[10px] bg-nord-ink transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transform-none md:min-h-[520px]"
+              className="group relative block min-h-[360px] overflow-hidden rounded-card bg-nord-ink transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transform-none md:min-h-[520px]"
             >
               {featuredHero.kind === "image" ? (
                 <div

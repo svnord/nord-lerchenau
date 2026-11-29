@@ -89,7 +89,7 @@ export default async function ShopPage() {
 
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
         {products.length > 0 ? (
-          <section className="mb-12 overflow-hidden rounded-2xl border border-blue-600/40 bg-gradient-to-br from-white via-nord-paper-2 to-white p-7 md:p-10">
+          <section className="mb-12 overflow-hidden rounded-card border border-blue-600/40 bg-gradient-to-br from-white via-nord-paper-2 to-white p-7 md:p-10">
             <div className="mb-7 grid gap-4 md:grid-cols-[1.6fr_1fr] md:items-end md:gap-8">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -129,7 +129,7 @@ export default async function ShopPage() {
                     href={product?.url ?? shopUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full flex-col gap-3 rounded-xl border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-600 hover:shadow-md"
+                    className="group flex h-full flex-col gap-3 rounded-card border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-blue-600 hover:shadow-md"
                   >
                     <div className="flex items-center justify-between">
                       <span className="inline-flex size-7 items-center justify-center rounded-full bg-blue-600 text-[12px] font-black text-white">
@@ -189,7 +189,7 @@ export default async function ShopPage() {
           </section>
         ) : null}
 
-        <section className="overflow-hidden rounded-2xl bg-nord-ink p-8 text-white md:p-12">
+        <section className="overflow-hidden rounded-card bg-nord-ink p-8 text-white md:p-12">
           <div className="flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0 flex-1">
               <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-nord-gold">
@@ -235,7 +235,7 @@ export default async function ShopPage() {
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-nord-line bg-white transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-lg"
+                    className="group flex h-full flex-col overflow-hidden rounded-card border border-nord-line bg-white transition hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-lg"
                   >
                     <div className="relative aspect-square w-full overflow-hidden bg-nord-paper-2">
                       {p.imageUrl ? (
@@ -281,7 +281,7 @@ export default async function ShopPage() {
             </ul>
           </section>
         ) : (
-          <section className="mt-10 rounded-2xl border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
+          <section className="mt-10 rounded-card border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
             Aktuell kann die Artikelliste nicht geladen werden. Bitte direkt im{" "}
             <a
               href={shopUrl}
@@ -295,7 +295,7 @@ export default async function ShopPage() {
           </section>
         )}
 
-        <section className="mt-12 rounded-2xl border border-nord-line bg-nord-paper-2 p-8">
+        <section className="mt-12 rounded-card border border-nord-line bg-nord-paper-2 p-8">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-muted">
             Hinweis für aktive Mannschaften
           </div>

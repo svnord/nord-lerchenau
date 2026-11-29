@@ -63,7 +63,7 @@ export default async function SponsorenPage() {
       />
 
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-20">
-        <section className="mb-14 grid gap-8 rounded-2xl bg-nord-paper-2 p-8 md:grid-cols-[1.2fr_1fr] md:p-10">
+        <section className="mb-14 grid gap-8 rounded-card bg-nord-paper-2 p-8 md:grid-cols-[1.2fr_1fr] md:p-10">
           <div>
             <div className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-nord-muted">
               Liebe Sponsoren
@@ -87,7 +87,7 @@ export default async function SponsorenPage() {
               gesteigerten Bekanntheitsgrad.
             </p>
           </div>
-          <div className="rounded-xl border border-nord-line bg-white p-6">
+          <div className="rounded-card border border-nord-line bg-white p-6">
             <div className="text-xs font-semibold uppercase tracking-[0.18em] text-nord-gold-ink">
               Das bieten wir Ihnen
             </div>
@@ -139,13 +139,13 @@ export default async function SponsorenPage() {
         ) : null}
 
         {sponsors.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
             Noch keine Sponsoren erfasst. Pflege sie im Admin unter{" "}
             <em>Verein → Sponsors</em>.
           </div>
         ) : null}
 
-        <section className="mt-16 rounded-2xl bg-gradient-to-br from-nord-navy to-nord-navy-2 p-8 text-white md:p-12">
+        <section className="mt-16 rounded-card bg-gradient-to-br from-nord-navy to-nord-navy-2 p-8 text-white md:p-12">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
             Sponsor werden?
           </h2>
@@ -162,7 +162,7 @@ export default async function SponsorenPage() {
           </Link>
         </section>
 
-        <section className="mt-10 grid gap-8 rounded-2xl border border-nord-line bg-nord-paper-2 p-8 md:grid-cols-[1fr_auto] md:gap-12 md:p-12">
+        <section className="mt-10 grid gap-8 rounded-card border border-nord-line bg-nord-paper-2 p-8 md:grid-cols-[1fr_auto] md:gap-12 md:p-12">
           <div>
             <div className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-nord-gold-ink">
               Spende
@@ -180,7 +180,7 @@ export default async function SponsorenPage() {
               einfach an Eltern, Freunde oder Gönner weiterschicken könnt.
             </p>
 
-            <div className="mt-6 rounded-xl border border-nord-line bg-white p-5">
+            <div className="mt-6 rounded-card border border-nord-line bg-white p-5">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-nord-gold-ink">
                 Warum das ein Gamechanger ist
               </div>
@@ -225,7 +225,7 @@ export default async function SponsorenPage() {
             </p>
           </div>
           <div className="flex justify-center md:justify-end">
-            <div className="self-start rounded-xl border border-nord-line bg-white p-4 shadow-sm">
+            <div className="self-start rounded-card border border-nord-line bg-white p-4 shadow-sm">
               <Image
                 src="/spenden-qr.png"
                 alt="QR-Code für Spende an SV Nord München-Lerchenau"
@@ -240,7 +240,7 @@ export default async function SponsorenPage() {
           </div>
         </section>
 
-        <section className="mt-10 rounded-2xl bg-gradient-to-br from-nord-navy to-nord-navy-2 p-8 text-white md:p-12">
+        <section className="mt-10 rounded-card bg-gradient-to-br from-nord-navy to-nord-navy-2 p-8 text-white md:p-12">
           <div className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-nord-gold-ink">
             Jugendförderverein
           </div>
@@ -285,7 +285,7 @@ function SponsorCard({ sponsor, size }: SponsorProps) {
 
   const content = (
     <div
-      className={`group flex items-center justify-center overflow-hidden rounded-xl border ${
+      className={`group flex items-center justify-center overflow-hidden rounded-card border ${
         tone === "dark"
           ? "border-nord-line bg-nord-navy"
           : "border-nord-line bg-white"

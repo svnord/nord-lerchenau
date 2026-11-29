@@ -33,7 +33,7 @@ export function PersonCard({ person }: Props) {
     .toUpperCase();
 
   return (
-    <div className="overflow-hidden rounded-xl border border-nord-line bg-white p-5">
+    <div className="overflow-hidden rounded-card border border-nord-line bg-white p-5">
       {src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

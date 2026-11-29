@@ -163,7 +163,7 @@ export default async function NewsPost({ params }: Props) {
       <article className="mx-auto max-w-3xl px-6 py-14 md:py-20">
         {figure ? (
           <figure className="mb-12">
-            <div className="overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
+            <div className="overflow-hidden rounded-card border border-nord-line bg-nord-paper-2">
               <Image
                 src={figure.src}
                 alt={figure.alt}
@@ -191,7 +191,7 @@ export default async function NewsPost({ params }: Props) {
               {gallery.items.map((item, i) => (
                 <FadeUp key={item.src} delay={i * 0.05}>
                   <figure>
-                    <div className="overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
+                    <div className="overflow-hidden rounded-card border border-nord-line bg-nord-paper-2">
                       <Image
                         src={item.src}
                         alt={item.alt}
@@ -250,7 +250,7 @@ export default async function NewsPost({ params }: Props) {
                   <Link
                     key={p.id}
                     href={`/news/${p.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-nord-line bg-white transition hover:-translate-y-1 hover:border-nord-gold/40 hover:shadow-lg"
+                    className="group flex flex-col overflow-hidden rounded-card border border-nord-line bg-white transition hover:-translate-y-1 hover:border-nord-gold/40 hover:shadow-lg"
                   >
                     <div className="relative aspect-[4/3] overflow-hidden border-b border-nord-line">
                       {h.kind === "image" ? (

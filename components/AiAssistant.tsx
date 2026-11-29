@@ -108,13 +108,13 @@ const MD_COMPONENTS: Components = {
       );
     }
     return (
-      <code className="block overflow-x-auto rounded-lg bg-nord-ink p-3 font-mono text-[11px] text-nord-paper">
+      <code className="block overflow-x-auto rounded-card bg-nord-ink p-3 font-mono text-[11px] text-nord-paper">
         {children}
       </code>
     );
   },
   pre: ({ children }) => (
-    <pre className="my-2 overflow-x-auto rounded-lg bg-nord-ink p-3 text-[11px] text-nord-paper">
+    <pre className="my-2 overflow-x-auto rounded-card bg-nord-ink p-3 text-[11px] text-nord-paper">
       {children}
     </pre>
   ),
@@ -285,13 +285,13 @@ export function AiAssistant() {
 
       <div
         aria-hidden={!open}
-        className={`fixed inset-x-3 bottom-3 z-50 origin-bottom-right rounded-2xl border border-nord-line bg-white shadow-[0_24px_60px_-20px_rgba(11,27,63,0.45)] transition md:inset-x-auto md:bottom-6 md:right-6 md:w-[400px] ${
+        className={`fixed inset-x-3 bottom-3 z-50 origin-bottom-right rounded-card border border-nord-line bg-white shadow-[0_24px_60px_-20px_rgba(11,27,63,0.45)] transition md:inset-x-auto md:bottom-6 md:right-6 md:w-[400px] ${
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none translate-y-3 opacity-0"
         }`}
       >
-        <div className="flex items-center justify-between gap-3 rounded-t-2xl bg-nord-navy px-4 py-3 text-white">
+        <div className="flex items-center justify-between gap-3 rounded-t-card bg-nord-navy px-4 py-3 text-white">
           <div className="flex items-center gap-3">
             <span className="relative flex size-9 items-center justify-center rounded-full bg-nord-gold text-nord-navy">
               <svg
@@ -345,7 +345,7 @@ export function AiAssistant() {
           ref={scrollRef}
           className="max-h-[60vh] min-h-[280px] overflow-y-auto bg-nord-paper-2/40 p-4"
         >
-          <div className="mb-3 rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink shadow-sm">
+          <div className="mb-3 rounded-card rounded-tl-sm bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink shadow-sm">
             {GREETING}
           </div>
 
@@ -356,7 +356,7 @@ export function AiAssistant() {
                   key={s}
                   type="button"
                   onClick={() => sendMessage(s)}
-                  className="rounded-xl border border-nord-line bg-white px-3 py-2 text-left text-[13px] font-medium text-nord-ink transition hover:-translate-y-0.5 hover:border-nord-gold hover:text-nord-navy"
+                  className="rounded-card border border-nord-line bg-white px-3 py-2 text-left text-[13px] font-medium text-nord-ink transition hover:-translate-y-0.5 hover:border-nord-gold hover:text-nord-navy"
                 >
                   {s}
                 </button>
@@ -370,7 +370,7 @@ export function AiAssistant() {
                   className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                    className={`max-w-[85%] rounded-card px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                       m.role === "user"
                         ? "rounded-br-sm bg-nord-navy text-white"
                         : "rounded-bl-sm bg-white text-nord-ink"
@@ -401,7 +401,7 @@ export function AiAssistant() {
           )}
 
           {error ? (
-            <div className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <div className="mt-3 rounded-card border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
               {error}
             </div>
           ) : null}

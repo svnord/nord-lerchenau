@@ -60,7 +60,7 @@ export default async function FaqPageRoute() {
 
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-10 md:py-20">
         {groups.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-nord-line bg-white p-8 text-center text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-center text-sm text-nord-muted">
             Noch keine Fragen gepflegt. Admin:{" "}
             <em>Einstellungen → FAQ-Seite</em>.
           </div>
@@ -70,7 +70,7 @@ export default async function FaqPageRoute() {
               <h2 className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-nord-gold-ink">
                 {group.label}
               </h2>
-              <div className="divide-y divide-nord-line overflow-hidden rounded-2xl border border-nord-line bg-white">
+              <div className="divide-y divide-nord-line overflow-hidden rounded-card border border-nord-line bg-white">
                 {group.items.map((item, i) => (
                   <details
                     key={`${group.key}-${i}`}

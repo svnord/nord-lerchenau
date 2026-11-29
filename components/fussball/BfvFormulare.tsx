@@ -2,7 +2,7 @@ import { BFV_FORM_GROUPS, BFV_FORMULARE_URL } from "@/lib/bfv-formulare";
 
 export function BfvFormulare() {
   return (
-    <div className="rounded-2xl border border-nord-line bg-nord-paper-2 p-6 md:p-8">
+    <div className="rounded-card border border-nord-line bg-nord-paper-2 p-6 md:p-8">
       <p className="max-w-prose text-sm leading-relaxed text-nord-ink">
         Die offiziellen Formulare der BFV-Passabteilung zum direkten Download.
         Für Spielberechtigungen, Vereinswechsel und Verträge die häufig
@@ -29,7 +29,7 @@ export function BfvFormulare() {
                     href={form.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-3 rounded-xl border border-nord-line bg-white px-4 py-3 transition hover:border-nord-gold hover:shadow-sm"
+                    className="group flex items-start justify-between gap-3 rounded-card border border-nord-line bg-white px-4 py-3 transition hover:border-nord-gold hover:shadow-sm"
                   >
                     <span className="flex-1 text-[13px] font-semibold leading-snug text-nord-ink">
                       {form.title}

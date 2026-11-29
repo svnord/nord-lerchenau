@@ -23,7 +23,7 @@ export function HeroMatchCard({
   matchUrl,
 }: Props) {
   return (
-    <div className="w-full self-center rounded-[10px] border border-white/20 bg-nord-navy/90 p-6">
+    <div className="w-full self-center rounded-card border border-white/20 bg-nord-navy/90 p-6">
       <div className="flex items-center justify-between">
         <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
           Nächstes Spiel

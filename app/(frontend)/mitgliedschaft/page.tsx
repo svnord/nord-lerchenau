@@ -109,7 +109,7 @@ export default async function MitgliedschaftPage() {
                 href={form.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-3 rounded-xl border border-nord-gold/40 bg-gradient-to-br from-nord-paper-2 to-white p-6 transition hover:border-nord-gold hover:shadow-sm"
+                className="group flex flex-col gap-3 rounded-card border border-nord-gold/40 bg-gradient-to-br from-nord-paper-2 to-white p-6 transition hover:border-nord-gold hover:shadow-sm"
               >
                 <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold-ink">
                   {form.tag}
@@ -133,7 +133,7 @@ export default async function MitgliedschaftPage() {
         </section>
 
         <section className="mb-16" aria-labelledby="spielerpass-heading">
-          <div className="rounded-2xl border border-nord-gold/60 bg-gradient-to-br from-nord-paper-2 to-white p-6 md:p-8">
+          <div className="rounded-card border border-nord-gold/60 bg-gradient-to-br from-nord-paper-2 to-white p-6 md:p-8">
             <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold-ink">
               Fußball · Spielberechtigung
             </div>
@@ -184,7 +184,7 @@ export default async function MitgliedschaftPage() {
             </span>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-nord-line bg-white p-6">
+            <div className="rounded-card border border-nord-line bg-white p-6">
               <div className="text-2xl font-bold text-nord-sky-ink">01</div>
               <h3 className="mt-3 text-lg font-bold tracking-tight text-nord-ink">
                 Melde dich vorab zum Training
@@ -218,7 +218,7 @@ export default async function MitgliedschaftPage() {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-nord-line bg-white p-6">
+            <div className="rounded-card border border-nord-line bg-white p-6">
               <div className="text-2xl font-bold text-nord-sky-ink">02</div>
               <h3 className="mt-3 text-lg font-bold tracking-tight text-nord-ink">
                 Antrag stellen
@@ -236,7 +236,7 @@ export default async function MitgliedschaftPage() {
               </a>
             </div>
 
-            <div className="rounded-xl border border-nord-line bg-white p-6">
+            <div className="rounded-card border border-nord-line bg-white p-6">
               <div className="text-2xl font-bold text-nord-sky-ink">03</div>
               <h3 className="mt-3 text-lg font-bold tracking-tight text-nord-ink">
                 Bestätigung Mitgliedschaft
@@ -250,7 +250,7 @@ export default async function MitgliedschaftPage() {
           </div>
         </section>
 
-        <section className="mb-16 rounded-2xl border border-nord-line bg-white p-8 md:p-10">
+        <section className="mb-16 rounded-card border border-nord-line bg-white p-8 md:p-10">
           <h2 className="text-lg font-bold tracking-tight text-nord-ink">
             Was du davon hast
           </h2>
@@ -286,7 +286,7 @@ export default async function MitgliedschaftPage() {
               href={SATZUNG.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start justify-between gap-3 rounded-xl border border-nord-line bg-white px-5 py-4 transition hover:border-nord-gold hover:shadow-sm"
+              className="group flex items-start justify-between gap-3 rounded-card border border-nord-line bg-white px-5 py-4 transition hover:border-nord-gold hover:shadow-sm"
             >
               <span className="flex-1 text-sm font-semibold text-nord-ink">
                 {SATZUNG.label}
@@ -304,7 +304,7 @@ export default async function MitgliedschaftPage() {
           </div>
         </section>
 
-        <section className="mb-16 rounded-2xl border border-nord-line bg-nord-paper-2 p-8 md:p-10">
+        <section className="mb-16 rounded-card border border-nord-line bg-nord-paper-2 p-8 md:p-10">
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-nord-gold-ink">
             Kündigung
           </div>
@@ -342,7 +342,7 @@ export default async function MitgliedschaftPage() {
           </div>
         </section>
 
-        <section className="grid gap-8 rounded-2xl border border-nord-line bg-white p-8 md:grid-cols-2 md:p-10">
+        <section className="grid gap-8 rounded-card border border-nord-line bg-white p-8 md:grid-cols-2 md:p-10">
           <div>
             <h2 className="text-lg font-bold tracking-tight text-nord-ink">
               Fragen?

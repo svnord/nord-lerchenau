@@ -310,7 +310,7 @@ export function ChronikVorstandschaften() {
         Die Amtszeiten unserer Vorstandschaft, chronologisch geordnet von heute
         bis zur Gründung 1947.
       </p>
-      <div className="overflow-x-auto rounded-2xl border border-nord-line bg-white">
+      <div className="overflow-x-auto rounded-card border border-nord-line bg-white">
         <table className="w-full min-w-[760px] text-sm">
           <thead className="bg-nord-paper-2 text-left font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-muted">
             <tr>

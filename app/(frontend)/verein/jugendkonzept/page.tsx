@@ -201,7 +201,7 @@ export default async function JugendkonzeptPage() {
             U19. Dieses Konzept zeigt, wofür wir stehen und welchen Weg wir
             Kindern und Jugendlichen bieten.
           </p>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-nord-line">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-nord-line">
             <Image
               src="/jugend-bg.jpg"
               alt="Ein Junge in blauem Trikot schießt auf dem Platz den Ball"
@@ -223,7 +223,7 @@ export default async function JugendkonzeptPage() {
               Einmal Nordler, immer Nordler.
             </strong>
           </p>
-          <dl className="grid gap-px overflow-hidden rounded-2xl border border-nord-line bg-nord-line md:grid-cols-3">
+          <dl className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line md:grid-cols-3">
             {VALUES.map((v) => (
               <div key={v.title} className="bg-white p-5">
                 <dt className="font-display text-[20px] font-black text-nord-ink">
@@ -245,7 +245,7 @@ export default async function JugendkonzeptPage() {
             kleine Felder, Spielnachmittage statt Meisterschaft. So bekommt
             jedes Kind viele Ballkontakte und gleiche Einsatzzeiten.
           </p>
-          <div className="overflow-hidden rounded-2xl border border-nord-line bg-white">
+          <div className="overflow-hidden rounded-card border border-nord-line bg-white">
             {STAGES.map((s) => (
               <div
                 key={s.name}
@@ -291,7 +291,7 @@ export default async function JugendkonzeptPage() {
             Mannschaft spielt in der Landesliga. Der Weg dorthin führt über die
             Jugend:
           </p>
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-nord-line bg-nord-line md:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line md:grid-cols-4">
             {PATH.map((step, i) => (
               <li key={step.title} className="bg-white p-5">
                 <div className="font-display text-[13px] font-black text-nord-gold-ink">

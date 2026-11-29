@@ -234,7 +234,7 @@ function Toolbar(props: {
   total: number;
 }) {
   return (
-    <div className="sticky top-2 z-20 mb-8 rounded-2xl border border-nord-line bg-white/85 p-4 shadow-sm backdrop-blur md:p-5">
+    <div className="sticky top-2 z-20 mb-8 rounded-card border border-nord-line bg-white/85 p-4 shadow-sm backdrop-blur md:p-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative flex-1">
           <svg
@@ -377,7 +377,7 @@ function HerrenShowcase({ entries }: { entries: ShowcaseEntry[] }) {
 function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
   if (!entry.match) {
     return (
-      <div className="rounded-xl border border-dashed border-nord-line bg-white p-5 text-center">
+      <div className="rounded-card border border-dashed border-nord-line bg-white p-5 text-center">
         <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
           {entry.teamName}
         </div>
@@ -405,7 +405,7 @@ function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
       href={m.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative overflow-hidden rounded-xl border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
+      className="group relative overflow-hidden rounded-card border border-nord-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-nord-navy">
@@ -463,7 +463,7 @@ function HerrenCard({ entry, nowMs }: { entry: ShowcaseEntry; nowMs: number }) {
 
 function EmptyState({ hasFilters }: { hasFilters: boolean }) {
   return (
-    <div className="mt-8 rounded-2xl border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+    <div className="mt-8 rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
       {hasFilters ? (
         <>
           Keine Treffer für die gewählten Filter. Probier einen anderen Zeitraum
@@ -497,7 +497,7 @@ function StatChip({
         ? "bg-nord-gold text-nord-ink"
         : "bg-white border border-nord-line text-nord-ink";
   return (
-    <div className={`rounded-xl p-4 ${styles}`}>
+    <div className={`rounded-card p-4 ${styles}`}>
       <div className="font-display text-3xl font-black leading-none md:text-4xl">
         {value}
       </div>
@@ -539,7 +539,7 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
         href={item.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative block overflow-hidden rounded-2xl bg-nord-navy p-8 text-white shadow-[0_30px_60px_-20px_rgba(11,27,63,0.5)] transition hover:-translate-y-0.5"
+        className="group relative block overflow-hidden rounded-card bg-nord-navy p-8 text-white shadow-[0_30px_60px_-20px_rgba(11,27,63,0.5)] transition hover:-translate-y-0.5"
       >
         <div
           aria-hidden
@@ -601,7 +601,7 @@ function FeaturedCard({ item }: { item: AgendaDTO & { atMs: number } }) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-nord-gold/40 bg-gradient-to-br from-nord-gold via-[#f0c44c] to-[#e6b035] p-8 text-nord-ink shadow-[0_30px_60px_-20px_rgba(201,160,46,0.4)]">
+    <div className="relative overflow-hidden rounded-card border border-nord-gold/40 bg-gradient-to-br from-nord-gold via-[#f0c44c] to-[#e6b035] p-8 text-nord-ink shadow-[0_30px_60px_-20px_rgba(201,160,46,0.4)]">
       <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-nord-navy">
         <span className="rounded-full bg-nord-navy px-2 py-1 text-white">
           Nächster Termin
@@ -707,7 +707,7 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-stretch gap-4 overflow-hidden rounded-xl border border-nord-line bg-white transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
+          className="group flex items-stretch gap-4 overflow-hidden rounded-card border border-nord-line bg-white transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md"
         >
           <DateTile weekday={weekday} day={day} month={month} tone="navy" />
           <div className="flex min-w-0 flex-1 items-center gap-4 py-3 pr-4">
@@ -750,7 +750,7 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
   }
 
   return (
-    <li className="flex items-stretch gap-4 overflow-hidden rounded-xl border border-nord-gold/40 bg-gradient-to-br from-[#fffbef] to-white">
+    <li className="flex items-stretch gap-4 overflow-hidden rounded-card border border-nord-gold/40 bg-gradient-to-br from-[#fffbef] to-white">
       <DateTile weekday={weekday} day={day} month={month} tone="gold" />
       <div className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-4">
         <div className="min-w-0 flex-1">

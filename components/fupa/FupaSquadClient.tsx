@@ -46,7 +46,7 @@ export function FupaSquadClient({
   const buckets = groupByPosition(players);
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-nord-line bg-white">
+    <section className="overflow-hidden rounded-card border border-nord-line bg-white">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-nord-line bg-nord-paper-2 px-5 py-3.5">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
@@ -169,7 +169,7 @@ function PlayerCard({
       type="button"
       onClick={onClick}
       aria-label={`Profil von ${player.fullName} öffnen`}
-      className={`group flex w-full items-center gap-4 rounded-xl border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold ${
+      className={`group flex w-full items-center gap-4 rounded-card border p-3.5 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nord-gold ${
         marked
           ? "border-nord-gold/70 bg-[linear-gradient(90deg,rgba(200,169,106,0.08),transparent_75%)] hover:border-nord-gold"
           : "border-nord-line/70 bg-white hover:-translate-y-0.5 hover:border-nord-gold hover:shadow-sm"
@@ -237,7 +237,7 @@ function PlayerCard({
 function CoachRow({ coach }: { coach: FupaSquadCoach }) {
   const img = fupaImage(coach.image, "128x128", "webp");
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-nord-line/70 bg-white p-3.5">
+    <div className="flex items-center gap-4 rounded-card border border-nord-line/70 bg-white p-3.5">
       <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-nord-paper-2 ring-1 ring-nord-line">
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element

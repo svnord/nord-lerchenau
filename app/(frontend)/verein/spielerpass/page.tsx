@@ -21,7 +21,7 @@ export default function SpielerpassPage() {
       />
 
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-10 md:py-20">
-        <section className="rounded-2xl border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
+        <section className="rounded-card border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
           <div className="mb-7 md:mb-9">
             <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
               Dauert zwei Minuten
