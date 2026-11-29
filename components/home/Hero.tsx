@@ -256,7 +256,7 @@ export async function Hero({ hero, slides }: Props) {
           <HeroStagger>
             <HeroItem>
               <div className="mb-6 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/5 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/80 backdrop-blur-sm">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/90">
                   <span
                     className="size-1.5 rounded-full bg-nord-red"
                     style={{ animation: "live-pulse 1.8s infinite" }}
@@ -292,7 +292,7 @@ export async function Hero({ hero, slides }: Props) {
                 }}
               >
                 <span className="block uppercase">{line1}</span>
-                <span className="block font-serif italic font-bold text-nord-gold-ink">
+                <span className="block font-serif italic font-bold text-nord-gold">
                   {line2}
                 </span>
               </h1>
@@ -308,13 +308,13 @@ export async function Hero({ hero, slides }: Props) {
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   <Link
                     href={primary.href}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-nord-gold px-[18px] py-3 font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-nord-navy transition hover:-translate-y-px hover:shadow-[0_8px_20px_rgba(200,169,106,0.4)]"
+                    className="inline-flex items-center gap-2.5 rounded-[9px] bg-nord-gold px-[18px] py-3 font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-nord-navy transition hover:-translate-y-px hover:shadow-[0_8px_20px_rgba(200,169,106,0.4)]"
                   >
                     {primary.label}
                   </Link>
                   <Link
                     href={secondary.href}
-                    className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/5 px-[18px] py-3 font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-white backdrop-blur-sm transition hover:bg-white hover:text-nord-navy"
+                    className="inline-flex items-center gap-2.5 px-2 py-3 font-display text-[13px] font-semibold uppercase tracking-[0.04em] text-white underline decoration-white/60 underline-offset-4 hover:text-nord-gold"
                   >
                     {secondary.label}
                   </Link>
@@ -342,7 +342,6 @@ export async function Hero({ hero, slides }: Props) {
           </HeroStagger>
         </div>
 
-        {/* RIGHT — 3D tilt / shine match card */}
         <HeroMatchCard
           cancelled={cancelled}
           opponent={opponent}

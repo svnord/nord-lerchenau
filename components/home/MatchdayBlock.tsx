@@ -264,7 +264,7 @@ export async function MatchdayBlock() {
           </div>
           <Link
             href="/fussball"
-            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
+            className="hidden min-h-11 items-center py-2 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2 md:inline-flex"
           >
             Alle Spiele →
           </Link>
@@ -272,7 +272,7 @@ export async function MatchdayBlock() {
 
         <div>
           {rows.length > 0 ? (
-            <div className="overflow-hidden rounded-2xl border border-nord-line bg-nord-paper-2">
+            <div className="overflow-hidden rounded-[10px] border border-[#bfbab0] bg-nord-paper-2">
               <div className="flex items-center justify-between bg-nord-navy px-5 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-white">
                 <span>
                   {isExtended
@@ -312,7 +312,7 @@ export async function MatchdayBlock() {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         {f.teamLabel ? (
-                          <span className="inline-flex items-center rounded-full bg-nord-navy/10 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                          <span className="inline-flex items-center font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-nord-navy">
                             {f.teamLabel}
                           </span>
                         ) : null}
@@ -328,7 +328,7 @@ export async function MatchdayBlock() {
                       <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-nord-muted sm:hidden">
                         <span>{f.venue}</span>
                         {f.featured ? (
-                          <span className="inline-flex items-center rounded-full bg-nord-gold px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                          <span className="inline-flex items-center rounded-md bg-nord-gold px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-nord-navy">
                             Top-Spiel
                           </span>
                         ) : null}
@@ -339,7 +339,7 @@ export async function MatchdayBlock() {
                         {f.venue}
                       </div>
                       {f.featured ? (
-                        <div className="mt-1.5 inline-flex items-center rounded-full border border-nord-gold bg-nord-gold px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                        <div className="mt-1.5 inline-flex items-center rounded-md border border-nord-gold bg-nord-gold px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy">
                           Top-Spiel
                         </div>
                       ) : null}
@@ -349,7 +349,7 @@ export async function MatchdayBlock() {
               ))}
             </div>
           ) : (
-            <div className="flex items-center justify-center rounded-2xl border border-dashed border-nord-line bg-nord-paper-2 px-6 py-12 text-center text-sm text-nord-muted">
+            <div className="flex items-center justify-center rounded-[10px] border border-dashed border-nord-line bg-nord-paper-2 px-6 py-12 text-center text-sm text-nord-muted">
               Aktuell keine Spiele geplant.
             </div>
           )}

@@ -344,7 +344,7 @@ export function InstagramTeaser({ tiles }: { tiles?: GalleryShot[] }) {
           </Link>
         </div>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.1fr_1fr]">
           {/* iPhone mockup embed column */}
           <div className="relative flex justify-center">
             <div className="absolute -inset-2 -z-10 rounded-[60px] bg-gradient-to-tr from-[#fdc468]/30 via-[#e1306c]/25 to-[#5851db]/25 blur-3xl" />

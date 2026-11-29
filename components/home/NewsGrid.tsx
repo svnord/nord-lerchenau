@@ -62,7 +62,7 @@ export async function NewsGrid() {
           </div>
           <Link
             href="/news"
-            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
+            className="hidden min-h-11 items-center py-2 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2 md:inline-flex"
           >
             Alle News →
           </Link>
@@ -73,7 +73,7 @@ export async function NewsGrid() {
           <FadeUp className="md:col-span-2 lg:col-span-1">
             <Link
               href={`/news/${featured.slug}`}
-              className="group relative block min-h-[360px] overflow-hidden rounded-2xl bg-nord-ink transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transform-none md:min-h-[520px]"
+              className="group relative block min-h-[360px] overflow-hidden rounded-[10px] bg-nord-ink transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transform-none md:min-h-[520px]"
             >
               {featuredHero.kind === "image" ? (
                 <div
@@ -93,10 +93,10 @@ export async function NewsGrid() {
               )}
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.15)_30%,rgba(0,0,0,0.9)_100%)]" />
               <div className="absolute left-5 top-5 flex items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-nord-gold bg-black/55 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-gold backdrop-blur">
+                <span className="inline-flex items-center rounded-[9px] border border-nord-gold bg-black/55 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-gold backdrop-blur">
                   {featuredLabel}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-white/30 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
+                <span className="inline-flex items-center rounded-[9px] border border-white/30 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
                   Top-Story
                 </span>
               </div>
@@ -115,7 +115,7 @@ export async function NewsGrid() {
                     {featured.excerpt}
                   </p>
                 ) : null}
-                <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-nord-gold/60 bg-nord-gold/15 px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.08em] text-nord-gold backdrop-blur transition group-hover:bg-nord-gold group-hover:text-nord-navy">
+                <div className="mt-5 inline-flex items-center gap-2 rounded-[9px] border border-nord-gold/60 bg-nord-gold/15 px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.08em] text-nord-gold backdrop-blur transition group-hover:bg-nord-gold group-hover:text-nord-navy">
                   Bericht lesen →
                 </div>
               </div>
@@ -134,9 +134,9 @@ export async function NewsGrid() {
               <FadeUp key={post.id} delay={(idx + 1) * 0.08}>
                 <Link
                   href={`/news/${post.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-nord-line bg-white transition duration-200 ease-out hover:-translate-y-1 hover:border-nord-gold/40 hover:shadow-lg motion-reduce:transform-none"
+                  className="group flex h-full flex-col"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden border-b border-nord-line">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-md">
                     {hero.kind === "image" ? (
                       <div
                         className="absolute inset-0 bg-cover bg-center transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
@@ -156,16 +156,16 @@ export async function NewsGrid() {
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col gap-2.5 p-5">
+                  <div className="flex flex-1 flex-col gap-2.5 py-5">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center rounded-full border border-nord-navy/40 bg-nord-navy/5 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy">
                         {tagLabel}
                       </span>
                       <span className="font-mono text-[10px] tracking-[0.1em] text-nord-muted">
                         {formatNewsDate(post.publishedAt)}
                       </span>
                     </div>
-                    <h3 className="m-0 font-display text-[22px] font-extrabold leading-[1.08] tracking-[-0.01em] text-nord-ink">
+                    <h3 className="m-0 font-display text-[22px] font-extrabold leading-[1.08] tracking-[-0.01em] text-nord-ink group-hover:underline group-focus-visible:underline">
                       {post.title}
                     </h3>
                     {post.excerpt ? (

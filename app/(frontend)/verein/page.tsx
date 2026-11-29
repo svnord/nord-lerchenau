@@ -123,13 +123,13 @@ export default function VereinPage() {
       />
 
       <section className="mx-auto max-w-7xl px-6 pt-8 pb-14 md:px-10 md:pt-12 md:pb-20">
-        <div className="mb-12 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="mb-12 grid grid-cols-2 border-y border-nord-line py-3 md:grid-cols-4">
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="group rounded-2xl border border-nord-line bg-white p-5 text-nord-ink transition duration-300 ease-out hover:-translate-y-0.5 hover:border-nord-gold/60 hover:shadow-[0_18px_36px_-22px_rgba(212,160,23,0.45)] md:p-6"
+              className="border-nord-line px-5 py-3 text-nord-ink even:border-l md:not-first:border-l"
             >
-              <div className="font-display text-4xl font-black leading-none tracking-tight transition-colors duration-300 group-hover:text-nord-gold-ink md:text-5xl">
+              <div className="font-display text-4xl font-black leading-none tracking-tight md:text-5xl">
                 {stat.value}
               </div>
               <div className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
@@ -152,7 +152,7 @@ export default function VereinPage() {
               <Link
                 key={card.href}
                 href={card.href}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl p-7 transition hover:-translate-y-0.5 hover:shadow-xl md:p-9 ${tones.card} ${span}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-[10px] p-7 transition hover:-translate-y-0.5 hover:shadow-xl md:p-9 ${tones.card} ${span}`}
               >
                 <div
                   aria-hidden
@@ -225,7 +225,7 @@ export default function VereinPage() {
           </ul>
         </section>
 
-        <aside className="mt-12 rounded-2xl border border-dashed border-nord-line bg-white p-8 md:p-10">
+        <aside className="mt-12 rounded-[10px] border border-dashed border-nord-line bg-white p-8 md:p-10">
           <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center">
             <div>
               <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
@@ -242,7 +242,7 @@ export default function VereinPage() {
             <div className="flex md:justify-end">
               <Link
                 href="/mitgliedschaft"
-                className="inline-flex items-center gap-2 rounded-full bg-nord-ink px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+                className="inline-flex items-center gap-2 rounded-[9px] bg-nord-ink px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
               >
                 Antrag öffnen →
               </Link>
