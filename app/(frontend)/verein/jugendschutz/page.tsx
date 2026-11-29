@@ -305,7 +305,7 @@ export default function JugendschutzPage() {
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
           <article className="min-w-0 space-y-9">
-            {SECTIONS.map(({ id, title, blocks }) => (
+            {SECTIONS.map(({ id, title, blocks }, index) => (
               <section
                 key={id}
                 id={id}
@@ -316,7 +316,7 @@ export default function JugendschutzPage() {
                   id={`${id}-titel`}
                   className="font-display text-3xl leading-tight font-bold text-nord-ink"
                 >
-                  {title}
+                  {index + 1}. {title}
                 </h2>
                 <div className={styles.prose}>
                   <LegalBlocks blocks={blocks} />
