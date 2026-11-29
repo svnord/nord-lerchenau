@@ -41,7 +41,7 @@ export function U8Showcase({
     src: images?.[card.key] || card.src,
   }));
   return (
-    <section className="mb-10 overflow-hidden rounded-2xl border border-nord-line bg-white p-7 md:p-9">
+    <section className="mb-12">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
@@ -57,20 +57,17 @@ export function U8Showcase({
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         {CARDS.map((c) => (
-          <figure
-            key={c.caption}
-            className="group overflow-hidden rounded-xl border border-nord-line bg-nord-paper-2"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden">
+          <figure key={c.caption}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={c.src}
                 alt={c.caption}
                 loading="lazy"
-                className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
+                className="absolute inset-0 size-full object-cover"
               />
             </div>
-            <figcaption className="px-4 py-3">
+            <figcaption className="pt-2">
               <div className="font-display text-sm font-black tracking-tight text-nord-ink">
                 {c.caption}
               </div>
