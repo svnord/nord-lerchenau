@@ -69,16 +69,16 @@ export default async function FussballPage() {
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
         <section className="mb-12 grid gap-6 rounded-card bg-nord-paper-2 p-8 md:grid-cols-[1.4fr_1fr] md:p-10">
           <div>
-            <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="mb-2 font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Herzlich Willkommen bei der Fußball-Abteilung
             </div>
-            <p className="text-base leading-relaxed text-nord-ink">
+            <p className="text-body leading-relaxed text-nord-ink">
               Unsere Fußballabteilung existiert seit dem Jahre 1947. Wir stellen
               in der Saison 2026/2027 {jugendCount} Jugendmannschaften sowie{" "}
               {seniorenCount} Herren- und Seniorenmannschaften. Wir freuen uns
               über alle Fußballbegeisterten von Jung bis Alt.
             </p>
-            <p className="mt-3 text-sm italic text-nord-muted">
+            <p className="mt-3 text-body italic text-nord-muted">
               Eure SV Nord Fußballer.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -86,25 +86,25 @@ export default async function FussballPage() {
                 href={BFV_CLUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-11 py-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2"
+                className="inline-flex items-center gap-2 min-h-11 py-2.5 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2"
               >
                 BFV-Vereinsprofil ↗
               </a>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+              <span className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
                 {bfvCount} Mannschaften · live beim BFV gemeldet
               </span>
             </div>
           </div>
           <div className="border-t border-nord-line pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Sportliche Leitung
             </div>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 space-y-2 text-body">
               <li>
                 <div className="font-semibold text-nord-ink">
                   Felix Kirmeyer
                 </div>
-                <div className="text-xs text-nord-muted">
+                <div className="text-meta text-nord-muted">
                   Sportlicher Leiter
                 </div>
               </li>
@@ -112,13 +112,13 @@ export default async function FussballPage() {
                 <div className="font-semibold text-nord-ink">
                   Felix Kirmeyer
                 </div>
-                <div className="text-xs text-nord-muted">
+                <div className="text-meta text-nord-muted">
                   Fußball-Erwachsene
                 </div>
               </li>
               <li>
                 <div className="font-semibold text-nord-ink">Ergin Piker</div>
-                <div className="text-xs text-nord-muted">Fußball-Jugend</div>
+                <div className="text-meta text-nord-muted">Fußball-Jugend</div>
               </li>
             </ul>
           </div>
@@ -126,10 +126,10 @@ export default async function FussballPage() {
 
         <section className="mb-12">
           <div className="mb-5 flex items-baseline justify-between border-b border-nord-line pb-2">
-            <h2 className="font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+            <h2 className="font-display text-heading font-black tracking-tight text-nord-ink">
               Säulen der Abteilung
             </h2>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+            <span className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
               Fünf Bereiche
             </span>
           </div>
@@ -182,36 +182,36 @@ export default async function FussballPage() {
                 className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(110,199,234,0.3)_0%,transparent_60%)]"
               />
               <div className="relative">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold">
+                <div className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold">
                   PR · Events · Equipment · Organisation
                 </div>
-                <h2 className="mt-3 font-display text-2xl font-black tracking-tight md:text-3xl">
+                <h2 className="mt-3 font-display text-heading font-black tracking-tight">
                   Wir suchen tatkräftige Unterstützung!
                 </h2>
-                <p className="mt-3 max-w-prose text-sm leading-relaxed text-white/85">
+                <p className="mt-3 max-w-prose text-body leading-relaxed text-white/85">
                   Um unsere Projekte und Ziele erfolgreich zu meistern, wie das
                   nächste Vereinsfest oder die Unterstützung in unseren Teams,
                   brauchen wir noch helfende Hände. Egal ob Organisationstalent,
                   handwerkliches Geschick oder einfach gute Laune und etwas
                   Zeit: Bei uns ist jede helfende Kraft ein Gewinn!
                 </p>
-                <p className="mt-2 max-w-prose text-sm leading-relaxed text-white/85">
+                <p className="mt-2 max-w-prose text-body leading-relaxed text-white/85">
                   Hast du Lust, gemeinsam mit uns anzupacken? Dann schreib uns
                   einfach eine Nachricht. Wir freuen uns auf dich!
                 </p>
                 <a
                   href="mailto:info@svnord.de?subject=Ich%20packe%20mit%20an"
-                  className="mt-5 inline-flex items-center gap-2 rounded-[9px] bg-nord-gold px-4 py-2.5 font-display text-[12px] font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:-translate-y-px hover:brightness-105"
+                  className="mt-5 inline-flex items-center gap-2 rounded-[9px] bg-nord-gold px-4 py-2.5 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:-translate-y-px hover:brightness-105"
                 >
                   info@svnord.de →
                 </a>
               </div>
             </div>
             <div className="rounded-card border border-nord-line bg-white p-6 md:p-7">
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
                 Social Media Abteilung
               </div>
-              <p className="mt-2 text-xs text-nord-muted">
+              <p className="mt-2 text-body text-nord-muted">
                 Das Team hinter Kanälen, Fotos und Spieltags-Posts.
               </p>
               <ul className="mt-4 space-y-2">
@@ -225,7 +225,7 @@ export default async function FussballPage() {
                 ].map((name) => (
                   <li
                     key={name}
-                    className="flex items-center gap-2 font-display text-base font-semibold text-nord-ink"
+                    className="flex items-center gap-2 font-display text-body font-semibold text-nord-ink"
                   >
                     <span
                       className="size-1.5 shrink-0 rounded-full bg-nord-gold"
@@ -243,11 +243,11 @@ export default async function FussballPage() {
           <div className="mb-5 flex items-baseline justify-between border-b border-nord-line pb-2">
             <div>
               <SectionEyebrow number="03" label="Formulare" />
-              <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 BFV-Formulare
               </h2>
             </div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+            <span className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
               Passabteilung · offiziell
             </span>
           </div>
@@ -258,11 +258,11 @@ export default async function FussballPage() {
           <div className="mb-5 flex items-baseline justify-between border-b border-nord-line pb-2">
             <div>
               <SectionEyebrow number="04" label="Tabelle" />
-              <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+              <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                 Landesliga
               </h2>
             </div>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+            <span className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
               Herren 1 · live von fupa
             </span>
           </div>
@@ -301,26 +301,26 @@ function FussballPillar({
     >
       <div className="relative">
         <div
-          className={`flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${featured ? "text-nord-gold" : "text-nord-navy"}`}
+          className={`flex items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.2em] ${featured ? "text-nord-gold" : "text-nord-navy"}`}
         >
           <span className="size-1.5 rounded-full bg-current" />
           {eyebrow}
         </div>
-        <h3 className="mt-3 font-display text-2xl font-black leading-tight tracking-tight md:text-3xl">
+        <h3 className="mt-3 font-display text-heading font-black leading-tight tracking-tight">
           {title}
         </h3>
-        <p className="mt-3 max-w-prose text-sm leading-relaxed text-current/80">
+        <p className="mt-3 max-w-prose text-body leading-relaxed text-current/80">
           {body}
         </p>
       </div>
-      <div className="relative mt-6 flex items-end justify-between gap-3">
+      <div className="relative mt-6 flex flex-wrap items-end justify-between gap-3">
         <span
-          className={`font-mono text-[10px] font-semibold uppercase tracking-[0.15em] ${featured ? "text-white/70" : "text-nord-muted"}`}
+          className={`font-mono text-meta font-semibold uppercase tracking-[0.15em] ${featured ? "text-white/70" : "text-nord-muted"}`}
         >
           {meta}
         </span>
         <span
-          className={`font-mono text-[11px] font-bold uppercase tracking-[0.15em] transition group-hover:translate-x-0.5 ${featured ? "text-nord-gold" : "text-nord-navy"}`}
+          className={`font-mono text-meta font-bold uppercase tracking-[0.15em] transition group-hover:translate-x-0.5 ${featured ? "text-nord-gold" : "text-nord-navy"}`}
         >
           Ansehen →
         </span>

@@ -212,13 +212,17 @@ export function MapEmbed({
         }
 
         /* MapLibre chrome — tune for brand */
+        .maplibregl-map,
+        .maplibregl-ctrl-scale {
+          font-size: var(--text-meta);
+        }
         .maplibregl-canvas {
           outline: none;
         }
         .maplibregl-ctrl-attrib {
           background: rgba(255, 255, 255, 0.8) !important;
           backdrop-filter: blur(6px);
-          font-size: 10px !important;
+          font-size: var(--text-meta) !important;
           padding: 2px 8px !important;
           border-radius: 8px 0 0 0 !important;
           color: #5b6475 !important;
@@ -252,7 +256,7 @@ export function MapEmbed({
         }
         .sv-nord-popup {
           font-family: inherit;
-          font-size: 11px;
+          font-size: var(--text-meta);
           font-weight: 600;
           letter-spacing: 0.08em;
           text-transform: uppercase;
@@ -273,6 +277,7 @@ export function MapEmbed({
         }
         .maplibregl-cooperative-gesture-screen {
           font-family: inherit !important;
+          font-size: var(--text-body) !important;
         }
       `}</style>
     </div>

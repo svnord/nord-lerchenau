@@ -17,10 +17,10 @@ export async function BfvSquadPanel({ bfv }: Props) {
       <section className="rounded-card border border-dashed border-nord-line bg-nord-paper-2 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Kader · BFV
             </div>
-            <p className="mt-2 max-w-prose text-sm leading-relaxed text-nord-muted">
+            <p className="mt-2 max-w-prose text-body leading-relaxed text-nord-muted">
               Der Kader dieser Mannschaft ist beim BFV nicht öffentlich
               gelistet. Für die komplette Aufstellung und Statistik schau bitte
               direkt ins Mannschafts­profil beim Bayerischen Fußball-Verband.
@@ -31,7 +31,7 @@ export async function BfvSquadPanel({ bfv }: Props) {
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-nord-ink px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-nord-ink px-3.5 py-2 font-mono text-body font-bold uppercase tracking-[0.14em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
             >
               BFV-Profil ↗
             </a>
@@ -58,10 +58,10 @@ export async function BfvSquadPanel({ bfv }: Props) {
     <section className="overflow-hidden rounded-card border border-nord-line bg-white">
       <div className="flex items-center justify-between gap-3 border-b border-nord-line bg-nord-paper-2 px-5 py-3.5">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+          <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
             Kader · BFV
           </div>
-          <div className="mt-0.5 font-display text-sm font-bold text-nord-ink">
+          <div className="mt-0.5 font-display text-body font-bold text-nord-ink">
             {sorted.length} Spieler · Saison {squad.season ?? "26/27"}
           </div>
         </div>
@@ -70,7 +70,7 @@ export async function BfvSquadPanel({ bfv }: Props) {
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
+            className="shrink-0 font-mono text-body uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
           >
             Auf BFV ↗
           </a>
@@ -85,11 +85,11 @@ export async function BfvSquadPanel({ bfv }: Props) {
           >
             <BfvPlayerAvatar name={p.name} src={p.playerImage} />
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate font-display text-sm font-bold text-nord-ink">
+              <span className="truncate font-display text-body font-bold text-nord-ink">
                 {p.name}
               </span>
               {hasAnyStats ? (
-                <span className="font-mono text-[10px] tracking-[0.08em] text-nord-muted">
+                <span className="font-mono text-meta tracking-[0.08em] text-nord-muted">
                   {p.matchesPlayed} Sp · {p.minutesPlayed} Min
                   {p.goals > 0 ? (
                     <>
@@ -103,7 +103,7 @@ export async function BfvSquadPanel({ bfv }: Props) {
               ) : null}
             </span>
             {p.goals > 0 ? (
-              <span className="shrink-0 rounded-full bg-nord-gold px-2 py-0.5 font-mono text-[10px] font-bold text-nord-navy">
+              <span className="shrink-0 rounded-full bg-nord-gold px-2 py-0.5 font-mono text-meta font-bold text-nord-navy">
                 {p.goals}
               </span>
             ) : null}
@@ -111,7 +111,7 @@ export async function BfvSquadPanel({ bfv }: Props) {
         ))}
       </ul>
 
-      <div className="border-t border-nord-line bg-nord-paper-2 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+      <div className="border-t border-nord-line bg-nord-paper-2 px-5 py-2.5 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
         Quelle · BFV Kaderliste · Saison {squad.season ?? "26/27"}
       </div>
     </section>

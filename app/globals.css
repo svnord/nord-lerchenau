@@ -33,6 +33,13 @@
   --font-mono:
     var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, monospace;
 
+  /* Public type scale. Use these roles for page content and shared controls. */
+  --text-*: initial;
+  --text-meta: 0.75rem;
+  --text-body: 1rem;
+  --text-heading: 1.625rem;
+  --text-title: 2.25rem;
+
   /* Shared corner radius for public-facing cards and panels. */
   --radius-card: 10px;
 
@@ -45,6 +52,13 @@
     color-scheme: light;
   }
 
+  @media (min-width: 48rem) {
+    :root {
+      --text-heading: 1.875rem;
+      --text-title: clamp(2.25rem, 6vw, 5rem);
+    }
+  }
+
   html {
     background: var(--color-nord-paper);
     color: var(--color-nord-ink);
@@ -53,7 +67,28 @@
 
   body {
     font-family: var(--font-sans);
+    font-size: var(--text-body);
     font-feature-settings: "ss01", "cv11";
+  }
+
+  :where(h1, h2, h3, h4) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  h1 {
+    font-size: var(--text-title);
+  }
+
+  h2,
+  h3 {
+    font-size: var(--text-heading);
+  }
+
+  small,
+  sub,
+  sup {
+    font-size: var(--text-meta);
   }
 
   ::selection {

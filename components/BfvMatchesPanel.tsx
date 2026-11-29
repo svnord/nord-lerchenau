@@ -61,11 +61,11 @@ export async function BfvMatchesPanel({ bfv }: Props) {
       <div className="overflow-hidden rounded-card border border-nord-line bg-white">
         <div className="flex items-center justify-between gap-3 border-b border-nord-line bg-nord-paper-2 px-5 py-3.5">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Nächstes Spiel · BFV
             </div>
             {next ? (
-              <div className="mt-0.5 font-display text-sm font-bold text-nord-ink">
+              <div className="mt-0.5 font-display text-body font-bold text-nord-ink">
                 {next.competitionName}
               </div>
             ) : null}
@@ -75,7 +75,7 @@ export async function BfvMatchesPanel({ bfv }: Props) {
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
+              className="shrink-0 font-mono text-body uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
             >
               Auf BFV ↗
             </a>
@@ -85,14 +85,14 @@ export async function BfvMatchesPanel({ bfv }: Props) {
         {next ? (
           <NextMatchBody match={next} teamId={teamId} />
         ) : (
-          <div className="px-5 py-10 text-center text-sm text-nord-muted">
+          <div className="px-5 py-10 text-center text-body text-nord-muted">
             Kein nächstes Spiel angesetzt.
           </div>
         )}
 
         {upcoming.length > 0 ? (
           <div className="border-t border-nord-line bg-nord-paper-2/40 px-5 pb-4 pt-3">
-            <div className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-nord-muted">
+            <div className="mb-2 font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
               Danach
             </div>
             <ul className="space-y-1.5">
@@ -103,7 +103,7 @@ export async function BfvMatchesPanel({ bfv }: Props) {
                 return (
                   <li
                     key={m.matchId}
-                    className="flex items-center justify-between gap-3 text-[13px] text-nord-ink"
+                    className="flex items-center justify-between gap-3 text-body text-nord-ink"
                   >
                     <span className="min-w-0 truncate">
                       <span className="text-nord-muted">
@@ -111,7 +111,7 @@ export async function BfvMatchesPanel({ bfv }: Props) {
                       </span>{" "}
                       vs {opp}
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] text-nord-muted">
+                    <span className="shrink-0 font-mono text-meta text-nord-muted">
                       {d ? formatShortDate(d) : (m.kickoffDate ?? "")}
                     </span>
                   </li>
@@ -125,10 +125,10 @@ export async function BfvMatchesPanel({ bfv }: Props) {
       <div className="overflow-hidden rounded-card border border-nord-line bg-white">
         <div className="flex items-center justify-between gap-3 border-b border-nord-line bg-nord-paper-2 px-5 py-3.5">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Ergebnisse · BFV
             </div>
-            <div className="mt-0.5 font-display text-sm font-bold text-nord-ink">
+            <div className="mt-0.5 font-display text-body font-bold text-nord-ink">
               Letzte Spiele
             </div>
           </div>
@@ -137,7 +137,7 @@ export async function BfvMatchesPanel({ bfv }: Props) {
               {form.map((o, i) => (
                 <span
                   key={i}
-                  className={`inline-flex size-5 items-center justify-center rounded-full text-[10px] font-black ${
+                  className={`inline-flex size-5 items-center justify-center rounded-full text-meta font-black ${
                     o === "W"
                       ? "bg-[#2d7a4f] text-white"
                       : o === "D"
@@ -160,7 +160,7 @@ export async function BfvMatchesPanel({ bfv }: Props) {
         </div>
 
         {recent.length === 0 ? (
-          <div className="px-5 py-10 text-center text-sm text-nord-muted">
+          <div className="px-5 py-10 text-center text-body text-nord-muted">
             Noch keine Ergebnisse.
           </div>
         ) : (
@@ -195,7 +195,7 @@ function NextMatchBody({ match, teamId }: { match: BfvMatch; teamId: string }) {
           highlight={side === "home"}
           align="right"
         />
-        <div className="font-display text-[32px] font-black leading-none text-nord-gold-ink sm:text-[40px]">
+        <div className="font-display text-heading font-black leading-none text-nord-gold-ink">
           vs
         </div>
         <TeamFace
@@ -207,11 +207,11 @@ function NextMatchBody({ match, teamId }: { match: BfvMatch; teamId: string }) {
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-nord-line pt-3">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-muted">
+          <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-muted">
             {side === "home" ? "Heim" : "Auswärts"}
             {match.competitionType === "Freundschaftsspiele" ? " · Test" : ""}
           </div>
-          <div className="mt-0.5 font-display text-sm font-extrabold text-nord-ink">
+          <div className="mt-0.5 font-display text-body font-extrabold text-nord-ink">
             {kickoffLabel}
           </div>
         </div>
@@ -219,7 +219,7 @@ function NextMatchBody({ match, teamId }: { match: BfvMatch; teamId: string }) {
           href={bfvMatchUrl(match.matchId)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-nord-ink px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
+          className="inline-flex items-center gap-1.5 rounded-full bg-nord-ink px-3.5 py-2 font-mono text-body font-bold uppercase tracking-[0.14em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
         >
           Spielinfo ↗
         </a>
@@ -236,9 +236,9 @@ function ResultRow({ match, teamId }: { match: BfvMatch; teamId: string }) {
   const d = parseBfvKickoff(match.kickoffDate, match.kickoffTime);
 
   return (
-    <li className="grid grid-cols-[28px_24px_1fr_auto] items-center gap-3 px-5 py-2.5 text-[13px]">
+    <li className="grid grid-cols-[28px_24px_1fr_auto] items-center gap-3 px-5 py-2.5 text-body">
       <span
-        className={`inline-flex size-6 items-center justify-center rounded font-display text-[11px] font-black ${
+        className={`inline-flex size-6 items-center justify-center rounded font-display text-meta font-black ${
           outcome === "W"
             ? "bg-[#2d7a4f] text-white"
             : outcome === "D"
@@ -266,12 +266,12 @@ function ResultRow({ match, teamId }: { match: BfvMatch; teamId: string }) {
           <span className="text-nord-muted">{side === "home" ? "H" : "A"}</span>{" "}
           vs {opp}
         </span>
-        <span className="font-mono text-[10px] text-nord-muted">
+        <span className="font-mono text-meta text-nord-muted">
           {d ? formatShortDate(d) : (match.kickoffDate ?? "")}
           {match.competitionType === "Freundschaftsspiele" ? " · Test" : ""}
         </span>
       </span>
-      <span className="font-display text-sm font-black tabular-nums text-nord-ink">
+      <span className="font-display text-body font-black tabular-nums text-nord-ink">
         {us ?? "–"}:{them ?? "–"}
       </span>
     </li>
@@ -307,7 +307,7 @@ function TeamFace({
             loading="lazy"
           />
         ) : (
-          <span className="font-display text-[11px] font-black text-nord-muted">
+          <span className="font-display text-meta font-black text-nord-muted">
             {name
               .split(/\s+/)
               .slice(0, 2)
@@ -318,14 +318,14 @@ function TeamFace({
         )}
       </div>
       <div
-        className={`font-display text-[14px] font-extrabold leading-tight sm:text-[16px] ${
+        className={`font-display text-body font-extrabold leading-tight ${
           highlight ? "text-nord-navy" : "text-nord-ink"
         }`}
       >
         {name}
       </div>
       {highlight ? (
-        <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-nord-gold-ink">
+        <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
           Wir
         </div>
       ) : null}

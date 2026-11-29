@@ -2,15 +2,9 @@ type Props = {
   eyebrow?: string;
   title: string;
   lede?: string;
-  ledeSize?: "base" | "responsive";
 };
 
-export function PageHero({
-  eyebrow,
-  title,
-  lede,
-  ledeSize = "responsive",
-}: Props) {
+export function PageHero({ eyebrow, title, lede }: Props) {
   return (
     <section className="relative overflow-hidden border-b border-nord-line bg-nord-paper">
       <div
@@ -19,21 +13,16 @@ export function PageHero({
       />
       <div className="relative mx-auto max-w-[1320px] px-6 pt-10 pb-8 md:px-7 md:pt-20 md:pb-14">
         {eyebrow ? (
-          <div className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-muted">
+          <div className="flex items-center gap-3 font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-muted">
             <span className="h-px w-6 bg-current opacity-60" />
             {eyebrow}
           </div>
         ) : null}
-        <h1
-          className="mt-4 font-display font-black leading-[0.92] tracking-[-0.02em] text-nord-ink [word-break:break-word] [hyphens:auto]"
-          style={{ fontSize: "clamp(40px, 8vw, 96px)" }}
-        >
+        <h1 className="text-title mt-4 font-display font-black leading-[0.92] tracking-[-0.02em] text-nord-ink [word-break:break-word] [hyphens:auto]">
           {title}
         </h1>
         {lede ? (
-          <p
-            className={`mt-4 max-w-3xl text-base leading-relaxed text-nord-muted ${ledeSize === "responsive" ? "md:text-lg" : ""}`}
-          >
+          <p className="mt-4 max-w-3xl text-body leading-relaxed text-nord-muted">
             {lede}
           </p>
         ) : null}

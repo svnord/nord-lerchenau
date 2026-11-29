@@ -275,13 +275,12 @@ export default function JugendschutzPage() {
   return (
     <>
       <PageHero
-        ledeSize="base"
         title="Kinder- & Jugendschutz"
         lede="Schutzkonzept des SV Nord München-Lerchenau e.V. für den respektvollen und sicheren Umgang mit den uns anvertrauten Kindern und Jugendlichen."
       />
 
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
-        <p className="border-b border-nord-line pb-5 text-base leading-relaxed text-nord-muted">
+        <p className="border-b border-nord-line pb-5 text-body leading-relaxed text-nord-muted">
           Stand {LAST_UPDATED} · Schutzkonzept · Erweitertes Führungszeugnis
         </p>
 
@@ -294,7 +293,7 @@ export default function JugendschutzPage() {
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="inline-flex min-h-11 items-center whitespace-nowrap text-base font-semibold text-nord-navy underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap text-body font-semibold text-nord-navy underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   {index + 1}. {navLabel}
                 </a>
@@ -314,7 +313,7 @@ export default function JugendschutzPage() {
               >
                 <h2
                   id={`${id}-titel`}
-                  className="font-display text-3xl leading-tight font-bold text-nord-ink"
+                  className="font-display text-heading leading-tight font-bold text-nord-ink"
                 >
                   {index + 1}. {title}
                 </h2>
@@ -327,14 +326,14 @@ export default function JugendschutzPage() {
 
           <aside className="space-y-5 lg:sticky lg:top-24 lg:h-fit lg:self-start">
             <div className="rounded-card bg-nord-ink p-6 text-white">
-              <h2 className="font-display text-3xl leading-tight font-bold">
+              <h2 className="font-display text-heading leading-tight font-bold">
                 Hilfe und Kontakt
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-white/75">
+              <p className="mt-3 text-body leading-relaxed text-white/75">
                 Sprechen Sie uns an. Wir nehmen jeden Hinweis ernst und
                 behandeln ihn auf Wunsch vertraulich.
               </p>
-              <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-base">
+              <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-body">
                 <Link
                   href="/verein/vorstand"
                   className="block text-white/85 underline underline-offset-4 transition hover:text-nord-gold"
@@ -363,10 +362,10 @@ export default function JugendschutzPage() {
             </div>
 
             <div className="border-t border-nord-line pt-5">
-              <h2 className="font-display text-3xl leading-tight font-bold">
+              <h2 className="font-display text-heading leading-tight font-bold">
                 Auch nützlich
               </h2>
-              <ul className="mt-3 space-y-2 text-base">
+              <ul className="mt-3 space-y-2 text-body">
                 {SIDE_LINKS.map((l) => (
                   <li key={l.href}>
                     <Link

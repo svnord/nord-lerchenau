@@ -13,7 +13,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
 
     if (node.tag === "h2") {
       return (
-        <h2 className="mt-14 font-display text-[26px] font-black uppercase leading-[1.1] tracking-[-0.01em] text-nord-ink first:mt-0 md:text-[32px]">
+        <h2 className="mt-14 font-display text-heading font-black uppercase leading-[1.1] tracking-[-0.01em] text-nord-ink first:mt-0">
           <span className="mb-3 block h-1 w-12 rounded-full bg-nord-gold" />
           {children}
         </h2>
@@ -22,14 +22,14 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
 
     if (node.tag === "h3") {
       return (
-        <h3 className="mt-10 font-display text-[20px] font-extrabold leading-[1.2] tracking-[-0.01em] text-nord-ink md:text-[23px]">
+        <h3 className="mt-10 font-display text-heading font-extrabold leading-[1.2] tracking-[-0.01em] text-nord-ink">
           {children}
         </h3>
       );
     }
 
     return (
-      <h4 className="mt-8 font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-nord-muted">
+      <h4 className="mt-8 font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-muted">
         {children}
       </h4>
     );
@@ -46,8 +46,8 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       <p
         className={
           isLead
-            ? "text-[19px] font-medium leading-[1.65] text-nord-ink md:text-[21px]"
-            : "mt-5 text-[17px] leading-[1.75] text-nord-ink/85"
+            ? "text-body font-medium leading-[1.65] text-nord-ink"
+            : "mt-5 text-body leading-[1.75] text-nord-ink/85"
         }
       >
         {children}
@@ -70,14 +70,14 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   },
 
   listitem: ({ node, nodesToJSX }) => (
-    <li className="flex items-center gap-3 rounded-card border border-nord-line bg-nord-paper-2 px-4 py-3 font-display text-[15px] font-extrabold uppercase tracking-[0.02em] text-nord-ink">
+    <li className="flex items-center gap-3 rounded-card border border-nord-line bg-nord-paper-2 px-4 py-3 font-display text-body font-extrabold uppercase tracking-[0.02em] text-nord-ink">
       <span className="h-2 w-2 shrink-0 rounded-full bg-nord-gold" />
       {nodesToJSX({ nodes: node.children })}
     </li>
   ),
 
   quote: ({ node, nodesToJSX }) => (
-    <blockquote className="mt-8 border-l-2 border-nord-gold py-1 pl-5 font-display text-[20px] font-bold leading-[1.35] text-nord-ink md:text-[24px]">
+    <blockquote className="mt-8 border-l-2 border-nord-gold py-1 pl-5 font-display text-heading font-bold leading-[1.35] text-nord-ink">
       {nodesToJSX({ nodes: node.children })}
     </blockquote>
   ),

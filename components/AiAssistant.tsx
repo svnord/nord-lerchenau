@@ -54,17 +54,17 @@ const MD_COMPONENTS: Components = {
   ),
   li: ({ children }) => <li className="leading-snug">{children}</li>,
   h1: ({ children }) => (
-    <h3 className="mt-2 mb-1 font-display text-base font-black tracking-tight">
+    <h3 className="mt-2 mb-1 font-display text-body font-black tracking-tight">
       {children}
     </h3>
   ),
   h2: ({ children }) => (
-    <h3 className="mt-2 mb-1 font-display text-[15px] font-black tracking-tight">
+    <h3 className="mt-2 mb-1 font-display text-body font-black tracking-tight">
       {children}
     </h3>
   ),
   h3: ({ children }) => (
-    <h4 className="mt-2 mb-1 font-display text-sm font-black tracking-tight">
+    <h4 className="mt-2 mb-1 font-display text-body font-black tracking-tight">
       {children}
     </h4>
   ),
@@ -102,19 +102,19 @@ const MD_COMPONENTS: Components = {
         );
       }
       return (
-        <code className="rounded bg-nord-paper-2 px-1 py-0.5 font-mono text-[11px] text-nord-navy">
+        <code className="rounded bg-nord-paper-2 px-1 py-0.5 font-mono text-meta text-nord-navy">
           {children}
         </code>
       );
     }
     return (
-      <code className="block overflow-x-auto rounded-card bg-nord-ink p-3 font-mono text-[11px] text-nord-paper">
+      <code className="block overflow-x-auto rounded-card bg-nord-ink p-3 font-mono text-meta text-nord-paper">
         {children}
       </code>
     );
   },
   pre: ({ children }) => (
-    <pre className="my-2 overflow-x-auto rounded-card bg-nord-ink p-3 text-[11px] text-nord-paper">
+    <pre className="my-2 overflow-x-auto rounded-card bg-nord-ink p-3 text-meta text-nord-paper">
       {children}
     </pre>
   ),
@@ -126,7 +126,7 @@ const MD_COMPONENTS: Components = {
   hr: () => <hr className="my-3 border-nord-line" />,
   table: ({ children }) => (
     <div className="my-2 overflow-x-auto">
-      <table className="w-full border-collapse text-xs">{children}</table>
+      <table className="w-full border-collapse text-meta">{children}</table>
     </div>
   ),
   th: ({ children }) => (
@@ -278,7 +278,7 @@ export function AiAssistant() {
           </svg>
           <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-emerald-400 ring-2 ring-nord-navy" />
         </span>
-        <span className="font-display text-sm font-bold uppercase tracking-[0.06em]">
+        <span className="font-display text-body font-bold uppercase tracking-[0.06em]">
           Nord-Assistent
         </span>
       </button>
@@ -310,10 +310,10 @@ export function AiAssistant() {
               <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-emerald-400 ring-2 ring-nord-navy" />
             </span>
             <div>
-              <div className="font-display text-sm font-black uppercase tracking-[0.06em]">
+              <div className="font-display text-body font-black uppercase tracking-[0.06em]">
                 Nord-Assistent
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/65">
+              <div className="font-mono text-meta uppercase tracking-[0.16em] text-white/65">
                 meist in Sekunden online
               </div>
             </div>
@@ -345,7 +345,7 @@ export function AiAssistant() {
           ref={scrollRef}
           className="max-h-[60vh] min-h-[280px] overflow-y-auto bg-nord-paper-2/40 p-4"
         >
-          <div className="mb-3 rounded-card rounded-tl-sm bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink shadow-sm">
+          <div className="mb-3 rounded-card rounded-tl-sm bg-white px-4 py-3 text-body leading-relaxed text-nord-ink shadow-sm">
             {GREETING}
           </div>
 
@@ -356,7 +356,7 @@ export function AiAssistant() {
                   key={s}
                   type="button"
                   onClick={() => sendMessage(s)}
-                  className="rounded-card border border-nord-line bg-white px-3 py-2 text-left text-[13px] font-medium text-nord-ink transition hover:-translate-y-0.5 hover:border-nord-gold hover:text-nord-navy"
+                  className="rounded-card border border-nord-line bg-white px-3 py-2 text-left text-body font-medium text-nord-ink transition hover:-translate-y-0.5 hover:border-nord-gold hover:text-nord-navy"
                 >
                   {s}
                 </button>
@@ -370,7 +370,7 @@ export function AiAssistant() {
                   className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-card px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                    className={`max-w-[85%] rounded-card px-4 py-2.5 text-body leading-relaxed shadow-sm ${
                       m.role === "user"
                         ? "rounded-br-sm bg-nord-navy text-white"
                         : "rounded-bl-sm bg-white text-nord-ink"
@@ -401,7 +401,7 @@ export function AiAssistant() {
           )}
 
           {error ? (
-            <div className="mt-3 rounded-card border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <div className="mt-3 rounded-card border border-red-200 bg-red-50 px-3 py-2 text-meta text-red-700">
               {error}
             </div>
           ) : null}
@@ -418,7 +418,7 @@ export function AiAssistant() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Frag den Verein…"
             disabled={busy}
-            className="flex-1 rounded-full border border-nord-line bg-nord-paper-2/50 px-4 py-2.5 text-sm text-nord-ink placeholder:text-nord-muted focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/40 disabled:opacity-60"
+            className="flex-1 rounded-full border border-nord-line bg-nord-paper-2/50 px-4 py-2.5 text-body text-nord-ink placeholder:text-nord-muted focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/40 disabled:opacity-60"
           />
           <button
             type="submit"
@@ -443,7 +443,7 @@ export function AiAssistant() {
           </button>
         </form>
 
-        <div className="border-t border-nord-line bg-nord-paper-2/40 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+        <div className="border-t border-nord-line bg-nord-paper-2/40 px-4 py-2 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
           Built by{" "}
           <a
             href="https://www.adatepe.dev"

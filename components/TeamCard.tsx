@@ -55,26 +55,26 @@ export async function TeamCard({ team }: Props) {
     >
       <div className="min-w-0 wrap-anywhere">
         {sources && (
-          <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-nord-muted">
+          <div className="mb-1 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-muted">
             {sources}
           </div>
         )}
-        <h3 className="font-display text-xl font-bold leading-tight text-nord-navy group-hover:underline group-focus-visible:underline">
+        <h3 className="font-display text-heading font-bold leading-tight text-nord-navy group-hover:underline group-focus-visible:underline">
           {team.name}
         </h3>
-        <div className="mt-1 text-sm text-nord-muted">{sublabel}</div>
+        <div className="mt-1 text-body text-nord-muted">{sublabel}</div>
         {team.bfv?.partner && (
-          <div className="mt-1 text-sm text-nord-muted">
+          <div className="mt-1 text-body text-nord-muted">
             SG · {team.bfv.partner.replace(/^Spielgemeinschaft\s*mit\s*/i, "")}
           </div>
         )}
         {trainerNames.length > 0 && (
-          <div className="mt-1 text-sm text-nord-ink">
+          <div className="mt-1 text-body text-nord-ink">
             Trainer · {trainerNames.join(", ")}
           </div>
         )}
         {hasBfv && (
-          <div className="mt-2 font-display text-sm font-semibold text-nord-navy">
+          <div className="mt-2 font-display text-body font-semibold text-nord-navy">
             Tabelle · Spielplan →
           </div>
         )}

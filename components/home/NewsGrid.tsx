@@ -53,16 +53,13 @@ export async function NewsGrid() {
         <div className="mb-7 flex items-end justify-between gap-4">
           <div>
             <SectionEyebrow number="02" label="Aktuelles" />
-            <h2
-              className="mt-3 font-display font-black leading-[0.95] text-nord-ink"
-              style={{ fontSize: "clamp(40px, 5vw, 72px)" }}
-            >
+            <h2 className="text-heading mt-3 font-display font-black leading-[0.95] text-nord-ink">
               Geschichten aus Nord.
             </h2>
           </div>
           <Link
             href="/news"
-            className="hidden min-h-11 items-center py-2 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2 md:inline-flex"
+            className="hidden min-h-11 items-center py-2 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-navy underline underline-offset-4 hover:decoration-2 md:inline-flex"
           >
             Alle News →
           </Link>
@@ -86,36 +83,33 @@ export async function NewsGrid() {
                   style={{ background: featuredHero.css }}
                 >
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_60%)]" />
-                  <div className="absolute right-[-40px] top-[-40px] font-display text-[280px] font-black leading-none text-white/[0.06]">
+                  <div className="absolute right-2 top-0 font-display text-title font-black leading-none text-white/[0.06]">
                     {featured.title.charAt(0)}
                   </div>
                 </div>
               )}
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.15)_30%,rgba(0,0,0,0.9)_100%)]" />
               <div className="absolute left-5 top-5 flex items-center gap-2">
-                <span className="inline-flex items-center rounded-[9px] border border-nord-gold bg-black/55 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-gold backdrop-blur">
+                <span className="inline-flex items-center rounded-[9px] border border-nord-gold bg-black/55 px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-gold backdrop-blur">
                   {featuredLabel}
                 </span>
-                <span className="inline-flex items-center rounded-[9px] border border-white/30 bg-white/10 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
+                <span className="inline-flex items-center rounded-[9px] border border-white/30 bg-white/10 px-2.5 py-1 font-mono text-meta font-bold uppercase tracking-[0.14em] text-white backdrop-blur">
                   Top-Story
                 </span>
               </div>
               <div className="absolute bottom-0 left-0 right-0 p-6 text-white md:p-8">
-                <div className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">
+                <div className="font-mono text-meta uppercase tracking-[0.14em] opacity-80">
                   {formatNewsDate(featured.publishedAt)}
                 </div>
-                <h3
-                  className="mt-2.5 font-display font-black leading-[0.98] tracking-[-0.01em]"
-                  style={{ fontSize: "clamp(28px, 3.6vw, 44px)" }}
-                >
+                <h3 className="text-heading mt-2.5 font-display font-black leading-[0.98] tracking-[-0.01em]">
                   {featured.title}
                 </h3>
                 {featured.excerpt ? (
-                  <p className="mt-3 max-w-[620px] text-sm leading-relaxed opacity-90">
+                  <p className="mt-3 max-w-[620px] text-body leading-relaxed opacity-90">
                     {featured.excerpt}
                   </p>
                 ) : null}
-                <div className="mt-5 inline-flex items-center gap-2 rounded-[9px] border border-nord-gold/60 bg-nord-gold/15 px-4 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.08em] text-nord-gold backdrop-blur transition group-hover:bg-nord-gold group-hover:text-nord-navy">
+                <div className="mt-5 inline-flex items-center gap-2 rounded-[9px] border border-nord-gold/60 bg-nord-gold/15 px-4 py-1.5 font-display text-meta font-extrabold uppercase tracking-[0.08em] text-nord-gold backdrop-blur transition group-hover:bg-nord-gold group-hover:text-nord-navy">
                   Bericht lesen →
                 </div>
               </div>
@@ -147,10 +141,10 @@ export async function NewsGrid() {
                         className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
                         style={{ background: hero.css }}
                       >
-                        <div className="absolute right-[-20px] top-[-20px] font-display text-[140px] font-black leading-none text-white/[0.09]">
+                        <div className="absolute right-2 top-0 font-display text-title font-black leading-none text-white/[0.09]">
                           {post.title.charAt(0)}
                         </div>
-                        <div className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
+                        <div className="absolute bottom-3 left-4 font-mono text-meta uppercase tracking-[0.18em] text-white/70">
                           SV Nord · {tagLabel}
                         </div>
                       </div>
@@ -158,22 +152,22 @@ export async function NewsGrid() {
                   </div>
                   <div className="flex flex-1 flex-col gap-2.5 py-5">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-navy">
+                      <span className="font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-navy">
                         {tagLabel}
                       </span>
-                      <span className="font-mono text-[10px] tracking-[0.1em] text-nord-muted">
+                      <span className="font-mono text-meta tracking-[0.1em] text-nord-muted">
                         {formatNewsDate(post.publishedAt)}
                       </span>
                     </div>
-                    <h3 className="m-0 font-display text-[22px] font-extrabold leading-[1.08] tracking-[-0.01em] text-nord-ink group-hover:underline group-focus-visible:underline">
+                    <h3 className="m-0 font-display text-heading font-extrabold leading-[1.08] tracking-[-0.01em] text-nord-ink group-hover:underline group-focus-visible:underline">
                       {post.title}
                     </h3>
                     {post.excerpt ? (
-                      <p className="m-0 line-clamp-3 text-[13px] leading-relaxed text-nord-muted">
+                      <p className="m-0 line-clamp-3 text-body leading-relaxed text-nord-muted">
                         {post.excerpt}
                       </p>
                     ) : null}
-                    <div className="mt-auto pt-2 font-display text-[11px] font-extrabold uppercase tracking-[0.08em] text-nord-navy transition group-hover:text-nord-gold">
+                    <div className="mt-auto pt-2 font-display text-meta font-extrabold uppercase tracking-[0.08em] text-nord-navy transition group-hover:text-nord-gold">
                       Bericht lesen →
                     </div>
                   </div>

@@ -60,14 +60,14 @@ export default async function FaqPageRoute() {
 
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-10 md:py-20">
         {groups.length === 0 ? (
-          <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-center text-sm text-nord-muted">
+          <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-center text-body text-nord-muted">
             Noch keine Fragen gepflegt. Admin:{" "}
             <em>Einstellungen → FAQ-Seite</em>.
           </div>
         ) : (
           groups.map((group) => (
             <section key={group.key} className="mb-12 last:mb-0">
-              <h2 className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-nord-gold-ink">
+              <h2 className="mb-4 font-mono text-meta uppercase tracking-[0.16em] text-nord-gold-ink">
                 {group.label}
               </h2>
               <div className="divide-y divide-nord-line overflow-hidden rounded-card border border-nord-line bg-white">
@@ -76,16 +76,16 @@ export default async function FaqPageRoute() {
                     key={`${group.key}-${i}`}
                     className="group px-5 py-4 open:bg-nord-paper-2"
                   >
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-nord-ink marker:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-body font-bold text-nord-ink marker:hidden">
                       <span>{item.question}</span>
                       <span
-                        className="font-mono text-[18px] text-nord-gold-ink transition-transform group-open:rotate-45"
+                        className="font-mono text-body text-nord-gold-ink transition-transform group-open:rotate-45"
                         aria-hidden
                       >
                         +
                       </span>
                     </summary>
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-nord-muted">
+                    <p className="mt-3 whitespace-pre-line text-body leading-relaxed text-nord-muted">
                       {item.answer}
                     </p>
                   </details>

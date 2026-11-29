@@ -63,16 +63,13 @@ export default async function FotoZustimmungPage() {
       <div className="mx-auto max-w-3xl px-6 py-14 md:px-10 md:py-20">
         <section className="rounded-card border border-nord-line bg-white p-6 shadow-[0_1px_0_rgba(11,27,63,0.04)] md:p-10">
           <div className="mb-7 md:mb-9">
-            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Einmal pro Kind
             </div>
-            <h2
-              className="mt-2 font-display font-black leading-[1.05] text-nord-ink"
-              style={{ fontSize: "clamp(26px, 3.2vw, 38px)" }}
-            >
+            <h2 className="text-heading mt-2 font-display font-black leading-[1.05] text-nord-ink">
               So funktioniert&apos;s.
             </h2>
-            <p className="mt-3 max-w-prose text-sm leading-relaxed text-nord-muted">
+            <p className="mt-3 max-w-prose text-body leading-relaxed text-nord-muted">
               Formular ausfüllen, dann den Link in der Bestätigungsmail
               anklicken. Erst danach gilt die Zustimmung. Solange nicht alle
               Eltern einer Mannschaft zugestimmt haben, blenden wir das Foto
@@ -83,7 +80,7 @@ export default async function FotoZustimmungPage() {
           {teams.length > 0 ? (
             <PhotoConsentForm teams={teams} consentText={CONSENT_TEXT} />
           ) : (
-            <p className="text-sm text-nord-muted">
+            <p className="text-body text-nord-muted">
               Gerade sind keine Jugendmannschaften eingetragen. Bitte melde dich
               über das{" "}
               <a
@@ -96,7 +93,7 @@ export default async function FotoZustimmungPage() {
             </p>
           )}
 
-          <p className="mt-7 border-t border-nord-line pt-5 text-[11px] leading-relaxed text-nord-muted">
+          <p className="mt-7 border-t border-nord-line pt-5 text-body leading-relaxed text-nord-muted">
             Wir speichern Mannschaft, die Namen und deine E-Mail-Adresse, um die
             Zustimmung nachweisen zu können. Mehr dazu in unserer{" "}
             <a

@@ -15,7 +15,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
     return (
       <section className="rounded-card border border-nord-line bg-nord-paper-2 p-6">
         <div className="flex items-center justify-between gap-3">
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+          <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
             BFV · Tabelle
           </div>
           {profileUrl ? (
@@ -23,13 +23,13 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
+              className="font-mono text-body uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
             >
               Auf BFV ↗
             </a>
           ) : null}
         </div>
-        <p className="mt-3 text-sm text-nord-muted">
+        <p className="mt-3 text-body text-nord-muted">
           Tabelle nicht verfügbar. Schau direkt beim BFV nach — die Daten werden
           dort live geführt.
         </p>
@@ -46,11 +46,11 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
     <section className="overflow-hidden rounded-card border border-nord-line bg-white">
       <div className="flex items-center justify-between gap-3 border-b border-nord-line bg-nord-paper-2 px-6 py-4">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-nord-gold-ink">
+          <div className="font-mono text-meta uppercase tracking-[0.2em] text-nord-gold-ink">
             BFV · Tabelle
           </div>
           {bfv.spielklasse ? (
-            <div className="mt-1 font-display text-base font-bold text-nord-ink">
+            <div className="mt-1 font-display text-body font-bold text-nord-ink">
               {bfv.spielklasse}
             </div>
           ) : null}
@@ -60,7 +60,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
+            className="shrink-0 font-mono text-body uppercase tracking-[0.14em] text-nord-navy transition hover:text-nord-gold"
           >
             Auf BFV ↗
           </a>
@@ -71,7 +71,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
         {rowsToShow.map((row) => (
           <li
             key={row.rank}
-            className={`grid grid-cols-[36px_1fr_auto_auto] items-center gap-3 px-4 py-3.5 text-[15px] sm:grid-cols-[44px_1fr_44px_44px_44px_52px_64px] sm:gap-4 sm:px-6 sm:py-4 ${
+            className={`grid grid-cols-[32px_minmax(0,1fr)_auto_auto] items-center gap-3 px-4 py-3.5 text-body sm:grid-cols-[44px_1fr_44px_44px_44px_52px_64px] sm:gap-4 sm:px-6 sm:py-4 ${
               row.isUs
                 ? "bg-[linear-gradient(90deg,rgba(200,169,106,0.16),transparent_60%)]"
                 : ""
@@ -79,7 +79,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
           >
             <span>
               <span
-                className={`inline-flex size-8 items-center justify-center rounded-md font-bold text-[13px] ${
+                className={`inline-flex size-8 items-center justify-center rounded-md font-bold text-body ${
                   row.isUs
                     ? "bg-nord-gold text-nord-navy"
                     : "bg-nord-paper-2 text-nord-ink"
@@ -88,7 +88,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
                 {row.rank}
               </span>
             </span>
-            <span className="flex min-w-0 items-center gap-3">
+            <span className="flex min-w-0 items-center gap-2 sm:gap-3">
               {row.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -99,7 +99,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
                 />
               ) : null}
               <span
-                className={`min-w-0 truncate font-display text-[15px] sm:text-base ${
+                className={`min-w-0 wrap-anywhere font-display text-body ${
                   row.isUs ? "font-black" : "font-bold"
                 } text-nord-ink`}
               >
@@ -121,9 +121,9 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
             <span className="hidden text-right tabular-nums text-nord-muted sm:inline">
               {formatGoalDiff(row.goalDifference)}
             </span>
-            <span className="text-right font-display text-[17px] font-black text-nord-gold-ink">
+            <span className="text-right font-display text-body font-black text-nord-gold-ink">
               {row.points}
-              <span className="ml-1 font-normal text-[10px] text-nord-muted">
+              <span className="ml-1 font-normal text-meta text-nord-muted">
                 Pkt
               </span>
             </span>
@@ -131,7 +131,7 @@ export async function BfvTablePanel({ bfv, compact }: Props) {
         ))}
       </ul>
 
-      <div className="flex items-center justify-between gap-3 border-t border-nord-line bg-nord-paper-2 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+      <div className="flex items-center justify-between gap-3 border-t border-nord-line bg-nord-paper-2 px-5 py-2.5 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
         <span>
           {compact
             ? `Auszug · ${totalRows} Mannschaften gesamt`

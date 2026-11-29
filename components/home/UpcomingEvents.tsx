@@ -49,16 +49,13 @@ export async function UpcomingEvents() {
         <div className="mb-7 flex items-end justify-between gap-4">
           <div>
             <SectionEyebrow number="06" label="Termine" />
-            <h2
-              className="mt-3 font-display font-black leading-[0.95] text-nord-ink"
-              style={{ fontSize: "clamp(40px, 5vw, 72px)" }}
-            >
+            <h2 className="text-heading mt-3 font-display font-black leading-[0.95] text-nord-ink">
               Nächste Termine.
             </h2>
           </div>
           <Link
             href="/termine"
-            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-xs font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
+            className="hidden rounded-full border border-nord-line px-4 py-2.5 font-display text-body font-semibold uppercase tracking-[0.04em] text-nord-ink transition hover:bg-nord-ink hover:text-nord-paper md:inline-flex"
           >
             Alle Termine →
           </Link>
@@ -79,18 +76,18 @@ export async function UpcomingEvents() {
               <FadeUp key={event.id} delay={idx * 0.08}>
                 <div className="flex items-center gap-4 rounded-card border border-nord-line bg-nord-paper p-4 transition-colors duration-200 ease-out hover:border-nord-ink/20 md:p-5">
                   <div className="flex min-w-14 flex-col items-center justify-center rounded-card bg-nord-navy px-3 py-3 text-white">
-                    <span className="font-display text-2xl font-black leading-none">
+                    <span className="font-display text-heading font-black leading-none">
                       {day}
                     </span>
-                    <span className="mt-1 font-mono text-[9px] tracking-[0.1em] text-nord-gold">
+                    <span className="mt-1 font-mono text-meta tracking-[0.1em] text-nord-gold">
                       {month}
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="font-display text-[17px] font-extrabold leading-tight tracking-[-0.01em]">
+                    <div className="font-display text-body font-extrabold leading-tight tracking-[-0.01em]">
                       {event.title}
                     </div>
-                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+                    <div className="mt-1 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
                       {weekday} · {time}
                       {event.location ? ` · ${event.location}` : null}
                     </div>

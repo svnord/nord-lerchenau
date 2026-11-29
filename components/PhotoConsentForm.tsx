@@ -65,13 +65,13 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
         role="status"
         className="consent-result rounded-card border border-nord-line bg-nord-paper-2 p-6"
       >
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold-ink">
+        <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
           Fast geschafft
         </div>
-        <p className="mt-2 font-display text-xl font-black text-nord-ink">
+        <p className="mt-2 font-display text-heading font-black text-nord-ink">
           Bitte schau in dein Postfach.
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-nord-muted">
+        <p className="mt-2 text-body leading-relaxed text-nord-muted">
           {/* Bewusst dieselbe Antwort, ob neu oder schon vorhanden: sonst
               verraet die Seite, ob fuer ein Kind eine Zustimmung existiert. */}
           Wir haben einen Bestätigungslink an{" "}
@@ -84,7 +84,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
         <button
           type="button"
           onClick={() => setStatus({ state: "idle" })}
-          className="mt-5 text-sm font-semibold text-nord-navy hover:text-nord-navy-2"
+          className="mt-5 text-body font-semibold text-nord-navy hover:text-nord-navy-2"
         >
           Weiteres Kind eintragen →
         </button>
@@ -105,7 +105,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
       </div>
 
       <label className="block">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
+        <span className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-muted">
           Mannschaft<span className="text-nord-navy-2"> *</span>
         </span>
         <select
@@ -113,7 +113,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
           required
           defaultValue=""
           aria-invalid={Boolean(fieldErrors?.team)}
-          className="mt-1.5 w-full appearance-none rounded-lg border border-nord-line bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22none%22 stroke=%22%230b1b3f%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M5 8l5 5 5-5%22/></svg>')] bg-[length:18px_18px] bg-[right_0.75rem_center] bg-no-repeat px-3 py-2.5 pr-10 text-sm text-nord-ink focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/50"
+          className="mt-1.5 w-full appearance-none rounded-lg border border-nord-line bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22none%22 stroke=%22%230b1b3f%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M5 8l5 5 5-5%22/></svg>')] bg-[length:18px_18px] bg-[right_0.75rem_center] bg-no-repeat px-3 py-2.5 pr-10 text-body text-nord-ink focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/50"
         >
           <option value="" disabled>
             Bitte auswählen…
@@ -125,7 +125,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
           ))}
         </select>
         {fieldErrors?.team?.[0] ? (
-          <span role="alert" className="mt-1 block text-xs text-red-600">
+          <span role="alert" className="mt-1 block text-meta text-red-600">
             {fieldErrors.team[0]}
           </span>
         ) : null}
@@ -161,10 +161,10 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
           aria-invalid={Boolean(fieldErrors?.consent)}
           className="mt-0.5 h-4 w-4 shrink-0 accent-nord-navy"
         />
-        <span className="text-sm leading-relaxed text-nord-ink">
+        <span className="text-body leading-relaxed text-nord-ink">
           {consentText}
           {fieldErrors?.consent?.[0] ? (
-            <span role="alert" className="mt-1 block text-xs text-red-600">
+            <span role="alert" className="mt-1 block text-meta text-red-600">
               {fieldErrors.consent[0]}
             </span>
           ) : null}
@@ -173,7 +173,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
 
       <div
         aria-live="polite"
-        className={`text-sm ${status.state === "error" ? "text-red-600" : "sr-only"}`}
+        className={`text-body ${status.state === "error" ? "text-red-600" : "sr-only"}`}
       >
         {status.state === "error" ? status.message : null}
       </div>
@@ -181,7 +181,7 @@ export function PhotoConsentForm({ teams, consentText }: Props) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center rounded-lg bg-nord-ink px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-lg bg-nord-ink px-4 py-3 text-body font-semibold text-white transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
         {isSubmitting ? "Wird gesendet…" : "Zustimmung senden →"}
       </button>

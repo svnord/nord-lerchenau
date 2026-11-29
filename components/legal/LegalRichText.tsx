@@ -72,7 +72,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       return (
         <h2
           id={headingId(node.children)}
-          className="mt-12 flex items-baseline gap-3 font-display text-[22px] font-black tracking-tight text-nord-ink before:font-mono before:text-[11px] before:font-bold before:tracking-[0.16em] before:text-nord-gold before:content-[counter(legal-section,decimal-leading-zero)] first:mt-0 md:text-[25px] [counter-increment:legal-section]"
+          className="mt-12 flex items-baseline gap-3 font-display text-heading font-black tracking-tight text-nord-ink before:font-mono before:text-meta before:font-bold before:tracking-[0.16em] before:text-nord-gold before:content-[counter(legal-section,decimal-leading-zero)] first:mt-0 [counter-increment:legal-section]"
         >
           {children}
         </h2>
@@ -80,7 +80,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
     }
 
     return (
-      <h3 className="mt-7 font-display text-[18px] font-extrabold tracking-tight text-nord-ink">
+      <h3 className="mt-7 font-display text-body font-extrabold tracking-tight text-nord-ink">
         {children}
       </h3>
     );
@@ -107,8 +107,8 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       <p
         className={
           isIntro
-            ? "mt-2 text-[16px] leading-relaxed text-nord-ink"
-            : "mt-4 text-[14.5px] leading-relaxed text-nord-muted"
+            ? "mt-2 text-body leading-relaxed text-nord-ink"
+            : "mt-4 text-body leading-relaxed text-nord-muted"
         }
       >
         {children}
@@ -117,7 +117,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   },
 
   list: ({ node, nodesToJSX }) => (
-    <ul className="mt-4 space-y-2 text-[14px] leading-relaxed text-nord-muted">
+    <ul className="mt-4 space-y-2 text-body leading-relaxed text-nord-muted">
       {nodesToJSX({ nodes: node.children })}
     </ul>
   ),
@@ -130,7 +130,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ),
 
   quote: ({ node, nodesToJSX }) => (
-    <div className="mt-5 rounded-card border border-nord-line bg-nord-paper-2 p-4 text-[14px] leading-relaxed text-nord-ink">
+    <div className="mt-5 rounded-card border border-nord-line bg-nord-paper-2 p-4 text-body leading-relaxed text-nord-ink">
       {nodesToJSX({ nodes: node.children })}
     </div>
   ),
@@ -146,18 +146,18 @@ export function LegalRichText({ data }: { data: SerializedEditorState }) {
           aria-label="Abschnitte dieser Seite"
           className="mb-10 rounded-card border border-nord-line bg-nord-paper-2 p-4"
         >
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-nord-muted">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-muted">
             Abschnitte
           </div>
           <ol className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
             {sections.map((section, index) => (
               <li key={section.id} className="flex items-baseline gap-2.5">
-                <span className="font-mono text-[10px] font-bold tabular-nums text-nord-gold-ink">
+                <span className="font-mono text-meta font-bold tabular-nums text-nord-gold-ink">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <a
                   href={`#${section.id}`}
-                  className="text-[14px] text-nord-ink underline-offset-2 hover:text-nord-navy hover:underline"
+                  className="text-body text-nord-ink underline-offset-2 hover:text-nord-navy hover:underline"
                 >
                   {section.title}
                 </a>

@@ -13,7 +13,7 @@ type Props = {
 export function SiteNav({ items, glass }: Props) {
   return (
     <nav
-      className={`hidden items-center gap-6 font-display text-[15px] font-semibold uppercase tracking-[0.06em] transition-colors duration-300 lg:flex ${
+      className={`hidden items-center gap-4 font-display text-body font-semibold uppercase tracking-[0.06em] transition-colors duration-300 xl:flex ${
         glass ? "text-white/85" : "text-nord-ink/85"
       }`}
     >
@@ -56,7 +56,7 @@ function TopItem({ item, glass }: { item: NavItem; glass: boolean }) {
     >
       <Link
         href={item.href}
-        className={`flex items-center gap-1 border-b-2 pb-1 transition ${
+        className={`flex items-center gap-1 whitespace-nowrap border-b-2 pb-1 transition ${
           open ? "border-nord-gold" : "border-transparent"
         } ${glass ? "hover:text-white" : "hover:text-nord-navy"}`}
       >
@@ -94,7 +94,7 @@ function TopItem({ item, glass }: { item: NavItem; glass: boolean }) {
 function Submenu({ items }: { items: NavItem[] }) {
   return (
     <div className="min-w-[240px] rounded-card border border-white/15 bg-[#0b1b3f] shadow-[0_28px_60px_-12px_rgba(0,0,0,0.6)]">
-      <ul className="py-1.5 font-display text-[14px] font-semibold tracking-wide text-white">
+      <ul className="py-1.5 font-display text-body font-semibold tracking-wide text-white">
         {items.map((child) => (
           <SubItem key={child.href + child.label} item={child} />
         ))}

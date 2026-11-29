@@ -35,10 +35,10 @@ export async function FupaSquadPanel({ fupa, teamName }: Props) {
       <section className="rounded-card border border-dashed border-nord-line bg-nord-paper-2 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+            <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
               Kader · fupa
             </div>
-            <p className="mt-2 max-w-prose text-sm leading-relaxed text-nord-muted">
+            <p className="mt-2 max-w-prose text-body leading-relaxed text-nord-muted">
               Für diese Mannschaft ist auf fupa noch kein Kader gepflegt. Sobald
               Spieler:innen beim Verein hinterlegt sind, tauchen sie hier
               automatisch auf.
@@ -48,7 +48,7 @@ export async function FupaSquadPanel({ fupa, teamName }: Props) {
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-nord-ink px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
+            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-nord-ink px-3.5 py-2 font-mono text-body font-bold uppercase tracking-[0.14em] text-white transition hover:bg-nord-gold hover:text-nord-navy"
           >
             fupa-Profil ↗
           </a>

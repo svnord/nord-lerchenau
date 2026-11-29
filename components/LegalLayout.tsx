@@ -37,7 +37,7 @@ export function LegalLayout({
       <PageHero eyebrow={eyebrow} title={title} lede={lede} />
 
       <div className="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-16">
-        <p className="mb-8 border-b border-nord-line pb-5 text-sm leading-relaxed text-nord-muted">
+        <p className="mb-8 border-b border-nord-line pb-5 text-body leading-relaxed text-nord-muted">
           Stand {lastUpdated} · Rechtlich verbindlich · DSGVO · TMG · MStV
         </p>
 
@@ -47,18 +47,18 @@ export function LegalLayout({
           <aside className="space-y-5 md:sticky md:top-24 md:h-fit md:self-start">
             {contact ? (
               <div className="rounded-card bg-nord-ink p-6 text-white">
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold">
+                <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold">
                   Verantwortlicher
                 </div>
-                <div className="mt-2 font-display text-lg font-black leading-tight">
+                <div className="mt-2 font-display text-body font-black leading-tight">
                   {contact.name}
                 </div>
-                <div className="mt-3 text-xs leading-relaxed text-white/75">
+                <div className="mt-3 text-meta leading-relaxed text-white/75">
                   {contact.streetLines.map((line, i) => (
                     <div key={i}>{line}</div>
                   ))}
                 </div>
-                <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs">
+                <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-meta">
                   {contact.email ? (
                     <a
                       href={`mailto:${contact.email}`}
@@ -81,19 +81,19 @@ export function LegalLayout({
 
             {facts.length > 0 ? (
               <div className="rounded-card border border-nord-line bg-white p-6">
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+                <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
                   Auf einen Blick
                 </div>
-                <dl className="mt-3 divide-y divide-nord-line/70 text-sm">
+                <dl className="mt-3 divide-y divide-nord-line/70 text-body">
                   {facts.map((f) => (
                     <div
                       key={f.label}
                       className="flex items-baseline justify-between gap-3 py-2 first:pt-0 last:pb-0"
                     >
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+                      <dt className="font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
                         {f.label}
                       </dt>
-                      <dd className="text-right font-display text-[13px] font-bold text-nord-ink">
+                      <dd className="text-right font-display text-body font-bold text-nord-ink">
                         {f.value}
                       </dd>
                     </div>
@@ -104,10 +104,10 @@ export function LegalLayout({
 
             {sideLinks && sideLinks.length > 0 ? (
               <div className="rounded-card border border-dashed border-nord-line bg-nord-paper-2 p-6">
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-nord-gold-ink">
+                <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold-ink">
                   Auch nützlich
                 </div>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-3 space-y-2 text-body">
                   {sideLinks.map((l) => (
                     <li key={l.href}>
                       <Link

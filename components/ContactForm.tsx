@@ -187,7 +187,7 @@ export function ContactForm({ defaultSubject, defaultDetail }: Props) {
       />
       {isProbetraining ? (
         <div className="form-reveal space-y-4 rounded-card border border-nord-line bg-nord-paper-2 p-4 sm:p-5">
-          <p className="text-sm leading-relaxed text-nord-muted">
+          <p className="text-body leading-relaxed text-nord-muted">
             Mit ein paar Angaben können wir deine Anfrage dem passenden Trainer
             geben.
           </p>
@@ -218,7 +218,7 @@ export function ContactForm({ defaultSubject, defaultDetail }: Props) {
               {tooYoung ? (
                 <p
                   role="status"
-                  className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-3 text-sm leading-relaxed text-nord-ink"
+                  className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-3 text-body leading-relaxed text-nord-ink"
                 >
                   {tooYoung}
                 </p>
@@ -286,7 +286,7 @@ export function ContactForm({ defaultSubject, defaultDetail }: Props) {
 
       <div
         aria-live="polite"
-        className={`text-sm ${
+        className={`text-body ${
           status.state === "success"
             ? "text-emerald-600"
             : status.state === "error"
@@ -304,7 +304,7 @@ export function ContactForm({ defaultSubject, defaultDetail }: Props) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center rounded-lg bg-nord-ink px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center rounded-lg bg-nord-ink px-4 py-3 text-body font-semibold text-white transition hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
         {isSubmitting ? "Wird gesendet…" : "Nachricht senden →"}
       </button>
@@ -348,7 +348,7 @@ function SelectField({
       : { defaultValue: defaultValue ?? "" };
   return (
     <label className="block">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
+      <span className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-muted">
         {label}
         {required ? <span className="text-nord-navy-2"> *</span> : null}
       </span>
@@ -357,7 +357,7 @@ function SelectField({
         required={required}
         {...valueProps}
         aria-invalid={Boolean(error)}
-        className="mt-1.5 w-full appearance-none rounded-lg border border-nord-line bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22none%22 stroke=%22%230b1b3f%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M5 8l5 5 5-5%22/></svg>')] bg-[length:18px_18px] bg-[right_0.75rem_center] bg-no-repeat px-3 py-2.5 pr-10 text-sm text-nord-ink focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/50"
+        className="mt-1.5 w-full appearance-none rounded-lg border border-nord-line bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22none%22 stroke=%22%230b1b3f%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M5 8l5 5 5-5%22/></svg>')] bg-[length:18px_18px] bg-[right_0.75rem_center] bg-no-repeat px-3 py-2.5 pr-10 text-body text-nord-ink focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/50"
       >
         {placeholder ? (
           <option value="" disabled>
@@ -371,7 +371,7 @@ function SelectField({
         ))}
       </select>
       {error ? (
-        <span role="alert" className="mt-1 block text-xs text-red-600">
+        <span role="alert" className="mt-1 block text-meta text-red-600">
           {error}
         </span>
       ) : null}
@@ -424,11 +424,11 @@ export function Field({
         }
       : { defaultValue };
   const common =
-    "mt-1.5 w-full rounded-lg border border-nord-line bg-white px-3 py-2.5 text-sm text-nord-ink placeholder:text-nord-muted focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/50";
+    "mt-1.5 w-full rounded-lg border border-nord-line bg-white px-3 py-2.5 text-body text-nord-ink placeholder:text-nord-muted focus:border-nord-navy-2 focus:outline-none focus:ring-2 focus:ring-nord-sky/50";
 
   return (
     <label className="block">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
+      <span className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-muted">
         {label}
         {required ? <span className="text-nord-navy-2"> *</span> : null}
       </span>
@@ -458,7 +458,7 @@ export function Field({
         />
       )}
       {error ? (
-        <span role="alert" className="mt-1 block text-xs text-red-600">
+        <span role="alert" className="mt-1 block text-meta text-red-600">
           {error}
         </span>
       ) : null}
@@ -487,7 +487,7 @@ export function RadioGroup({
 }: RadioGroupProps) {
   return (
     <fieldset aria-invalid={Boolean(error)}>
-      <legend className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
+      <legend className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-muted">
         {legend}
         {required ? <span className="text-nord-navy-2"> *</span> : null}
       </legend>
@@ -495,7 +495,7 @@ export function RadioGroup({
         {options.map((opt) => (
           <label
             key={opt.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-nord-line bg-white px-3 py-2.5 text-sm text-nord-ink transition-colors has-[:checked]:border-nord-navy-2 has-[:checked]:bg-nord-sky/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-nord-sky/50"
+            className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-nord-line bg-white px-3 py-2.5 text-body text-nord-ink transition-colors has-[:checked]:border-nord-navy-2 has-[:checked]:bg-nord-sky/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-nord-sky/50"
           >
             <input
               type="radio"
@@ -511,7 +511,7 @@ export function RadioGroup({
         ))}
       </div>
       {error ? (
-        <span role="alert" className="mt-1 block text-xs text-red-600">
+        <span role="alert" className="mt-1 block text-meta text-red-600">
           {error}
         </span>
       ) : null}
@@ -526,17 +526,17 @@ function TeamHint({ suggestion }: { suggestion: TeamSuggestion }) {
       aria-live="polite"
       className="form-reveal rounded-card border border-nord-navy-2/30 bg-white px-4 py-3"
     >
-      <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-nord-muted">
+      <div className="text-meta font-semibold uppercase tracking-[0.1em] text-nord-muted">
         {suggestion.personal ? "Zuordnung" : "Passende Mannschaft"}
       </div>
-      <div className="mt-1 text-base font-semibold text-nord-ink">
+      <div className="mt-1 text-body font-semibold text-nord-ink">
         {suggestion.title}
       </div>
-      <p className="mt-1 text-sm leading-relaxed text-nord-muted">
+      <p className="mt-1 text-body leading-relaxed text-nord-muted">
         {suggestion.note}
       </p>
       {suggestion.alternative ? (
-        <p className="mt-1 text-sm leading-relaxed text-nord-muted">
+        <p className="mt-1 text-body leading-relaxed text-nord-muted">
           {suggestion.alternative}
         </p>
       ) : null}

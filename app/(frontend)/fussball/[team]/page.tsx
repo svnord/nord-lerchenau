@@ -193,19 +193,16 @@ export default async function TeamPage({ params }: Props) {
                     </span>
                   ) : null}
                   <div className="text-white">
-                    <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold">
+                    <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold">
                       SV Nord · {bfv?.spielklasse ?? team.league ?? "Fußball"}
                     </div>
-                    <div
-                      className="mt-0.5 font-display font-black leading-[0.95] tracking-[-0.01em]"
-                      style={{ fontSize: "clamp(24px, 3.2vw, 40px)" }}
-                    >
+                    <div className="text-heading mt-0.5 font-display font-black leading-[0.95] tracking-[-0.01em]">
                       {team.name}
                     </div>
                   </div>
                 </div>
                 {hero.source !== "cms" ? (
-                  <span className="hidden shrink-0 rounded-full border border-nord-gold bg-nord-gold/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-gold backdrop-blur md:inline-block">
+                  <span className="hidden shrink-0 rounded-full border border-nord-gold bg-nord-gold/10 px-3 py-1 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-gold backdrop-blur md:inline-block">
                     {hero.source === "bfv"
                       ? "Foto · BFV"
                       : `Foto · fupa${hero.credit ? ` · ${hero.credit}` : ""}`}
@@ -222,7 +219,7 @@ export default async function TeamPage({ params }: Props) {
               <TeamRichText data={team.description as SerializedEditorState} />
             </div>
           ) : (
-            <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-base text-nord-muted">
+            <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-body text-nord-muted">
               Noch keine Beschreibung. Pflege die Mannschaftsseite im Admin
               unter <em>Teams → {team.name}</em>.
             </div>
@@ -234,17 +231,14 @@ export default async function TeamPage({ params }: Props) {
             <div className="overflow-hidden rounded-card bg-nord-ink p-8 text-white md:p-10">
               <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
                 <div className="min-w-0 flex-1">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-nord-gold">
+                  <div className="font-mono text-meta uppercase tracking-[0.22em] text-nord-gold">
                     Offizieller Spielbetrieb
                   </div>
-                  <div
-                    className="mt-3 font-display font-extrabold leading-tight"
-                    style={{ fontSize: "clamp(28px, 3.4vw, 44px)" }}
-                  >
+                  <div className="text-heading mt-3 font-display font-extrabold leading-tight">
                     {bfv?.spielklasse ?? team.league ?? team.name}
                   </div>
                   {bfv?.partner ? (
-                    <p className="mt-3 text-base leading-relaxed text-white/75">
+                    <p className="mt-3 text-body leading-relaxed text-white/75">
                       {bfv.partner}
                     </p>
                   ) : null}
@@ -264,7 +258,7 @@ export default async function TeamPage({ params }: Props) {
 
           {fixturesResult.docs.length > 0 ? (
             <section className="rounded-card border border-nord-line bg-white p-6 md:p-8">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold">
+              <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold">
                 Nächste Termine · Verein
               </div>
               <ul className="mt-4 divide-y divide-nord-line/70">
@@ -274,10 +268,10 @@ export default async function TeamPage({ params }: Props) {
                     className="flex flex-wrap items-baseline justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div>
-                      <div className="font-display text-base font-bold text-nord-ink">
+                      <div className="font-display text-body font-bold text-nord-ink">
                         {f.isHome ? "vs." : "@"} {f.opponent}
                       </div>
-                      <div className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-nord-muted">
+                      <div className="mt-0.5 font-mono text-meta uppercase tracking-[0.12em] text-nord-muted">
                         {formatKickoff(new Date(f.kickoff))}
                         {f.venue ? ` · ${f.venue}` : null}
                       </div>
@@ -290,7 +284,7 @@ export default async function TeamPage({ params }: Props) {
 
           {externalLinks.length > 0 ? (
             <section className="rounded-card border border-nord-line bg-white p-6 md:p-8">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-nord-gold">
+              <div className="font-mono text-meta uppercase tracking-[0.18em] text-nord-gold">
                 Externe Links
               </div>
               <ul className="mt-4 flex flex-wrap gap-2.5">
@@ -300,7 +294,7 @@ export default async function TeamPage({ params }: Props) {
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-nord-line bg-nord-paper-2 px-4 py-2 font-display text-sm font-semibold text-nord-navy transition hover:border-nord-gold hover:bg-white hover:text-nord-navy-2"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-nord-line bg-nord-paper-2 px-4 py-2 font-display text-body font-semibold text-nord-navy transition hover:border-nord-gold hover:bg-white hover:text-nord-navy-2"
                     >
                       {link.label} ↗
                     </a>
@@ -312,7 +306,7 @@ export default async function TeamPage({ params }: Props) {
 
           {trainers.length > 0 ? (
             <section>
-              <h2 className="mb-5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <h2 className="mb-5 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 Trainer
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -326,7 +320,7 @@ export default async function TeamPage({ params }: Props) {
           <div className="pt-2">
             <Link
               href="/fussball"
-              className="font-display text-base text-nord-muted transition hover:text-nord-ink"
+              className="font-display text-body text-nord-muted transition hover:text-nord-ink"
             >
               ← Alle Mannschaften
             </Link>

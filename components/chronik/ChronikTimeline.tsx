@@ -476,7 +476,7 @@ export function ChronikTimeline() {
               key={f.id ?? "all"}
               type="button"
               onClick={() => setFilter(f.id as Entry["tag"] | "all")}
-              className={`rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition ${
+              className={`rounded-full px-3 py-1.5 font-mono text-body font-semibold uppercase tracking-[0.12em] transition ${
                 active
                   ? "bg-nord-navy text-white"
                   : "border border-nord-line bg-white text-nord-ink hover:border-nord-navy"
@@ -492,7 +492,7 @@ export function ChronikTimeline() {
         <button
           type="button"
           onClick={() => setChapter("all")}
-          className={`rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition ${
+          className={`rounded-full px-3 py-1.5 font-mono text-body font-semibold uppercase tracking-[0.12em] transition ${
             chapter === "all"
               ? "bg-nord-ink text-white"
               : "border border-nord-line bg-white text-nord-muted hover:border-nord-ink hover:text-nord-ink"
@@ -507,7 +507,7 @@ export function ChronikTimeline() {
               key={c.id}
               type="button"
               onClick={() => setChapter(c.id)}
-              className={`rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] transition ${
+              className={`rounded-full px-3 py-1.5 font-mono text-body font-semibold uppercase tracking-[0.12em] transition ${
                 active
                   ? "bg-nord-ink text-white"
                   : "border border-nord-line bg-white text-nord-muted hover:border-nord-ink hover:text-nord-ink"
@@ -520,7 +520,7 @@ export function ChronikTimeline() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-sm text-nord-muted">
+        <p className="rounded-card border border-dashed border-nord-line bg-white p-10 text-center text-body text-nord-muted">
           Keine Einträge für diese Auswahl.
         </p>
       ) : (
@@ -533,7 +533,7 @@ export function ChronikTimeline() {
               aria-label={`Kapitel ${id}: ${title}`}
             >
               <div className="mb-4 border-b border-nord-line pb-2">
-                <div className="flex items-baseline gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-muted">
+                <div className="flex items-baseline gap-3 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-muted">
                   <span className="rounded-full bg-nord-navy px-2 py-1 text-white">
                     Kapitel {id}
                   </span>
@@ -542,7 +542,7 @@ export function ChronikTimeline() {
                     {items.length} {items.length === 1 ? "Eintrag" : "Einträge"}
                   </span>
                 </div>
-                <h3 className="mt-2 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+                <h3 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                   {title}
                 </h3>
               </div>
@@ -562,17 +562,17 @@ export function ChronikTimeline() {
                             style?.dot ?? "bg-nord-muted"
                           }`}
                         />
-                        <div className="font-display text-2xl font-black leading-none tracking-tight text-nord-ink md:text-4xl">
+                        <div className="font-display text-heading font-black leading-none tracking-tight text-nord-ink">
                           {entry.year}
                         </div>
                         {entry.date ? (
-                          <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+                          <div className="font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
                             {entry.date.replace(/\.$/, "")}
                           </div>
                         ) : null}
                         {style ? (
                           <span
-                            className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] ${style.pill}`}
+                            className={`rounded-full px-2 py-0.5 font-mono text-meta font-semibold uppercase tracking-[0.12em] ${style.pill}`}
                           >
                             {style.label}
                           </span>
@@ -580,11 +580,11 @@ export function ChronikTimeline() {
                       </div>
 
                       <div className="rounded-card border border-nord-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-nord-navy hover:shadow-md md:p-5">
-                        <h4 className="font-display text-base font-bold leading-snug tracking-tight text-nord-ink md:text-lg">
+                        <h4 className="font-display text-body font-bold leading-snug tracking-tight text-nord-ink">
                           {entry.title}
                         </h4>
                         {entry.body ? (
-                          <p className="mt-1.5 text-sm leading-relaxed text-nord-muted">
+                          <p className="mt-1.5 text-body leading-relaxed text-nord-muted">
                             {entry.body}
                           </p>
                         ) : null}

@@ -65,12 +65,12 @@ export async function SponsorMarquee() {
     <section className="border-y border-nord-line bg-nord-paper-2">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-10 md:py-16">
         <div className="mb-7 flex items-baseline justify-between gap-4">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
             Unsere Sponsoren
           </div>
           <a
             href="/sponsoren"
-            className="hidden font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-muted transition hover:text-nord-navy md:inline"
+            className="hidden font-mono text-body font-bold uppercase tracking-[0.18em] text-nord-muted transition hover:text-nord-navy md:inline"
           >
             Alle Partner →
           </a>
@@ -98,7 +98,7 @@ export async function SponsorMarquee() {
                     />
                   ) : (
                     <span
-                      className={`text-center font-display text-sm font-bold uppercase tracking-[0.06em] ${
+                      className={`text-center font-display text-body font-bold uppercase tracking-[0.06em] ${
                         tone === "dark" ? "text-white" : "text-nord-ink"
                       }`}
                     >

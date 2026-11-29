@@ -95,7 +95,7 @@ export async function PhotoConsentTokenPage({ action, token }: Props) {
               consent={result.consent}
             />
           ) : (
-            <p className="max-w-prose text-sm leading-relaxed text-nord-muted">
+            <p className="max-w-prose text-body leading-relaxed text-nord-muted">
               {NOTICE[result.kind]}
               {result.kind === "expired" ? (
                 <>

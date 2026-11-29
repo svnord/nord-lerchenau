@@ -44,14 +44,14 @@ export function U8Showcase({
     <section className="mb-12">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+          <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
             Unsere U9
           </div>
-          <h2 className="mt-2 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+          <h2 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
             Löwen, Tiger und ihr Trainerteam
           </h2>
         </div>
-        <p className="max-w-md text-sm leading-relaxed text-nord-muted">
+        <p className="max-w-md text-body leading-relaxed text-nord-muted">
           Zwei Mannschaften, ein engagiertes Trainerteam, jede Menge Bewegung.
         </p>
       </div>
@@ -68,10 +68,10 @@ export function U8Showcase({
               />
             </div>
             <figcaption className="pt-2">
-              <div className="font-display text-sm font-black tracking-tight text-nord-ink">
+              <div className="font-display text-body font-black tracking-tight text-nord-ink">
                 {c.caption}
               </div>
-              <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-nord-muted">
+              <div className="mt-0.5 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
                 {c.sub}
               </div>
             </figcaption>

@@ -52,12 +52,12 @@ type Props = {
 };
 
 const RICH_TEXT_CLS = [
-  "max-w-none text-[15px] leading-relaxed text-nord-ink/85 md:text-base",
+  "max-w-none text-body leading-relaxed text-nord-ink/85",
   // Headings
-  "[&_h2]:font-display [&_h2]:text-[24px] [&_h2]:md:text-[28px] [&_h2]:font-black [&_h2]:tracking-tight [&_h2]:text-nord-ink [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:first:mt-0",
+  "[&_h2]:font-display [&_h2]:text-heading [&_h2]:font-black [&_h2]:tracking-tight [&_h2]:text-nord-ink [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:first:mt-0",
   "[&_h2]:relative [&_h2]:pl-4 [&_h2]:before:absolute [&_h2]:before:left-0 [&_h2]:before:top-[0.45em] [&_h2]:before:h-[0.7em] [&_h2]:before:w-[3px] [&_h2]:before:rounded-full [&_h2]:before:bg-nord-gold",
-  "[&_h3]:font-display [&_h3]:text-lg [&_h3]:md:text-xl [&_h3]:font-extrabold [&_h3]:tracking-tight [&_h3]:text-nord-ink [&_h3]:mt-7 [&_h3]:mb-2",
-  "[&_h4]:font-display [&_h4]:text-base [&_h4]:font-bold [&_h4]:text-nord-ink [&_h4]:mt-5 [&_h4]:mb-1",
+  "[&_h3]:font-display [&_h3]:text-heading [&_h3]:font-extrabold [&_h3]:tracking-tight [&_h3]:text-nord-ink [&_h3]:mt-7 [&_h3]:mb-2",
+  "[&_h4]:font-display [&_h4]:text-body [&_h4]:font-bold [&_h4]:text-nord-ink [&_h4]:mt-5 [&_h4]:mb-1",
   // Paragraphs + lists
   "[&_p]:mt-3 [&_p]:first:mt-0",
   "[&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6",
@@ -227,7 +227,7 @@ export async function SportSectionPage({
                 X-Abteilung". Sobald sie gerendert wird, faellt die Zeile weg,
                 damit die Ueberschrift nicht doppelt dasteht. */}
             {hasDescription ? null : (
-              <div className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="mb-4 font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 Herzlich willkommen in der {title}-Abteilung
               </div>
             )}
@@ -237,7 +237,7 @@ export async function SportSectionPage({
                 {effectivePills.map((p, i) => (
                   <span
                     key={`${i}-${p}`}
-                    className="inline-flex items-center rounded-full border border-nord-line bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-ink"
+                    className="inline-flex items-center rounded-full border border-nord-line bg-white px-3 py-1 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-ink"
                   >
                     {p}
                   </span>
@@ -255,11 +255,11 @@ export async function SportSectionPage({
                 <RichText data={team.description as SerializedEditorState} />
               </div>
             ) : intro ? (
-              <p className="mb-6 max-w-prose text-lg font-medium leading-relaxed text-nord-ink">
+              <p className="mb-6 max-w-prose text-body font-medium leading-relaxed text-nord-ink">
                 {intro}
               </p>
             ) : (
-              <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-sm text-nord-muted">
+              <div className="rounded-card border border-dashed border-nord-line bg-white p-8 text-body text-nord-muted">
                 Noch keine Beschreibung. Pflege die Seite im Admin unter{" "}
                 <em>Teams → {team.name}</em>.
               </div>
@@ -275,14 +275,14 @@ export async function SportSectionPage({
                       className={`rounded-card border p-6 ${s.wrap}`}
                     >
                       <div
-                        className={`font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${s.eyebrow}`}
+                        className={`font-mono text-meta font-bold uppercase tracking-[0.18em] ${s.eyebrow}`}
                       >
                         {h.eyebrow}
                       </div>
-                      <h3 className="mt-2 font-display text-xl font-black tracking-tight text-nord-ink">
+                      <h3 className="mt-2 font-display text-heading font-black tracking-tight text-nord-ink">
                         {h.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-nord-ink/80 md:text-[15px]">
+                      <p className="mt-2 text-body leading-relaxed text-nord-ink/80">
                         {h.body}
                       </p>
                     </article>
@@ -295,26 +295,26 @@ export async function SportSectionPage({
               <section className="mt-10 overflow-hidden rounded-card bg-nord-ink p-7 text-white md:p-9">
                 <div className="grid gap-5 md:grid-cols-[2fr_1fr] md:items-center">
                   <div>
-                    <div className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+                    <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold">
                       Mitmachen
                     </div>
-                    <h3 className="mt-2 font-display text-xl font-black tracking-tight md:text-2xl">
+                    <h3 className="mt-2 font-display text-heading font-black tracking-tight">
                       {cta.title}
                     </h3>
-                    <p className="mt-2 max-w-prose text-sm leading-relaxed text-white/80 md:text-base">
+                    <p className="mt-2 max-w-prose text-body leading-relaxed text-white/80">
                       {cta.body}
                     </p>
                   </div>
                   <div className="flex flex-col gap-2 md:items-end">
                     <a
                       href={`mailto:info@svnord.de${cta.mailSubject ? `?subject=${encodeURIComponent(cta.mailSubject)}` : ""}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-nord-gold px-5 py-3 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-nord-navy transition hover:-translate-y-px hover:brightness-105"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-nord-gold px-5 py-3 font-display text-body font-bold uppercase tracking-[0.08em] text-nord-navy transition hover:-translate-y-px hover:brightness-105"
                     >
                       {cta.primaryLabel ?? "Mail an info@svnord.de"} →
                     </a>
                     <Link
                       href={`/kontakt?subject=${encodeURIComponent(title)}`}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 font-display text-[12px] font-bold uppercase tracking-[0.08em] text-white transition hover:bg-white hover:text-nord-navy"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 font-display text-body font-bold uppercase tracking-[0.08em] text-white transition hover:bg-white hover:text-nord-navy"
                     >
                       Kontaktformular →
                     </Link>
@@ -326,10 +326,10 @@ export async function SportSectionPage({
             {trainers.length > 0 ? (
               <div className="mt-12">
                 <div className="mb-4 flex items-baseline justify-between border-b border-nord-line pb-2">
-                  <h2 className="font-display text-xl font-black tracking-tight text-nord-ink md:text-2xl">
+                  <h2 className="font-display text-heading font-black tracking-tight text-nord-ink">
                     {hasStaticContacts ? "Trainer:innen" : "Ansprechpartner"}
                   </h2>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-muted">
+                  <span className="font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-muted">
                     {trainers.length}{" "}
                     {trainers.length === 1 ? "Person" : "Personen"}
                   </span>
@@ -349,7 +349,7 @@ export async function SportSectionPage({
             {hasStaticContacts ? (
               <div className="mt-12">
                 <div className="mb-4 flex items-baseline justify-between border-b border-nord-line pb-2">
-                  <h2 className="font-display text-xl font-black tracking-tight text-nord-ink md:text-2xl">
+                  <h2 className="font-display text-heading font-black tracking-tight text-nord-ink">
                     Ansprechpartner
                   </h2>
                 </div>
@@ -368,7 +368,7 @@ export async function SportSectionPage({
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-nord-navy to-nord-navy-2 text-base font-bold text-white">
+                        <div className="flex size-14 items-center justify-center rounded-full bg-gradient-to-br from-nord-navy to-nord-navy-2 text-body font-bold text-white">
                           {c.name
                             .split(/\s+/)
                             .map((p) => p[0])
@@ -378,15 +378,15 @@ export async function SportSectionPage({
                             .toUpperCase()}
                         </div>
                       )}
-                      <h3 className="mt-4 font-display text-base font-extrabold tracking-tight text-nord-ink">
+                      <h3 className="mt-4 font-display text-body font-extrabold tracking-tight text-nord-ink">
                         {c.name}
                       </h3>
                       {c.role ? (
-                        <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-nord-sky-ink">
+                        <div className="font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-sky-ink">
                           {c.role}
                         </div>
                       ) : null}
-                      <div className="mt-3 space-y-1 text-xs">
+                      <div className="mt-3 space-y-1 text-meta">
                         {c.phone ? (
                           <a
                             href={`tel:${c.phone.replace(/\s/g, "")}`}
@@ -415,10 +415,10 @@ export async function SportSectionPage({
           <aside className="space-y-5 md:sticky md:top-24 md:h-fit md:self-start">
             {effectiveStats && effectiveStats.length > 0 ? (
               <div className="rounded-card bg-nord-ink p-6 text-white">
-                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold">
+                <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold">
                   Auf einen Blick
                 </div>
-                <dl className="mt-3 divide-y divide-white/10 text-sm">
+                <dl className="mt-3 divide-y divide-white/10 text-body">
                   {effectiveStats.map((s, i) => (
                     <div
                       key={`${i}-${s.label}`}
@@ -435,10 +435,10 @@ export async function SportSectionPage({
             ) : null}
 
             <div className="rounded-card border border-nord-line bg-white p-6">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-gold-ink">
                 Kontakt
               </div>
-              <div className="mt-3 space-y-2 text-sm">
+              <div className="mt-3 space-y-2 text-body">
                 <a
                   href={`mailto:info@svnord.de?subject=${encodeURIComponent(title)}`}
                   className="block font-semibold text-nord-ink transition hover:text-nord-navy"
@@ -456,10 +456,10 @@ export async function SportSectionPage({
 
             {externalLinks.length > 0 ? (
               <div className="rounded-card border border-nord-line bg-white p-6">
-                <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nord-muted">
+                <div className="font-mono text-meta font-bold uppercase tracking-[0.18em] text-nord-muted">
                   Extern
                 </div>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-3 space-y-2 text-body">
                   {externalLinks.map((link) => (
                     <li key={link.url}>
                       <a

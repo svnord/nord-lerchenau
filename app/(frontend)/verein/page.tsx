@@ -129,10 +129,10 @@ export default function VereinPage() {
               key={stat.label}
               className="border-nord-line px-5 py-3 text-nord-ink even:border-l md:not-first:border-l"
             >
-              <div className="font-display text-4xl font-black leading-none tracking-tight md:text-5xl">
+              <div className="font-display text-heading font-black leading-none tracking-tight">
                 {stat.value}
               </div>
-              <div className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-nord-muted">
+              <div className="mt-3 font-mono text-meta font-semibold uppercase tracking-[0.15em] text-nord-muted">
                 {stat.label}
               </div>
             </div>
@@ -160,22 +160,16 @@ export default function VereinPage() {
                 />
                 <div className="relative">
                   <div
-                    className={`flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] ${tones.eyebrow}`}
+                    className={`flex items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.2em] ${tones.eyebrow}`}
                   >
                     <span className="size-1.5 rounded-full bg-current" />
                     {card.eyebrow}
                   </div>
-                  <h2
-                    className={`mt-4 font-display font-black leading-[1.02] tracking-tight ${
-                      idx === 0
-                        ? "text-4xl md:text-6xl"
-                        : "text-3xl md:text-4xl"
-                    }`}
-                  >
+                  <h2 className="mt-4 font-display text-heading font-black leading-[1.02] tracking-tight">
                     {card.title}
                   </h2>
                   <p
-                    className={`mt-4 max-w-prose text-sm leading-relaxed md:text-base ${
+                    className={`mt-4 max-w-prose text-body leading-relaxed ${
                       card.tone === "navy" ? "text-white/80" : "text-current/80"
                     }`}
                   >
@@ -184,12 +178,12 @@ export default function VereinPage() {
                 </div>
                 <div className="relative mt-8 flex items-end justify-between gap-3">
                   <span
-                    className={`font-mono text-[10px] font-semibold uppercase tracking-[0.15em] ${tones.meta}`}
+                    className={`font-mono text-meta font-semibold uppercase tracking-[0.15em] ${tones.meta}`}
                   >
                     {card.meta}
                   </span>
                   <span
-                    className={`font-mono text-[11px] font-bold uppercase tracking-[0.15em] transition group-hover:translate-x-0.5 ${tones.arrow}`}
+                    className={`font-mono text-meta font-bold uppercase tracking-[0.15em] transition group-hover:translate-x-0.5 ${tones.arrow}`}
                   >
                     Mehr lesen →
                   </span>
@@ -201,10 +195,10 @@ export default function VereinPage() {
 
         <section className="mt-12 border-t border-nord-line pt-6">
           <div className="flex items-baseline gap-3">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-muted">
+            <span className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-muted">
               Social Media
             </span>
-            <span className="font-mono text-[11px] tracking-[0.15em] text-nord-muted/60">
+            <span className="font-mono text-meta tracking-[0.15em] text-nord-muted/60">
               {SOCIAL_MEDIA_TEAM.length}
             </span>
           </div>
@@ -214,10 +208,10 @@ export default function VereinPage() {
                 key={name}
                 className="group flex items-baseline gap-3 border-b border-nord-line/70 py-3"
               >
-                <span className="font-mono text-[11px] tabular-nums tracking-[0.15em] text-nord-gold-ink">
+                <span className="font-mono text-meta tabular-nums tracking-[0.15em] text-nord-gold-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-lg font-bold tracking-tight text-nord-ink transition-colors group-hover:text-nord-gold">
+                <span className="font-display text-body font-bold tracking-tight text-nord-ink transition-colors group-hover:text-nord-gold">
                   {name}
                 </span>
               </li>
@@ -228,13 +222,13 @@ export default function VereinPage() {
         <aside className="mt-12 rounded-card border border-dashed border-nord-line bg-white p-8 md:p-10">
           <div className="grid gap-6 md:grid-cols-[2fr_1fr] md:items-center">
             <div>
-              <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
+              <div className="font-mono text-meta font-bold uppercase tracking-[0.2em] text-nord-gold-ink">
                 Mitglied werden
               </div>
-              <h3 className="mt-3 font-display text-2xl font-black tracking-tight text-nord-ink md:text-3xl">
+              <h3 className="mt-3 font-display text-heading font-black tracking-tight text-nord-ink">
                 Einmal Nordler, immer Nordler.
               </h3>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-nord-muted md:text-base">
+              <p className="mt-2 max-w-xl text-body leading-relaxed text-nord-muted">
                 Mitgliedsantrag, SEPA-Mandat, Spielerpass. Drei Schritte und du
                 bist dabei.
               </p>
@@ -242,7 +236,7 @@ export default function VereinPage() {
             <div className="flex md:justify-end">
               <Link
                 href="/mitgliedschaft"
-                className="inline-flex items-center gap-2 rounded-[9px] bg-nord-ink px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
+                className="inline-flex items-center gap-2 rounded-[9px] bg-nord-ink px-5 py-3 font-mono text-body font-bold uppercase tracking-[0.15em] text-white transition hover:-translate-y-px hover:bg-nord-navy-2"
               >
                 Antrag öffnen →
               </Link>
