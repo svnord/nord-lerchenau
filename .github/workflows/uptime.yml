@@ -1,8 +1,13 @@
 name: Uptime
 
-# Checks that the public site answers. A failed run mails the person the
-# schedule belongs to; on top of that the run opens one GitHub issue (assigned
-# to the maintainer) and closes it again when the site is back.
+# Checks that the public site answers. On a failure the run opens one GitHub
+# issue (assigned to the maintainer), sends one mail through the SMTP account
+# in the repository secrets, and closes the issue again when the site is back.
+# Without the SMTP secrets the mail step is skipped. GitHub also mails the
+# person the schedule belongs to when a run fails.
+#
+# Secrets for the mail: SMTP_HOST, SMTP_USER, SMTP_PASSWORD, ALERT_TO
+# (comma separated), optional SMTP_PORT (default 465) and ALERT_FROM.
 #
 # Cost on Vercel: 2 requests every 2 hours. `/` comes from the CDN cache, so it
 # only proves the domain and deployment are up; `/news` is rendered on every
@@ -43,6 +48,11 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
       - name: Check pages
         id: check
         run: |
@@ -90,16 +100,52 @@ jobs:
               --label uptime --assignee "$ISSUE_ASSIGNEE" --body "$body"
           fi
 
+      - name: Send the alert mail
+        if: steps.check.outputs.failed == '1'
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
+          REPORT: ${{ steps.check.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 -I .github/scripts/send-alert-mail.py \
+            "[SV Nord] Website nicht erreichbar" \
+            "$(printf 'Der Erreichbarkeits-Check ist fehlgeschlagen:\n\n%s\nLauf: %s\n' "$REPORT" "$RUN_URL")"
+
       - name: Close the alert issue when the site is back
+        id: recover
         if: steps.check.outputs.failed == '0'
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          closed=0
           for number in $(gh issue list --repo "$GITHUB_REPOSITORY" --label uptime \
             --state open --json number --jq '.[].number'); do
             gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
               --comment "Die Seite ist wieder erreichbar. Lauf: ${RUN_URL}"
+            closed=1
           done
+          echo "closed=${closed}" >> "$GITHUB_OUTPUT"
+
+      - name: Send the recovery mail
+        if: steps.recover.outputs.closed == '1'
+        continue-on-error: true
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 -I .github/scripts/send-alert-mail.py \
+            "[SV Nord] Website wieder erreichbar" \
+            "$(printf 'Die Seite antwortet wieder.\n\nLauf: %s\n' "$RUN_URL")"
 
       - name: Fail the run if the site is down
         if: steps.check.outputs.failed == '1'
