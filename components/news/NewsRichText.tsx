@@ -5,8 +5,33 @@ import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical
 // The project does not ship @tailwindcss/typography, so `prose-*` classes are
 // inert. Article body nodes get explicit converters instead, which also keeps
 // the type scale in the club's display/mono system rather than a plugin's.
+const LINK_CLASS =
+  "font-semibold text-nord-navy-2 underline decoration-nord-navy-2/40 underline-offset-4 transition-colors hover:text-nord-gold-ink hover:decoration-nord-gold-ink";
+
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
+
+  // Links need to read as links: the body text is ink-coloured, so an unstyled
+  // anchor is invisible. Only custom (external) URLs are styled here; internal
+  // document links keep the default converter's href resolution.
+  link: (args) => {
+    const { node, nodesToJSX } = args;
+    if (node.fields.linkType === "internal") {
+      const base = defaultConverters.link;
+      return typeof base === "function" ? base(args) : null;
+    }
+
+    return (
+      <a
+        className={LINK_CLASS}
+        href={node.fields.url ?? ""}
+        rel={node.fields.newTab ? "noopener noreferrer" : undefined}
+        target={node.fields.newTab ? "_blank" : undefined}
+      >
+        {nodesToJSX({ nodes: node.children })}
+      </a>
+    );
+  },
 
   heading: ({ node, nodesToJSX }) => {
     const children = nodesToJSX({ nodes: node.children });
