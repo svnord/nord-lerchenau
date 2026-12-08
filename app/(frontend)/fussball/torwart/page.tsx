@@ -52,11 +52,10 @@ const TOPICS = [
   },
 ];
 
-// Torwarttraining is split by field size, like the youth teams. Marco's surname
-// is still missing: add it here before this goes live.
+// Torwarttraining is split by field size, like the youth teams.
 const TRAINERS = [
   { role: "Kleinfeld", names: ["Tamay Piker", "Ludwig Wimmer"] },
-  { role: "Großfeld", names: ["Marco"] },
+  { role: "Großfeld", names: ["Marco Müller"] },
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
