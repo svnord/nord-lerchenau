@@ -767,7 +767,10 @@ function AgendaRow({ item }: { item: AgendaDTO & { atMs: number } }) {
             {item.location ? ` · ${item.location}` : null}
           </div>
           {item.description ? (
-            <p className="mt-1.5 line-clamp-2 max-w-prose text-body leading-snug text-nord-ink/70">
+            // Vereinstermine are few and their description carries the programme
+            // (times, speeches, raffle), so it is shown in full. Clamping it hid
+            // the one thing visitors came for.
+            <p className="mt-1.5 max-w-prose whitespace-pre-line text-body leading-snug text-nord-ink/70">
               {item.description}
             </p>
           ) : null}
