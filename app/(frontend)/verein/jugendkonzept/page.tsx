@@ -198,8 +198,10 @@ export default async function JugendkonzeptPage() {
           <p className="max-w-2xl text-body leading-relaxed text-nord-ink">
             Die Fußballabteilung des SV Nord gibt es seit 1947. Heute spielen
             bei uns {jugendCount} Jugendmannschaften, von den Bambini bis zur
-            U19. Dieses Konzept zeigt, wofür wir stehen und welchen Weg wir
-            Kindern und Jugendlichen bieten.
+            U19, für Jungen und Mädchen. Wie wir Mädchen gezielt fördern, steht
+            im Kapitel <Int href="#maedchen">Mädchenfußball</Int>. Dieses
+            Konzept zeigt, wofür wir stehen und welchen Weg wir Kindern und
+            Jugendlichen bieten.
           </p>
           <div className="relative aspect-[4/3] overflow-hidden rounded-card border border-nord-line">
             <Image
