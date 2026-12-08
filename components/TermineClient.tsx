@@ -132,11 +132,13 @@ export function TermineClient({
   }, [parsed, query, type, range, teamSlug, side]);
 
   const featured = filtered[0];
-  const rest = filtered.slice(1);
 
+  // The featured item is repeated in the list on purpose: visitors scan the
+  // month list by date, and a list that silently skips the next event looks
+  // like the event is missing.
   const byMonth = useMemo(() => {
     const map = new Map<string, { label: string; items: typeof filtered }>();
-    for (const item of rest) {
+    for (const item of filtered) {
       const at = new Date(item.atMs);
       const key = `${at.getFullYear()}-${at.getMonth()}`;
       const label = `${MONTHS_DE[at.getMonth()]} ${at.getFullYear()}`;
@@ -144,7 +146,7 @@ export function TermineClient({
       map.get(key)!.items.push(item);
     }
     return [...map.entries()];
-  }, [rest]);
+  }, [filtered]);
 
   const matchCount = filtered.filter((i) => i.kind === "match").length;
   const eventCount = filtered.filter((i) => i.kind === "event").length;
