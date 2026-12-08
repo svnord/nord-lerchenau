@@ -52,6 +52,12 @@ const TOPICS = [
   },
 ];
 
+// Torwarttraining is split by field size, like the youth teams.
+const TRAINERS = [
+  { role: "Kleinfeld", names: ["Tamay Piker", "Ludwig Wimmer"] },
+  { role: "Großfeld", names: ["Marco Müller"] },
+];
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-nord-line py-10 first:border-t-0 md:py-12">
@@ -134,6 +140,25 @@ export default function TorwartPage() {
             nächste Generation weiter. So lernen die Kinder von Spielern, die
             selbst im Tor stehen.
           </p>
+          <div className="grid gap-x-8 sm:grid-cols-2">
+            {TRAINERS.map((g) => (
+              <div key={g.role} className="border-t border-nord-line py-4">
+                <div className="font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-gold-ink">
+                  {g.role}
+                </div>
+                <ul className="mt-2 space-y-1">
+                  {g.names.map((n) => (
+                    <li
+                      key={`${g.role}-${n}`}
+                      className="font-display text-body font-semibold text-nord-ink"
+                    >
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section title="Sicherheit im Training">
