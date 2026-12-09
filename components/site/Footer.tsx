@@ -353,21 +353,6 @@ export async function Footer() {
             >
               Datenschutz
             </Link>
-            <span
-              className="hidden h-3 w-px bg-white/15 md:inline-block"
-              aria-hidden
-            />
-            <a
-              href="https://adatepe.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono tracking-[0.08em] text-white/40 transition hover:text-nord-gold"
-            >
-              Built by{" "}
-              <span className="font-semibold text-white/70 group-hover:text-nord-gold">
-                adatepe.dev
-              </span>
-            </a>
           </div>
         </div>
       </div>
