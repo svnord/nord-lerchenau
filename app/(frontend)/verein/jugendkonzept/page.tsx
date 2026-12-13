@@ -64,6 +64,14 @@ const JUGEND_CATEGORIES = new Set<string>([
 ]);
 
 const BFV_URL = "https://www.bfv.de";
+const BFV_TRAINER_URL =
+  "https://www.bfv.de/bildung-und-foerderung/trainerausbildung/uebersicht-trainerausbildung-beim-bfv";
+const BFV_TRAINER_C_URL =
+  "https://www.bfv.de/bildung-und-foerderung/trainerausbildung/trainer-c";
+const DFB_TRAININGSPHILOSOPHIE_URL =
+  "https://www.dfb.de/mehr-fussball/dfb-akademie/trainingsphilosophie-deutschland";
+const DFB_SPIELFORMEN_URL =
+  "https://www.dfb.de/news/spielformen-fuer-kinder-und-jugendtraining";
 const DFB_KINDERFUSSBALL_URL =
   "https://www.dfb.de/mehr-fussball/kinderfussball-irrtuemer";
 
@@ -880,6 +888,15 @@ export default async function JugendkonzeptPage() {
             welchem Alter im Mittelpunkt steht, zeigt der Abschnitt{" "}
             <Int href="#altersstufen">Altersstufen</Int>.
           </p>
+          <p>
+            Das deckt sich mit der{" "}
+            <Ext href={DFB_TRAININGSPHILOSOPHIE_URL}>
+              Trainingsphilosophie des DFB
+            </Ext>
+            . Sie nennt für das Kinder- und Jugendtraining drei Grundprinzipien:
+            Freude, Intensität und Wiederholung. Standzeiten sollen vermieden
+            werden, gespielt wird vor allem in kleinen Spielformen.
+          </p>
           <IdeaGrid items={TRAININGSIDEE} />
         </Section>
 
@@ -943,6 +960,14 @@ export default async function JugendkonzeptPage() {
             dezentralen C-Trainer-Ausbildung des BFV teil und qualifizieren so
             eigene Trainer direkt bei uns im Verein. Unsere Athletiktrainerin
             unterstützt die Mannschaften und berät die Trainer.
+          </p>
+          <p>
+            Die <Ext href={BFV_TRAINER_C_URL}>C-Lizenz des BFV</Ext> ist eine
+            DFB-Lizenz. Im klassischen Weg umfasst sie 80 Lerneinheiten mit
+            Online-, Präsenz- und Anwendungsphasen im eigenen Verein. Wer sie
+            behalten will, verlängert sie alle drei Jahre mit 20 Lerneinheiten
+            Fortbildung. Mehr zum Weg zur Lizenz bei der{" "}
+            <Ext href={BFV_TRAINER_URL}>Trainerausbildung des BFV</Ext>.
           </p>
           <p>
             Alle unsere Trainer haben ein erweitertes Führungszeugnis vorgelegt
@@ -1208,6 +1233,55 @@ export default async function JugendkonzeptPage() {
                   <>
                     Sicherheit der Kinder:{" "}
                     <Int href="/verein/jugendschutz">unser Schutzkonzept</Int>.
+                  </>
+                ),
+              },
+            ]}
+          />
+        </Section>
+
+        <Section id="weiterlesen" title="Weiterführende Informationen">
+          <Bullets
+            items={[
+              {
+                icon: LuGraduationCap,
+                content: (
+                  <>
+                    <Ext href={BFV_TRAINER_URL}>Trainerausbildung des BFV</Ext>{" "}
+                    und die <Ext href={BFV_TRAINER_C_URL}>C-Lizenz</Ext>
+                  </>
+                ),
+              },
+              {
+                icon: LuRepeat,
+                content: (
+                  <>
+                    <Ext href={DFB_TRAININGSPHILOSOPHIE_URL}>
+                      Trainingsphilosophie Deutschland
+                    </Ext>{" "}
+                    des DFB: Freude, Intensität, Wiederholung
+                  </>
+                ),
+              },
+              {
+                icon: LuActivity,
+                content: (
+                  <>
+                    <Ext href={DFB_SPIELFORMEN_URL}>
+                      Spielformen für das Kinder- und Jugendtraining
+                    </Ext>{" "}
+                    (DFB)
+                  </>
+                ),
+              },
+              {
+                icon: GiSoccerBall,
+                content: (
+                  <>
+                    <Ext href={DFB_KINDERFUSSBALL_URL}>
+                      Kinderfußball: Irrtümer und Fakten
+                    </Ext>{" "}
+                    (DFB)
                   </>
                 ),
               },
