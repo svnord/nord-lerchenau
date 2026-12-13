@@ -9,7 +9,7 @@ import { getPayloadClient } from "@/lib/payload";
 export const metadata = {
   title: "Jugendkonzept · Verein",
   description:
-    "So arbeiten wir mit Kindern und Jugendlichen: Leitbild, Altersstufen, Trainer, Weg nach oben, Mädchenfußball und Zusammenarbeit mit den Eltern.",
+    "So arbeiten wir mit Kindern und Jugendlichen: Leitbild, Spielidee, Trainingsidee, Altersstufen, Trainer, Werte für Spieler, Trainer und Eltern, Weg nach oben und Mädchenfußball.",
   alternates: { canonical: "/verein/jugendkonzept" },
 };
 
@@ -77,6 +77,119 @@ const VALUES = [
     title: "Gemeinschaft",
     text: "Mannschaftsabende, Vereinsfeste und Ältere, die Jüngeren helfen.",
   },
+];
+
+type Idea = { title: string; text: string };
+
+// Wie wir in Spielen und Turnieren auftreten.
+const SPIELIDEE: Idea[] = [
+  {
+    title: "Gewinnen wollen, verlieren können",
+    text: "Wir wollen jedes Spiel gewinnen. Ausbildung und Entwicklung haben aber Vorrang vor dem Ergebnis. Eine Niederlage ist kein Drama, sondern zeigt, woran wir als Nächstes arbeiten.",
+  },
+  {
+    title: "Faire Einsatzzeiten",
+    text: "Wer zuverlässig trainiert, spielt. Im Kinderfußball bekommt jedes Kind gleich viel Spielzeit, und wir wechseln so, dass alle drankommen.",
+  },
+  {
+    title: "Wechselnde Positionen",
+    text: "Welche Position zu einem Kind passt, zeigt sich oft erst spät. In den jüngeren Jahrgängen probieren die Kinder deshalb verschiedene Positionen aus, auch im Tor.",
+  },
+  {
+    title: "Mut zum Ausprobieren",
+    text: "Was im Training geübt wurde, soll im Spiel vorkommen, auch ein Dribbling oder ein Trick. Fehler gehören dazu. Die Trainer helfen mit Tipps statt mit Kritik.",
+  },
+  {
+    title: "Zeit zum Wachsen",
+    text: "Kinder entwickeln sich unterschiedlich schnell. Wer körperlich später dran ist, bekommt Geduld und Spielzeit und wird nicht früh aussortiert.",
+  },
+  {
+    title: "Einsatz am Ball",
+    text: "Wir wollen den Ball haben und kämpfen darum, wenn wir ihn verloren haben. Einsatz und Laufbereitschaft kann jedes Kind zeigen, egal wie spielstark es ist.",
+  },
+];
+
+// Wie wir im Training ausbilden.
+const TRAININGSIDEE: Idea[] = [
+  {
+    title: "Technik als Grundlage",
+    text: "Dribbling, Ballannahme, Passen und Schuss stehen in jedem Alter im Mittelpunkt, mit beiden Füßen. Wer den Ball sicher beherrscht, spielt ruhiger und mutiger.",
+  },
+  {
+    title: "Viele Ballkontakte",
+    text: "Kleine Gruppen und genug Bälle, damit jedes Kind in jeder Einheit oft am Ball ist.",
+  },
+  {
+    title: "In Bewegung bleiben",
+    text: "Wir bauen Übungen so auf, dass niemand lange in der Schlange steht. Wartezeit ist verlorene Trainingszeit.",
+  },
+  {
+    title: "Wiederholen",
+    text: "Was oft geübt wird, sitzt im Spiel. Wir wiederholen die Grundtechniken regelmäßig und machen sie nach und nach schwerer.",
+  },
+  {
+    title: "Loben und verbessern",
+    text: "Wir loben Einsatz und Fortschritte und geben konkrete Tipps. Fehler sind ein normaler Teil des Lernens.",
+  },
+  {
+    title: "Altersgerecht und vielseitig",
+    text: "Mit dem Alter kommen Athletik, Taktik und Spielverständnis dazu. Unsere Athletiktrainerin unterstützt die Mannschaften und berät die Trainer.",
+  },
+];
+
+type ValueGroup = { title: string; lead: string; points: string[] };
+
+const WERTE: ValueGroup[] = [
+  {
+    title: "Spieler",
+    lead: "Unsere Spieler zeigen, dass Fußball Spaß macht. Sie …",
+    points: [
+      "sind fair und respektvoll gegenüber Mitspielern, Gegnern, Trainern und Schiedsrichtern.",
+      "begrüßen und verabschieden sich mit Handschlag und sagen Bitte und Danke.",
+      "sind pünktlich und zuverlässig und melden sich ab, wenn sie nicht kommen können.",
+      "gehen sorgsam mit eigenem und fremdem Eigentum und mit unserer Anlage um.",
+      "helfen sich gegenseitig, die Älteren unterstützen die Jüngeren.",
+      "geben ihr Bestes und sehen Fehler und Niederlagen als Chance zu lernen.",
+    ],
+  },
+  {
+    title: "Trainer",
+    lead: "Unsere Trainer leben die Werte des Vereins vor. Sie …",
+    points: [
+      "gehen mit Handschlag und klarer Sprache voran, ohne Schimpfwörter.",
+      "bleiben auch in Stresssituationen ruhig.",
+      "stellen die Entwicklung der Kinder vor das Ergebnis.",
+      "geben Tipps statt Kritik und loben den Einsatz.",
+      "sind pünktlich und verlässlich.",
+      "suchen das Gespräch mit Kindern und Eltern, bevor aus einem Missverständnis ein Problem wird.",
+    ],
+  },
+  {
+    title: "Eltern",
+    lead: "Eltern sind Vorbilder für ihre Kinder. Sie …",
+    points: [
+      "feuern alle Kinder an und loben den Einsatz, auch nach einer Niederlage.",
+      "halten Abstand zum Spielfeld und geben keine Anweisungen vom Rand.",
+      "bleiben respektvoll gegenüber Schiedsrichtern, Gegnern und anderen Kindern.",
+      "bringen ihr Kind pünktlich und melden es ab, wenn es nicht kommen kann.",
+      "wenden sich bei Fragen zur Aufstellung oder Spielzeit zuerst an den Trainer, danach an die Jugendleitung, zuletzt an den Vorstand.",
+      "helfen mit, wo sie können.",
+    ],
+  },
+];
+
+const JUMP_LINKS = [
+  { id: "leitbild", label: "Leitbild" },
+  { id: "spielidee", label: "Spielidee" },
+  { id: "trainingsidee", label: "Trainingsidee" },
+  { id: "altersstufen", label: "Altersstufen" },
+  { id: "trainer", label: "Trainer" },
+  { id: "werte", label: "Werte" },
+  { id: "weg-nach-oben", label: "Weg nach oben" },
+  { id: "maedchen", label: "Mädchenfußball" },
+  { id: "torwart", label: "Torwart" },
+  { id: "gemeinschaft", label: "Gemeinschaft" },
+  { id: "organisation", label: "Organisation" },
 ];
 
 const PATH = [
@@ -166,6 +279,21 @@ function Bullets({ items }: { items: ReactNode[] }) {
   );
 }
 
+function IdeaGrid({ items }: { items: Idea[] }) {
+  return (
+    <ul className="grid gap-x-8 md:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.title} className="border-t border-nord-line py-4">
+          <div className="font-display text-body font-extrabold text-nord-ink">
+            {item.title}
+          </div>
+          <p className="mt-1 text-body leading-relaxed">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default async function JugendkonzeptPage() {
   const teams = await cachedQuery(
     ["fussball-teams"],
@@ -215,6 +343,24 @@ export default async function JugendkonzeptPage() {
           </div>
         </div>
 
+        <nav
+          aria-label="Inhalt dieser Seite"
+          className="mb-2 mt-4 rounded-card border border-nord-line bg-white p-3"
+        >
+          <ul className="flex flex-wrap gap-2">
+            {JUMP_LINKS.map((l) => (
+              <li key={l.id}>
+                <a
+                  href={`#${l.id}`}
+                  className="inline-flex items-center rounded-full border border-nord-line bg-white px-3 py-1.5 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-ink transition hover:border-nord-navy hover:bg-nord-navy hover:text-white"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <Section id="leitbild" title="Unser Leitbild">
           <p>
             Kinder spielen bei uns Fußball, weil es ihnen Spaß macht, und lernen
@@ -235,6 +381,26 @@ export default async function JugendkonzeptPage() {
               </div>
             ))}
           </dl>
+        </Section>
+
+        <Section id="spielidee" title="Unsere Spielidee">
+          <p>
+            Die Spielidee beschreibt, wie wir in Spielen und Turnieren
+            auftreten. Sie gilt für alle Mannschaften, von den Bambini bis zur
+            U19. Entscheidend ist nicht der Spielstand am Wochenende, sondern
+            was ein Kind über die Jahre bei uns lernt.
+          </p>
+          <IdeaGrid items={SPIELIDEE} />
+        </Section>
+
+        <Section id="trainingsidee" title="Unsere Trainingsidee">
+          <p>
+            Die Trainingsidee beschreibt, wie wir ausbilden. Das Training soll
+            Spaß machen und die Kinder Schritt für Schritt besser machen. Was in
+            welchem Alter im Mittelpunkt steht, zeigt der Abschnitt{" "}
+            <Int href="#altersstufen">Altersstufen</Int>.
+          </p>
+          <IdeaGrid items={TRAININGSIDEE} />
         </Section>
 
         <Section id="altersstufen" title="Von den Bambini bis zur U19">
@@ -284,6 +450,38 @@ export default async function JugendkonzeptPage() {
             Alle unsere Trainer haben ein erweitertes Führungszeugnis vorgelegt
             und unterschreiben die Selbstverpflichtung des Vereins. Mehr dazu im{" "}
             <Int href="/verein/jugendschutz">Schutzkonzept</Int>.
+          </p>
+        </Section>
+
+        <Section id="werte" title="Unsere Werte: Spieler, Trainer und Eltern">
+          <p>
+            Fußball funktioniert, wenn sich alle an dieselben Regeln halten.
+            Diese Punkte gelten für alle, die beim SV Nord dabei sind. Und für
+            alle gilt unser Leitsatz: Einmal Nordler, immer Nordler.
+          </p>
+          <div className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line lg:grid-cols-3">
+            {WERTE.map((g) => (
+              <div key={g.title} className="bg-white p-5">
+                <h3 className="font-display text-heading font-black text-nord-ink">
+                  {g.title}
+                </h3>
+                <p className="mt-2 text-body font-semibold text-nord-ink">
+                  {g.lead}
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {g.points.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-nord-gold" />
+                      <span className="text-body leading-relaxed">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p>
+            Zum Schutz der Kinder gelten außerdem die Regeln unseres{" "}
+            <Int href="/verein/jugendschutz">Schutzkonzepts</Int>.
           </p>
         </Section>
 
@@ -401,19 +599,6 @@ export default async function JugendkonzeptPage() {
                 Teamevents wie der Bodensee Cup oder gemeinsame Teamabende
                 machen aus einer Mannschaft ein Team und aus Eltern Freunde.
               </>,
-              <>
-                <strong className="font-semibold text-nord-ink">
-                  Spielfeldrand:
-                </strong>{" "}
-                Anfeuern und Loben, ohne in das Spiel einzugreifen. Im
-                Kinderfußball halten Eltern Abstand zum Spielfeld. Respekt
-                gegenüber Schiedsrichtern, Gegnern und anderen Kindern.
-              </>,
-              <>
-                <strong className="font-semibold text-nord-ink">Fragen:</strong>{" "}
-                Zur Aufstellung oder Spielzeit zuerst an den Trainer. Danach
-                hilft die Jugendleitung weiter, zuletzt der Vorstand.
-              </>,
             ]}
           />
           <p>
@@ -456,7 +641,7 @@ export default async function JugendkonzeptPage() {
         </Section>
 
         <p className="border-t border-nord-line pt-6 font-mono text-meta uppercase tracking-[0.16em] text-nord-muted">
-          Stand · November 2026
+          Stand · Dezember 2026
         </p>
       </div>
     </>
