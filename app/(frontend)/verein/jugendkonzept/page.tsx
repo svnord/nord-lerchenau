@@ -306,18 +306,15 @@ const WERTE: ValueGroup[] = [
   },
 ];
 
+// Six entries on purpose: they fit one aligned row. Each one jumps to the first
+// section of its group; the following sections are reached by scrolling.
 const JUMP_LINKS = [
   { id: "leitbild", label: "Leitbild" },
-  { id: "spielidee", label: "Spielidee" },
-  { id: "trainingsidee", label: "Trainingsidee" },
+  { id: "spielidee", label: "Spiel & Training" },
   { id: "altersstufen", label: "Altersstufen" },
-  { id: "trainer", label: "Trainer" },
   { id: "werte", label: "Werte" },
   { id: "weg-nach-oben", label: "Weg nach oben" },
-  { id: "maedchen", label: "Mädchenfußball" },
-  { id: "torwart", label: "Torwart" },
   { id: "gemeinschaft", label: "Gemeinschaft" },
-  { id: "organisation", label: "Organisation" },
 ];
 
 const PATH: {
@@ -817,17 +814,17 @@ export default async function JugendkonzeptPage() {
             <LuListTree aria-hidden className="size-4" />
             Auf dieser Seite · Abschnitt anklicken
           </div>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {JUMP_LINKS.map((l) => (
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-nord-navy/30 bg-nord-navy/[0.05] py-1.5 pl-3.5 pr-3 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-navy shadow-sm transition hover:-translate-y-0.5 hover:border-nord-navy hover:bg-nord-navy hover:text-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nord-navy motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  className="group flex items-center justify-between gap-2 rounded-lg border border-nord-navy/30 bg-nord-navy/[0.05] px-3.5 py-2.5 font-mono text-meta font-semibold uppercase tracking-[0.1em] text-nord-navy shadow-sm transition hover:-translate-y-0.5 hover:border-nord-navy hover:bg-nord-navy hover:text-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nord-navy motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   {l.label}
                   <LuArrowDown
                     aria-hidden
-                    className="size-3.5 text-nord-gold-ink transition group-hover:translate-y-0.5 group-hover:text-nord-gold motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+                    className="size-3.5 shrink-0 text-nord-gold-ink transition group-hover:translate-y-0.5 group-hover:text-nord-gold motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
                   />
                 </a>
               </li>
