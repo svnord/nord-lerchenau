@@ -257,11 +257,14 @@ function Section({
   title,
   children,
   aside,
+  wide,
 }: {
   id: string;
   title: string;
   children: ReactNode;
   aside?: ReactNode;
+  /** Let wide content (like the age staircase) use the full page width. */
+  wide?: boolean;
 }) {
   return (
     <section
@@ -279,7 +282,11 @@ function Section({
           <div className="lg:pt-1">{aside}</div>
         </div>
       ) : (
-        <div className="mt-5 max-w-3xl space-y-4 text-body leading-relaxed text-nord-muted">
+        <div
+          className={`mt-5 space-y-4 text-body leading-relaxed text-nord-muted ${
+            wide ? "[&>p]:max-w-3xl" : "max-w-3xl"
+          }`}
+        >
           {children}
         </div>
       )}
@@ -507,7 +514,7 @@ export default async function JugendkonzeptPage() {
           <IdeaGrid items={TRAININGSIDEE} />
         </Section>
 
-        <Section id="altersstufen" title="Von den Bambini bis zur U19">
+        <Section id="altersstufen" title="Von den Bambini bis zur U19" wide>
           <p>
             Die Einteilung folgt der Jugendordnung des{" "}
             <Ext href={BFV_URL}>Bayerischen Fußball-Verbands</Ext>. Maßgeblich
@@ -517,16 +524,16 @@ export default async function JugendkonzeptPage() {
             kleine Felder, Spielnachmittage statt Meisterschaft. So bekommt
             jedes Kind viele Ballkontakte und gleiche Einsatzzeiten.
           </p>
-          <ol className="grid overflow-hidden rounded-card border border-nord-line bg-white lg:grid-cols-6">
+          <ol className="grid overflow-hidden rounded-card border border-nord-line bg-white xl:grid-cols-6">
             {STAGES.map((s, i) => (
               <li
                 key={s.name}
-                className="flex flex-col border-t border-nord-line first:border-t-0 lg:border-l lg:border-t-0 lg:first:border-l-0"
+                className="border-t border-nord-line first:border-t-0 xl:flex xl:flex-col xl:border-l xl:border-t-0 xl:first:border-l-0"
               >
                 {/* Staircase: every step is a little higher than the last. */}
                 <div
                   aria-hidden
-                  className="hidden h-[124px] items-end bg-nord-paper-2/60 lg:flex"
+                  className="hidden h-[124px] items-end bg-nord-paper-2/60 xl:flex"
                 >
                   <div
                     className="w-full bg-gradient-to-t from-nord-navy to-nord-navy-2 px-4 py-3 font-mono text-body font-bold text-nord-gold"
@@ -535,14 +542,14 @@ export default async function JugendkonzeptPage() {
                     {s.age}
                   </div>
                 </div>
-                <div className="p-5">
+                <div className="grid gap-1 px-5 py-4 sm:grid-cols-[200px_90px_1fr] sm:gap-4 xl:block xl:p-5">
                   <div className="font-display text-body font-extrabold text-nord-ink">
                     {s.name}
                   </div>
-                  <div className="mt-0.5 font-mono text-meta font-bold text-nord-gold-ink lg:hidden">
+                  <div className="font-mono text-meta font-bold text-nord-gold-ink sm:pt-1 xl:hidden">
                     {s.age}
                   </div>
-                  <p className="mt-2 text-body leading-relaxed">{s.focus}</p>
+                  <p className="text-body leading-relaxed xl:mt-2">{s.focus}</p>
                 </div>
               </li>
             ))}
