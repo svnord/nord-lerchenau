@@ -310,7 +310,7 @@ const WERTE: ValueGroup[] = [
 // section of its group; the following sections are reached by scrolling.
 const JUMP_LINKS = [
   { id: "leitbild", label: "Leitbild" },
-  { id: "spielidee", label: "Spiel & Training" },
+  { id: "spielidee", label: "Spielidee" },
   { id: "altersstufen", label: "Altersstufen" },
   { id: "werte", label: "Werte" },
   { id: "weg-nach-oben", label: "Weg nach oben" },
@@ -812,7 +812,7 @@ export default async function JugendkonzeptPage() {
         >
           <div className="mb-3 flex items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-gold-ink">
             <LuListTree aria-hidden className="size-4" />
-            Auf dieser Seite · Abschnitt anklicken
+            Auf dieser Seite
           </div>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {JUMP_LINKS.map((l) => (
