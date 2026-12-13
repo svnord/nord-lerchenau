@@ -9,6 +9,7 @@ import {
 } from "react-icons/gi";
 import {
   LuActivity,
+  LuArrowDown,
   LuArrowLeftRight,
   LuAward,
   LuCalendarCheck,
@@ -23,6 +24,7 @@ import {
   LuHouse,
   LuLeaf,
   LuLightbulb,
+  LuListTree,
   LuMapPin,
   LuMegaphone,
   LuMessageCircle,
@@ -801,16 +803,24 @@ export default async function JugendkonzeptPage() {
 
         <nav
           aria-label="Inhalt dieser Seite"
-          className="mb-2 mt-4 rounded-card border border-nord-line bg-white p-3"
+          className="mb-2 mt-4 rounded-card border border-nord-navy/15 bg-white p-4 shadow-sm"
         >
+          <div className="mb-3 flex items-center gap-2 font-mono text-meta font-bold uppercase tracking-[0.16em] text-nord-gold-ink">
+            <LuListTree aria-hidden className="size-4" />
+            Auf dieser Seite · Abschnitt anklicken
+          </div>
           <ul className="flex flex-wrap gap-2">
             {JUMP_LINKS.map((l) => (
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
-                  className="inline-flex items-center rounded-full border border-nord-line bg-white px-3 py-1.5 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-ink transition hover:border-nord-navy hover:bg-nord-navy hover:text-white"
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-nord-navy/30 bg-nord-navy/[0.05] py-1.5 pl-3.5 pr-3 font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-navy shadow-sm transition hover:-translate-y-0.5 hover:border-nord-navy hover:bg-nord-navy hover:text-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nord-navy motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                 >
                   {l.label}
+                  <LuArrowDown
+                    aria-hidden
+                    className="size-3.5 text-nord-gold-ink transition group-hover:translate-y-0.5 group-hover:text-nord-gold motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+                  />
                 </a>
               </li>
             ))}
