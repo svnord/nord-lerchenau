@@ -1,21 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, ReactNode, SVGProps } from "react";
-import { GiSoccerBall, GiSoccerKick, GiWhistle } from "react-icons/gi";
+import {
+  GiGoalKeeper,
+  GiSoccerBall,
+  GiSoccerKick,
+  GiWhistle,
+} from "react-icons/gi";
 import {
   LuActivity,
+  LuArrowLeftRight,
   LuAward,
+  LuCalendarCheck,
+  LuClock,
   LuDumbbell,
   LuFootprints,
   LuGraduationCap,
+  LuHand,
+  LuHandshake,
+  LuHeart,
+  LuHeartHandshake,
+  LuHouse,
+  LuLeaf,
+  LuLightbulb,
+  LuMapPin,
+  LuMegaphone,
+  LuMessageCircle,
+  LuMessagesSquare,
+  LuPartyPopper,
   LuRepeat,
+  LuRocket,
+  LuRoute,
   LuShieldCheck,
   LuShuffle,
+  LuSmile,
   LuSparkles,
   LuSprout,
   LuThumbsUp,
   LuTimer,
   LuTrophy,
+  LuUserPlus,
+  LuUsers,
+  LuUsersRound,
 } from "react-icons/lu";
 
 import { PageHero } from "@/components/PageHero";
@@ -80,22 +106,26 @@ const STAGES: Stage[] = [
   },
 ];
 
-const VALUES = [
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+
+const VALUES: { title: string; text: string; icon: Icon }[] = [
   {
     title: "Spaß",
+    icon: LuSmile,
     text: "Viele Ballkontakte, kleine Gruppen, spielerisches Training. Im Kinderfußball spielt jedes Kind.",
   },
   {
     title: "Fairness",
+    icon: LuHandshake,
     text: "Handschlag vor und nach dem Spiel, Respekt vor Gegnern, Schiedsrichtern und Mitspielern. Unsere Trainer gehen voran.",
   },
   {
     title: "Gemeinschaft",
+    icon: LuUsers,
     text: "Mannschaftsabende, Vereinsfeste und Ältere, die Jüngeren helfen.",
   },
 ];
 
-type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 type Idea = { title: string; text: string; icon: Icon };
 
 // Wie wir in Spielen und Turnieren auftreten.
@@ -166,51 +196,102 @@ const TRAININGSIDEE: Idea[] = [
   },
 ];
 
+type ValuePoint = { icon: Icon; text: string };
+
 type ValueGroup = {
   title: string;
   lead: string;
-  points: string[];
+  points: ValuePoint[];
   header: string;
+  icon: Icon;
 };
 
 const WERTE: ValueGroup[] = [
   {
     title: "Spieler",
     header: "bg-nord-navy text-white",
+    icon: GiSoccerBall,
     lead: "Unsere Spieler zeigen, dass Fußball Spaß macht. Sie …",
     points: [
-      "sind fair und respektvoll gegenüber Mitspielern, Gegnern, Trainern und Schiedsrichtern.",
-      "begrüßen und verabschieden sich mit Handschlag und sagen Bitte und Danke.",
-      "sind pünktlich und zuverlässig und melden sich ab, wenn sie nicht kommen können.",
-      "gehen sorgsam mit eigenem und fremdem Eigentum und mit unserer Anlage um.",
-      "helfen sich gegenseitig, die Älteren unterstützen die Jüngeren.",
-      "geben ihr Bestes und sehen Fehler und Niederlagen als Chance zu lernen.",
+      {
+        icon: LuHandshake,
+        text: "sind fair und respektvoll gegenüber Mitspielern, Gegnern, Trainern und Schiedsrichtern.",
+      },
+      {
+        icon: LuHand,
+        text: "begrüßen und verabschieden sich mit Handschlag und sagen Bitte und Danke.",
+      },
+      {
+        icon: LuClock,
+        text: "sind pünktlich und zuverlässig und melden sich ab, wenn sie nicht kommen können.",
+      },
+      {
+        icon: LuHouse,
+        text: "gehen sorgsam mit eigenem und fremdem Eigentum und mit unserer Anlage um.",
+      },
+      {
+        icon: LuUsers,
+        text: "helfen sich gegenseitig, die Älteren unterstützen die Jüngeren.",
+      },
+      {
+        icon: LuRocket,
+        text: "geben ihr Bestes und sehen Fehler und Niederlagen als Chance zu lernen.",
+      },
     ],
   },
   {
     title: "Trainer",
     header: "bg-nord-gold text-nord-navy",
+    icon: GiWhistle,
     lead: "Unsere Trainer leben die Werte des Vereins vor. Sie …",
     points: [
-      "gehen mit Handschlag und klarer Sprache voran, ohne Schimpfwörter.",
-      "bleiben auch in Stresssituationen ruhig.",
-      "stellen die Entwicklung der Kinder vor das Ergebnis.",
-      "geben Tipps statt Kritik und loben den Einsatz.",
-      "sind pünktlich und verlässlich.",
-      "suchen das Gespräch mit Kindern und Eltern, bevor aus einem Missverständnis ein Problem wird.",
+      {
+        icon: LuMessageCircle,
+        text: "gehen mit Handschlag und klarer Sprache voran, ohne Schimpfwörter.",
+      },
+      { icon: LuLeaf, text: "bleiben auch in Stresssituationen ruhig." },
+      {
+        icon: LuSprout,
+        text: "stellen die Entwicklung der Kinder vor das Ergebnis.",
+      },
+      {
+        icon: LuLightbulb,
+        text: "geben Tipps statt Kritik und loben den Einsatz.",
+      },
+      { icon: LuClock, text: "sind pünktlich und verlässlich." },
+      {
+        icon: LuMessagesSquare,
+        text: "suchen das Gespräch mit Kindern und Eltern, bevor aus einem Missverständnis ein Problem wird.",
+      },
     ],
   },
   {
     title: "Eltern",
     header: "bg-nord-sky text-nord-navy",
+    icon: LuUsersRound,
     lead: "Eltern sind Vorbilder für ihre Kinder. Sie …",
     points: [
-      "feuern alle Kinder an und loben den Einsatz, auch nach einer Niederlage.",
-      "halten Abstand zum Spielfeld und geben keine Anweisungen vom Rand.",
-      "bleiben respektvoll gegenüber Schiedsrichtern, Gegnern und anderen Kindern.",
-      "bringen ihr Kind pünktlich und melden es ab, wenn es nicht kommen kann.",
-      "wenden sich bei Fragen zur Aufstellung oder Spielzeit zuerst an den Trainer, danach an die Jugendleitung, zuletzt an den Vorstand.",
-      "helfen mit, wo sie können.",
+      {
+        icon: LuMegaphone,
+        text: "feuern alle Kinder an und loben den Einsatz, auch nach einer Niederlage.",
+      },
+      {
+        icon: LuArrowLeftRight,
+        text: "halten Abstand zum Spielfeld und geben keine Anweisungen vom Rand.",
+      },
+      {
+        icon: GiWhistle,
+        text: "bleiben respektvoll gegenüber Schiedsrichtern, Gegnern und anderen Kindern.",
+      },
+      {
+        icon: LuClock,
+        text: "bringen ihr Kind pünktlich und melden es ab, wenn es nicht kommen kann.",
+      },
+      {
+        icon: LuRoute,
+        text: "wenden sich bei Fragen zur Aufstellung oder Spielzeit zuerst an den Trainer, danach an die Jugendleitung, zuletzt an den Vorstand.",
+      },
+      { icon: LuHeartHandshake, text: "helfen mit, wo sie können." },
     ],
   },
 ];
@@ -229,24 +310,33 @@ const JUMP_LINKS = [
   { id: "organisation", label: "Organisation" },
 ];
 
-const PATH = [
+const PATH: {
+  title: string;
+  meta: string;
+  text: string;
+  icon: Icon;
+}[] = [
   {
     title: "Grundlagen",
+    icon: LuSprout,
     meta: "Bambini bis E-Jugend",
     text: "Spaß am Spiel, gleiche Chancen für alle, kein frühes Aussortieren.",
   },
   {
     title: "Aufbau",
+    icon: LuFootprints,
     meta: "D- und C-Jugend",
     text: "Neben dem Breitensport zählen Leistung und Entwicklung stärker. Zusatzangebote für Talente, zum Beispiel Torwarttraining und Athletiktraining.",
   },
   {
     title: "Leistung",
+    icon: LuTrophy,
     meta: "B- und A-Jugend",
     text: "Sichtungstrainings, Videoanalyse und der neue Campus.",
   },
   {
     title: "Herren",
+    icon: LuShieldCheck,
     meta: "Landesliga und darunter",
     text: "Probetraining bei den Herren und Einsatz in der Reserve, dann der Sprung in die 1. Mannschaft.",
   },
@@ -321,13 +411,18 @@ function Section({
   );
 }
 
-function Bullets({ items }: { items: ReactNode[] }) {
+function Bullets({ items }: { items: { icon: Icon; content: ReactNode }[] }) {
   return (
-    <ul className="space-y-2.5">
+    <ul className="space-y-3">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-3">
-          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-nord-gold" />
-          <span>{item}</span>
+          <span
+            aria-hidden
+            className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-nord-navy text-nord-gold"
+          >
+            <item.icon className="size-4" />
+          </span>
+          <span className="pt-1">{item.content}</span>
         </li>
       ))}
     </ul>
@@ -448,6 +543,99 @@ function PitchDiagram() {
   );
 }
 
+/**
+ * Training drill seen from above: four players pass the ball around a square
+ * of cones. Small groups, many touches.
+ */
+function DrillDiagram() {
+  const cones = [
+    { x: 120, y: 80 },
+    { x: 280, y: 80 },
+    { x: 280, y: 200 },
+    { x: 120, y: 200 },
+  ];
+  const players = [
+    { x: 96, y: 56 },
+    { x: 304, y: 56 },
+    { x: 304, y: 224 },
+    { x: 96, y: 224 },
+  ];
+  return (
+    <figure className="overflow-hidden rounded-card border border-nord-line bg-white">
+      <svg
+        viewBox="0 0 400 280"
+        role="img"
+        aria-label="Trainingsübung von oben: Vier Spieler passen sich den Ball um ein Viereck aus Hütchen zu"
+        className="block w-full"
+      >
+        <defs>
+          <marker
+            id="drill-arrow"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto"
+          >
+            <path d="M0 0 L10 5 L0 10 z" fill="#c8a96a" />
+          </marker>
+        </defs>
+        <rect width="400" height="280" fill="#2f7d4a" />
+        <rect
+          x="20"
+          y="20"
+          width="360"
+          height="240"
+          fill="none"
+          stroke="#fff"
+          strokeOpacity="0.6"
+          strokeWidth="2"
+          strokeDasharray="6 6"
+        />
+        <rect
+          x="120"
+          y="80"
+          width="160"
+          height="120"
+          fill="#fff"
+          fillOpacity="0.08"
+        />
+        <g stroke="#c8a96a" strokeWidth="3" fill="none" strokeLinecap="round">
+          <path d="M114 56 L284 56" markerEnd="url(#drill-arrow)" />
+          <path d="M304 74 L304 204" markerEnd="url(#drill-arrow)" />
+          <path d="M286 224 L116 224" markerEnd="url(#drill-arrow)" />
+          <path d="M96 206 L96 76" markerEnd="url(#drill-arrow)" />
+        </g>
+        {cones.map((c) => (
+          <polygon
+            key={`${c.x}-${c.y}`}
+            points={`${c.x - 9},${c.y + 8} ${c.x + 9},${c.y + 8} ${c.x},${c.y - 10}`}
+            fill="#e8833a"
+            stroke="#fff"
+            strokeWidth="1.5"
+          />
+        ))}
+        {players.map((pl) => (
+          <circle
+            key={`${pl.x}-${pl.y}`}
+            cx={pl.x}
+            cy={pl.y}
+            r="11"
+            fill="#14306e"
+            stroke="#fff"
+            strokeWidth="2.5"
+          />
+        ))}
+        <circle cx="200" cy="56" r="6" fill="#fff" stroke="#0b1b3f" />
+      </svg>
+      <figcaption className="px-4 py-2.5 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
+        Kleine Gruppen, viele Ballkontakte
+      </figcaption>
+    </figure>
+  );
+}
+
 const TRAINER_FACTS: { icon: Icon; title: string; text: string }[] = [
   {
     icon: LuAward,
@@ -476,10 +664,50 @@ const TRAINER_FACTS: { icon: Icon; title: string; text: string }[] = [
   },
 ];
 
-function TrainerFacts() {
+const TORWART_FACTS: { icon: Icon; title: string; text: string }[] = [
+  {
+    icon: LuCalendarCheck,
+    title: "Einmal pro Woche",
+    text: "Feste Torwarteinheit, parallel zum Mannschaftstraining.",
+  },
+  {
+    icon: LuUsers,
+    title: "Ab der F-Jugend",
+    text: "Für Torhüterinnen und Torhüter aller Jugendmannschaften.",
+  },
+  {
+    icon: GiGoalKeeper,
+    title: "Erfahrene Torhüter",
+    text: "Aus dem Herrenbereich leiten das Training.",
+  },
+];
+
+const GIRLS_STEPS: { icon: Icon; title: string; text: string }[] = [
+  {
+    icon: LuUsers,
+    title: "Jüngere Jahrgänge",
+    text: "Mädchen und Jungen spielen gemeinsam.",
+  },
+  {
+    icon: LuHeart,
+    title: "Ab der E-Jugend",
+    text: "Eigenes E-Juniorinnen-Team, in dem wir gezielt fördern.",
+  },
+  {
+    icon: LuShuffle,
+    title: "Bis zur B-Jugend",
+    text: "Gemischter Spielbetrieb ist laut BFV möglich.",
+  },
+];
+
+function IconList({
+  items,
+}: {
+  items: { icon: Icon; title: string; text: string }[];
+}) {
   return (
     <ul className="overflow-hidden rounded-card border border-nord-line bg-white">
-      {TRAINER_FACTS.map((f) => (
+      {items.map((f) => (
         <li
           key={f.title}
           className="flex items-start gap-4 border-t border-nord-line px-4 py-3.5 first:border-t-0"
@@ -602,6 +830,12 @@ export default async function JugendkonzeptPage() {
           <dl className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line md:grid-cols-3">
             {VALUES.map((v) => (
               <div key={v.title} className="bg-white p-5">
+                <span
+                  aria-hidden
+                  className="mb-3 grid size-11 place-items-center rounded-full bg-nord-navy text-nord-gold"
+                >
+                  <v.icon className="size-5" />
+                </span>
                 <dt className="font-display text-heading font-black text-nord-ink">
                   {v.title}
                 </dt>
@@ -625,7 +859,11 @@ export default async function JugendkonzeptPage() {
           <IdeaGrid items={SPIELIDEE} />
         </Section>
 
-        <Section id="trainingsidee" title="Unsere Trainingsidee">
+        <Section
+          id="trainingsidee"
+          title="Unsere Trainingsidee"
+          aside={<DrillDiagram />}
+        >
           <p>
             Die Trainingsidee beschreibt, wie wir ausbilden. Das Training soll
             Spaß machen und die Kinder Schritt für Schritt besser machen. Was in
@@ -683,7 +921,11 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section id="trainer" title="Unsere Trainer" aside={<TrainerFacts />}>
+        <Section
+          id="trainer"
+          title="Unsere Trainer"
+          aside={<IconList items={TRAINER_FACTS} />}
+        >
           <p>
             Unsere Trainerinnen und Trainer haben eine Lizenz (C oder höher) und
             bilden sich weiter. Alle Lizenzen stehen auf der Seite{" "}
@@ -709,20 +951,26 @@ export default async function JugendkonzeptPage() {
             {WERTE.map((g) => (
               <div key={g.title} className="bg-white">
                 <h3
-                  className={`px-5 py-4 font-display text-heading font-black ${g.header}`}
+                  className={`flex items-center justify-between px-5 py-4 font-display text-heading font-black ${g.header}`}
                 >
                   {g.title}
+                  <g.icon aria-hidden className="size-8 opacity-80" />
                 </h3>
                 <div className="p-5">
                   <p className="text-body font-semibold text-nord-ink">
                     {g.lead}
                   </p>
-                  <ul className="mt-3 space-y-2.5">
+                  <ul className="mt-3 space-y-3">
                     {g.points.map((point) => (
-                      <li key={point} className="flex items-start gap-3">
-                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-nord-gold" />
+                      <li key={point.text} className="flex items-start gap-3">
+                        <span
+                          aria-hidden
+                          className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-nord-navy/[0.07] text-nord-navy"
+                        >
+                          <point.icon className="size-4" />
+                        </span>
                         <span className="text-body leading-relaxed">
-                          {point}
+                          {point.text}
                         </span>
                       </li>
                     ))}
@@ -745,17 +993,34 @@ export default async function JugendkonzeptPage() {
           </p>
           <ol className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line md:grid-cols-4">
             {PATH.map((step, i) => (
-              <li key={step.title} className="bg-white p-5">
-                <div className="font-display text-body font-black text-nord-gold-ink">
-                  Stufe {i + 1}
+              <li key={step.title} className="bg-white">
+                {/* Progress bar: every level is a bit further up the ladder. */}
+                <div aria-hidden className="h-1.5 bg-nord-paper-2">
+                  <div
+                    className="h-full bg-nord-gold"
+                    style={{ width: `${(i + 1) * 25}%` }}
+                  />
                 </div>
-                <div className="mt-1 font-display text-body font-black text-nord-ink">
-                  {step.title}
+                <div className="p-5">
+                  <div className="flex items-center justify-between">
+                    <div className="font-display text-body font-black text-nord-gold-ink">
+                      Stufe {i + 1}
+                    </div>
+                    <span
+                      aria-hidden
+                      className="grid size-9 place-items-center rounded-full bg-nord-navy text-nord-gold"
+                    >
+                      <step.icon className="size-4" />
+                    </span>
+                  </div>
+                  <div className="mt-1 font-display text-body font-black text-nord-ink">
+                    {step.title}
+                  </div>
+                  <div className="mt-0.5 text-meta font-semibold text-nord-muted">
+                    {step.meta}
+                  </div>
+                  <p className="mt-2 text-body leading-relaxed">{step.text}</p>
                 </div>
-                <div className="mt-0.5 text-meta font-semibold text-nord-muted">
-                  {step.meta}
-                </div>
-                <p className="mt-2 text-body leading-relaxed">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -787,7 +1052,11 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section id="maedchen" title="Mädchenfußball">
+        <Section
+          id="maedchen"
+          title="Mädchenfußball"
+          aside={<IconList items={GIRLS_STEPS} />}
+        >
           <p>
             Mädchen spielen bei uns selbstverständlich Fußball. In den jüngeren
             Jahrgängen spielen Mädchen und Jungen gemeinsam. Schon in der
@@ -803,7 +1072,11 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section id="torwart" title="Torwarttraining">
+        <Section
+          id="torwart"
+          title="Torwarttraining"
+          aside={<IconList items={TORWART_FACTS} />}
+        >
           <p>
             Torhüter brauchen eigenes Training. Im Kinderfußball darf jedes Kind
             ins Tor, der Torwart wechselt regelmäßig. So entdecken wir Talente.
@@ -825,32 +1098,47 @@ export default async function JugendkonzeptPage() {
           </p>
           <Bullets
             items={[
-              <>
-                <strong className="font-semibold text-nord-ink">
-                  Kommunikation:
-                </strong>{" "}
-                Wir kommunizieren strukturiert, zum Beispiel über
-                WhatsApp-Gruppen und Communities oder den Vereinsplaner. Die
-                Termine planen wir mit Spond, der BFV Teams App oder dem
-                Vereinsplaner, damit alle immer Bescheid wissen. Langfristig
-                wollen wir den Vereinsplaner als zentrale Stelle für
-                Informationen, Termine und Absprachen aufbauen.
-              </>,
-              <>
-                <strong className="font-semibold text-nord-ink">
-                  Eltern sind dabei:
-                </strong>{" "}
-                Sie helfen bei der Organisation des Trainings, bei Spieltagen
-                und beim Verkauf von Essen und Getränken. Jede Hilfe zählt, von
-                einer Stunde bis zum Fahrdienst.
-              </>,
-              <>
-                <strong className="font-semibold text-nord-ink">
-                  Gemeinsam erleben:
-                </strong>{" "}
-                Teamevents wie der Bodensee Cup oder gemeinsame Teamabende
-                machen aus einer Mannschaft ein Team und aus Eltern Freunde.
-              </>,
+              {
+                icon: LuMessageCircle,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Kommunikation:
+                    </strong>{" "}
+                    Wir kommunizieren strukturiert, zum Beispiel über
+                    WhatsApp-Gruppen und Communities oder den Vereinsplaner. Die
+                    Termine planen wir mit Spond, der BFV Teams App oder dem
+                    Vereinsplaner, damit alle immer Bescheid wissen. Langfristig
+                    wollen wir den Vereinsplaner als zentrale Stelle für
+                    Informationen, Termine und Absprachen aufbauen.
+                  </>
+                ),
+              },
+              {
+                icon: LuHeartHandshake,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Eltern sind dabei:
+                    </strong>{" "}
+                    Sie helfen bei der Organisation des Trainings, bei
+                    Spieltagen und beim Verkauf von Essen und Getränken. Jede
+                    Hilfe zählt, von einer Stunde bis zum Fahrdienst.
+                  </>
+                ),
+              },
+              {
+                icon: LuPartyPopper,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Gemeinsam erleben:
+                    </strong>{" "}
+                    Teamevents wie der Bodensee Cup oder gemeinsame Teamabende
+                    machen aus einer Mannschaft ein Team und aus Eltern Freunde.
+                  </>
+                ),
+              },
             ]}
           />
           <p>
@@ -871,23 +1159,44 @@ export default async function JugendkonzeptPage() {
         <Section id="organisation" title="Organisation und Kontakt">
           <Bullets
             items={[
-              <>
-                Sportlicher Leiter und Jugendleitung stehen auf der Seite{" "}
-                <Int href="/verein/vorstand">Vorstand</Int>.
-              </>,
-              <>
-                Training: Bezirkssportanlage Ebereschenstraße 17 und Halle der
-                Grundschule Waldmeisterstraße 38.
-              </>,
-              <>
-                Anmelden: <Int href="/kontakt">Probetraining anfragen</Int>,{" "}
-                <Int href="/mitgliedschaft">Mitglied werden</Int>,{" "}
-                <Int href="/verein/spielerpass">Spielerpass beantragen</Int>.
-              </>,
-              <>
-                Sicherheit der Kinder:{" "}
-                <Int href="/verein/jugendschutz">unser Schutzkonzept</Int>.
-              </>,
+              {
+                icon: LuUsers,
+                content: (
+                  <>
+                    Sportlicher Leiter und Jugendleitung stehen auf der Seite{" "}
+                    <Int href="/verein/vorstand">Vorstand</Int>.
+                  </>
+                ),
+              },
+              {
+                icon: LuMapPin,
+                content: (
+                  <>
+                    Training: Bezirkssportanlage Ebereschenstraße 17 und Halle
+                    der Grundschule Waldmeisterstraße 38.
+                  </>
+                ),
+              },
+              {
+                icon: LuUserPlus,
+                content: (
+                  <>
+                    Anmelden: <Int href="/kontakt">Probetraining anfragen</Int>,{" "}
+                    <Int href="/mitgliedschaft">Mitglied werden</Int>,{" "}
+                    <Int href="/verein/spielerpass">Spielerpass beantragen</Int>
+                    .
+                  </>
+                ),
+              },
+              {
+                icon: LuShieldCheck,
+                content: (
+                  <>
+                    Sicherheit der Kinder:{" "}
+                    <Int href="/verein/jugendschutz">unser Schutzkonzept</Int>.
+                  </>
+                ),
+              },
             ]}
           />
         </Section>
