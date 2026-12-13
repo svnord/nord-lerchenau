@@ -3,8 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { PageHero } from "@/components/PageHero";
-import { cachedQuery, collectionTag } from "@/lib/cms";
+import { cachedQuery, collectionTag, globalTag } from "@/lib/cms";
 import { getPayloadClient } from "@/lib/payload";
+import { usableMediaSrc } from "@/lib/publicUploads";
+import type { Media } from "@/payload-types";
 
 export const metadata = {
   title: "Jugendkonzept · Verein",
@@ -137,11 +139,17 @@ const TRAININGSIDEE: Idea[] = [
   },
 ];
 
-type ValueGroup = { title: string; lead: string; points: string[] };
+type ValueGroup = {
+  title: string;
+  lead: string;
+  points: string[];
+  header: string;
+};
 
 const WERTE: ValueGroup[] = [
   {
     title: "Spieler",
+    header: "bg-nord-navy text-white",
     lead: "Unsere Spieler zeigen, dass Fußball Spaß macht. Sie …",
     points: [
       "sind fair und respektvoll gegenüber Mitspielern, Gegnern, Trainern und Schiedsrichtern.",
@@ -154,6 +162,7 @@ const WERTE: ValueGroup[] = [
   },
   {
     title: "Trainer",
+    header: "bg-nord-gold text-nord-navy",
     lead: "Unsere Trainer leben die Werte des Vereins vor. Sie …",
     points: [
       "gehen mit Handschlag und klarer Sprache voran, ohne Schimpfwörter.",
@@ -166,6 +175,7 @@ const WERTE: ValueGroup[] = [
   },
   {
     title: "Eltern",
+    header: "bg-nord-sky text-nord-navy",
     lead: "Eltern sind Vorbilder für ihre Kinder. Sie …",
     points: [
       "feuern alle Kinder an und loben den Einsatz, auch nach einer Niederlage.",
@@ -246,10 +256,12 @@ function Section({
   id,
   title,
   children,
+  aside,
 }: {
   id: string;
   title: string;
   children: ReactNode;
+  aside?: ReactNode;
 }) {
   return (
     <section
@@ -259,9 +271,18 @@ function Section({
       <h2 className="font-display text-heading font-black leading-tight tracking-tight text-nord-ink">
         {title}
       </h2>
-      <div className="mt-5 max-w-3xl space-y-4 text-body leading-relaxed text-nord-muted">
-        {children}
-      </div>
+      {aside ? (
+        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
+          <div className="space-y-4 text-body leading-relaxed text-nord-muted">
+            {children}
+          </div>
+          <div className="lg:pt-1">{aside}</div>
+        </div>
+      ) : (
+        <div className="mt-5 max-w-3xl space-y-4 text-body leading-relaxed text-nord-muted">
+          {children}
+        </div>
+      )}
     </section>
   );
 }
@@ -281,16 +302,54 @@ function Bullets({ items }: { items: ReactNode[] }) {
 
 function IdeaGrid({ items }: { items: Idea[] }) {
   return (
-    <ul className="grid gap-x-8 md:grid-cols-2">
-      {items.map((item) => (
-        <li key={item.title} className="border-t border-nord-line py-4">
-          <div className="font-display text-body font-extrabold text-nord-ink">
-            {item.title}
+    <ol className="grid gap-x-8 md:grid-cols-2">
+      {items.map((item, i) => (
+        <li
+          key={item.title}
+          className="flex gap-4 border-t border-nord-line py-4"
+        >
+          <span
+            aria-hidden
+            className="font-mono text-heading font-bold leading-none text-nord-gold"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div>
+            <div className="font-display text-body font-extrabold text-nord-ink">
+              {item.title}
+            </div>
+            <p className="mt-1 text-body leading-relaxed">{item.text}</p>
           </div>
-          <p className="mt-1 text-body leading-relaxed">{item.text}</p>
         </li>
       ))}
-    </ul>
+    </ol>
+  );
+}
+
+function Photo({
+  src,
+  alt,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+}) {
+  return (
+    <figure className="overflow-hidden rounded-card border border-nord-line bg-white">
+      <div className="relative aspect-[4/3]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover"
+        />
+      </div>
+      <figcaption className="px-4 py-2.5 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
+        {caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -312,6 +371,23 @@ export default async function JugendkonzeptPage() {
   const jugendCount = teams.docs.filter(
     (t) => t.category && JUGEND_CATEGORIES.has(t.category),
   ).length;
+
+  // Same photos and CMS field as the U9 block on /fussball/junioren, with the
+  // bundled files as fallback, so no photo is used that is not already public.
+  const siteImages = await cachedQuery(
+    ["global", "site-images"],
+    [globalTag("site-images")],
+    async () => {
+      const payload = await getPayloadClient();
+      return payload.findGlobal({ slug: "site-images", depth: 1 });
+    },
+  );
+  const loewenSrc =
+    usableMediaSrc(siteImages.u8?.loewen as Media | number | null) ??
+    "/sport/u8/loewen.jpg";
+  const tigerSrc =
+    usableMediaSrc(siteImages.u8?.tiger as Media | number | null) ??
+    "/sport/u8/tiger.jpg";
 
   return (
     <>
@@ -342,6 +418,24 @@ export default async function JugendkonzeptPage() {
             />
           </div>
         </div>
+
+        <dl className="mt-6 grid grid-cols-2 gap-x-8 border-y border-nord-line md:grid-cols-4">
+          {[
+            { title: String(jugendCount), text: "Jugendmannschaften" },
+            { title: "Bambini bis U19", text: "für Jungen und Mädchen" },
+            { title: "2× pro Woche", text: "reguläres Training" },
+            { title: "Seit 1947", text: "Fußball beim SV Nord" },
+          ].map((f) => (
+            <div key={f.title} className="py-4">
+              <dt className="font-display text-heading font-black text-nord-ink">
+                {f.title}
+              </dt>
+              <dd className="mt-1 text-body leading-relaxed text-nord-muted">
+                {f.text}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <nav
           aria-label="Inhalt dieser Seite"
@@ -383,7 +477,17 @@ export default async function JugendkonzeptPage() {
           </dl>
         </Section>
 
-        <Section id="spielidee" title="Unsere Spielidee">
+        <Section
+          id="spielidee"
+          title="Unsere Spielidee"
+          aside={
+            <Photo
+              src={loewenSrc}
+              alt="Die U9-Löwen des SV Nord mit ihren Trainern vor dem Vereinsbanner"
+              caption="U9 Löwen · F-Junioren"
+            />
+          }
+        >
           <p>
             Die Spielidee beschreibt, wie wir in Spielen und Turnieren
             auftreten. Sie gilt für alle Mannschaften, von den Bambini bis zur
@@ -413,22 +517,36 @@ export default async function JugendkonzeptPage() {
             kleine Felder, Spielnachmittage statt Meisterschaft. So bekommt
             jedes Kind viele Ballkontakte und gleiche Einsatzzeiten.
           </p>
-          <div className="overflow-hidden rounded-card border border-nord-line bg-white">
-            {STAGES.map((s) => (
-              <div
+          <ol className="grid overflow-hidden rounded-card border border-nord-line bg-white lg:grid-cols-6">
+            {STAGES.map((s, i) => (
+              <li
                 key={s.name}
-                className="grid gap-1 border-t border-nord-line px-5 py-4 first:border-t-0 sm:grid-cols-[210px_100px_1fr] sm:gap-4"
+                className="flex flex-col border-t border-nord-line first:border-t-0 lg:border-l lg:border-t-0 lg:first:border-l-0"
               >
-                <div className="font-display text-body font-extrabold text-nord-ink">
-                  {s.name}
+                {/* Staircase: every step is a little higher than the last. */}
+                <div
+                  aria-hidden
+                  className="hidden h-[124px] items-end bg-nord-paper-2/60 lg:flex"
+                >
+                  <div
+                    className="w-full bg-gradient-to-t from-nord-navy to-nord-navy-2 px-4 py-3 font-mono text-body font-bold text-nord-gold"
+                    style={{ height: 36 + i * 17 }}
+                  >
+                    {s.age}
+                  </div>
                 </div>
-                <div className="font-mono text-meta font-bold text-nord-gold-ink sm:pt-1">
-                  {s.age}
+                <div className="p-5">
+                  <div className="font-display text-body font-extrabold text-nord-ink">
+                    {s.name}
+                  </div>
+                  <div className="mt-0.5 font-mono text-meta font-bold text-nord-gold-ink lg:hidden">
+                    {s.age}
+                  </div>
+                  <p className="mt-2 text-body leading-relaxed">{s.focus}</p>
                 </div>
-                <div className="text-body">{s.focus}</div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
           <p>
             <strong className="font-semibold text-nord-ink">Training:</strong>{" "}
             Das reguläre Training findet zweimal pro Woche statt. Im Winter kann
@@ -437,7 +555,17 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section id="trainer" title="Unsere Trainer">
+        <Section
+          id="trainer"
+          title="Unsere Trainer"
+          aside={
+            <Photo
+              src={tigerSrc}
+              alt="Vier Trainer und die U9-Tiger des SV Nord vor dem Vereinsbanner"
+              caption="Trainerteam mit den U9 Tigern"
+            />
+          }
+        >
           <p>
             Unsere Trainerinnen und Trainer haben eine Lizenz (C oder höher) und
             bilden sich weiter. Alle Lizenzen stehen auf der Seite{" "}
@@ -461,21 +589,27 @@ export default async function JugendkonzeptPage() {
           </p>
           <div className="grid gap-px overflow-hidden rounded-card border border-nord-line bg-nord-line lg:grid-cols-3">
             {WERTE.map((g) => (
-              <div key={g.title} className="bg-white p-5">
-                <h3 className="font-display text-heading font-black text-nord-ink">
+              <div key={g.title} className="bg-white">
+                <h3
+                  className={`px-5 py-4 font-display text-heading font-black ${g.header}`}
+                >
                   {g.title}
                 </h3>
-                <p className="mt-2 text-body font-semibold text-nord-ink">
-                  {g.lead}
-                </p>
-                <ul className="mt-3 space-y-2.5">
-                  {g.points.map((point) => (
-                    <li key={point} className="flex items-start gap-3">
-                      <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-nord-gold" />
-                      <span className="text-body leading-relaxed">{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-5">
+                  <p className="text-body font-semibold text-nord-ink">
+                    {g.lead}
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {g.points.map((point) => (
+                      <li key={point} className="flex items-start gap-3">
+                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-nord-gold" />
+                        <span className="text-body leading-relaxed">
+                          {point}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
