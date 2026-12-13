@@ -1,12 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
+import { GiSoccerBall, GiSoccerKick, GiWhistle } from "react-icons/gi";
+import {
+  LuActivity,
+  LuAward,
+  LuDumbbell,
+  LuFootprints,
+  LuGraduationCap,
+  LuRepeat,
+  LuShieldCheck,
+  LuShuffle,
+  LuSparkles,
+  LuSprout,
+  LuThumbsUp,
+  LuTimer,
+  LuTrophy,
+} from "react-icons/lu";
 
 import { PageHero } from "@/components/PageHero";
-import { cachedQuery, collectionTag, globalTag } from "@/lib/cms";
+import { cachedQuery, collectionTag } from "@/lib/cms";
 import { getPayloadClient } from "@/lib/payload";
-import { usableMediaSrc } from "@/lib/publicUploads";
-import type { Media } from "@/payload-types";
 
 export const metadata = {
   title: "Jugendkonzept · Verein",
@@ -81,32 +95,39 @@ const VALUES = [
   },
 ];
 
-type Idea = { title: string; text: string };
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+type Idea = { title: string; text: string; icon: Icon };
 
 // Wie wir in Spielen und Turnieren auftreten.
 const SPIELIDEE: Idea[] = [
   {
     title: "Gewinnen wollen, verlieren können",
+    icon: LuTrophy,
     text: "Wir wollen jedes Spiel gewinnen. Ausbildung und Entwicklung haben aber Vorrang vor dem Ergebnis. Eine Niederlage ist kein Drama, sondern zeigt, woran wir als Nächstes arbeiten.",
   },
   {
     title: "Faire Einsatzzeiten",
+    icon: LuTimer,
     text: "Wer zuverlässig trainiert, spielt. Im Kinderfußball bekommt jedes Kind gleich viel Spielzeit, und wir wechseln so, dass alle drankommen.",
   },
   {
     title: "Wechselnde Positionen",
+    icon: LuShuffle,
     text: "Welche Position zu einem Kind passt, zeigt sich oft erst spät. In den jüngeren Jahrgängen probieren die Kinder deshalb verschiedene Positionen aus, auch im Tor.",
   },
   {
     title: "Mut zum Ausprobieren",
+    icon: LuSparkles,
     text: "Was im Training geübt wurde, soll im Spiel vorkommen, auch ein Dribbling oder ein Trick. Fehler gehören dazu. Die Trainer helfen mit Tipps statt mit Kritik.",
   },
   {
     title: "Zeit zum Wachsen",
+    icon: LuSprout,
     text: "Kinder entwickeln sich unterschiedlich schnell. Wer körperlich später dran ist, bekommt Geduld und Spielzeit und wird nicht früh aussortiert.",
   },
   {
     title: "Einsatz am Ball",
+    icon: GiSoccerBall,
     text: "Wir wollen den Ball haben und kämpfen darum, wenn wir ihn verloren haben. Einsatz und Laufbereitschaft kann jedes Kind zeigen, egal wie spielstark es ist.",
   },
 ];
@@ -115,26 +136,32 @@ const SPIELIDEE: Idea[] = [
 const TRAININGSIDEE: Idea[] = [
   {
     title: "Technik als Grundlage",
+    icon: LuFootprints,
     text: "Dribbling, Ballannahme, Passen und Schuss stehen in jedem Alter im Mittelpunkt, mit beiden Füßen. Wer den Ball sicher beherrscht, spielt ruhiger und mutiger.",
   },
   {
     title: "Viele Ballkontakte",
+    icon: GiSoccerKick,
     text: "Kleine Gruppen und genug Bälle, damit jedes Kind in jeder Einheit oft am Ball ist.",
   },
   {
     title: "In Bewegung bleiben",
+    icon: LuActivity,
     text: "Wir bauen Übungen so auf, dass niemand lange in der Schlange steht. Wartezeit ist verlorene Trainingszeit.",
   },
   {
     title: "Wiederholen",
+    icon: LuRepeat,
     text: "Was oft geübt wird, sitzt im Spiel. Wir wiederholen die Grundtechniken regelmäßig und machen sie nach und nach schwerer.",
   },
   {
     title: "Loben und verbessern",
+    icon: LuThumbsUp,
     text: "Wir loben Einsatz und Fortschritte und geben konkrete Tipps. Fehler sind ein normaler Teil des Lernens.",
   },
   {
     title: "Altersgerecht und vielseitig",
+    icon: LuDumbbell,
     text: "Mit dem Alter kommen Athletik, Taktik und Spielverständnis dazu. Unsere Athletiktrainerin unterstützt die Mannschaften und berät die Trainer.",
   },
 ];
@@ -309,17 +336,17 @@ function Bullets({ items }: { items: ReactNode[] }) {
 
 function IdeaGrid({ items }: { items: Idea[] }) {
   return (
-    <ol className="grid gap-x-8 md:grid-cols-2">
-      {items.map((item, i) => (
+    <ul className="grid gap-x-8 md:grid-cols-2">
+      {items.map((item) => (
         <li
           key={item.title}
           className="flex gap-4 border-t border-nord-line py-4"
         >
           <span
             aria-hidden
-            className="font-mono text-heading font-bold leading-none text-nord-gold"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-nord-navy text-nord-gold"
           >
-            {String(i + 1).padStart(2, "0")}
+            <item.icon className="size-5" />
           </span>
           <div>
             <div className="font-display text-body font-extrabold text-nord-ink">
@@ -329,34 +356,151 @@ function IdeaGrid({ items }: { items: Idea[] }) {
           </div>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }
 
-function Photo({
-  src,
-  alt,
-  caption,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-}) {
+/**
+ * Half-time board: a pitch seen from above. The two arrows show two players
+ * swapping positions, the idea behind "Wechselnde Positionen".
+ */
+function PitchDiagram() {
+  const stripes = [0, 1, 2, 3, 4, 5];
+  const players = [
+    { x: 34, y: 140 },
+    { x: 112, y: 78 },
+    { x: 112, y: 202 },
+    { x: 200, y: 140 },
+    { x: 288, y: 78 },
+    { x: 288, y: 202 },
+  ];
   return (
     <figure className="overflow-hidden rounded-card border border-nord-line bg-white">
-      <div className="relative aspect-[4/3]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover"
-        />
-      </div>
+      <svg
+        viewBox="0 0 400 280"
+        role="img"
+        aria-label="Spielfeld von oben: Zwei Spieler tauschen ihre Positionen"
+        className="block w-full"
+      >
+        <defs>
+          <marker
+            id="pitch-arrow"
+            viewBox="0 0 10 10"
+            refX="8"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto-start-reverse"
+          >
+            <path d="M0 0 L10 5 L0 10 z" fill="#c8a96a" />
+          </marker>
+        </defs>
+        <rect width="400" height="280" fill="#2f7d4a" />
+        {stripes.map((i) => (
+          <rect
+            key={i}
+            x={10 + i * 63.33}
+            y="10"
+            width="63.33"
+            height="260"
+            fill={i % 2 === 0 ? "#2f7d4a" : "#2a7344"}
+          />
+        ))}
+        <g fill="none" stroke="#fff" strokeWidth="2" strokeOpacity="0.9">
+          <rect x="10" y="10" width="380" height="260" />
+          <line x1="200" y1="10" x2="200" y2="270" />
+          <circle cx="200" cy="140" r="34" />
+          <rect x="10" y="80" width="62" height="120" />
+          <rect x="10" y="114" width="24" height="52" />
+          <rect x="328" y="80" width="62" height="120" />
+          <rect x="366" y="114" width="24" height="52" />
+        </g>
+        <circle cx="200" cy="140" r="2.5" fill="#fff" />
+        <g stroke="#c8a96a" strokeWidth="3" fill="none" strokeLinecap="round">
+          <path
+            d="M122 90 C165 118 165 162 122 190"
+            markerEnd="url(#pitch-arrow)"
+            markerStart="url(#pitch-arrow)"
+          />
+          <path
+            d="M278 90 C235 118 235 162 278 190"
+            markerEnd="url(#pitch-arrow)"
+            markerStart="url(#pitch-arrow)"
+          />
+        </g>
+        {players.map((pl) => (
+          <circle
+            key={`${pl.x}-${pl.y}`}
+            cx={pl.x}
+            cy={pl.y}
+            r="11"
+            fill="#14306e"
+            stroke="#fff"
+            strokeWidth="2.5"
+          />
+        ))}
+        <circle cx="338" cy="140" r="6" fill="#fff" stroke="#0b1b3f" />
+      </svg>
       <figcaption className="px-4 py-2.5 font-mono text-meta uppercase tracking-[0.14em] text-nord-muted">
-        {caption}
+        Positionen wechseln, jedes Kind spielt
       </figcaption>
     </figure>
+  );
+}
+
+const TRAINER_FACTS: { icon: Icon; title: string; text: string }[] = [
+  {
+    icon: LuAward,
+    title: "Lizenz C oder höher",
+    text: "Alle Trainer haben eine Lizenz und bilden sich weiter.",
+  },
+  {
+    icon: LuGraduationCap,
+    title: "Ausbildung im Verein",
+    text: "Dezentrale C-Trainer-Ausbildung des BFV bei uns vor Ort.",
+  },
+  {
+    icon: LuShieldCheck,
+    title: "Erweitertes Führungszeugnis",
+    text: "Dazu die Selbstverpflichtung des Vereins.",
+  },
+  {
+    icon: LuDumbbell,
+    title: "Athletiktrainerin",
+    text: "Unterstützt die Mannschaften und berät die Trainer.",
+  },
+  {
+    icon: GiWhistle,
+    title: "Torwarttraining",
+    text: "Einmal pro Woche ab der F-Jugend.",
+  },
+];
+
+function TrainerFacts() {
+  return (
+    <ul className="overflow-hidden rounded-card border border-nord-line bg-white">
+      {TRAINER_FACTS.map((f) => (
+        <li
+          key={f.title}
+          className="flex items-start gap-4 border-t border-nord-line px-4 py-3.5 first:border-t-0"
+        >
+          <span
+            aria-hidden
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-nord-navy text-nord-gold"
+          >
+            <f.icon className="size-5" />
+          </span>
+          <div>
+            <div className="font-display text-body font-extrabold text-nord-ink">
+              {f.title}
+            </div>
+            <p className="mt-0.5 text-body leading-snug text-nord-muted">
+              {f.text}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -378,23 +522,6 @@ export default async function JugendkonzeptPage() {
   const jugendCount = teams.docs.filter(
     (t) => t.category && JUGEND_CATEGORIES.has(t.category),
   ).length;
-
-  // Same photos and CMS field as the U9 block on /fussball/junioren, with the
-  // bundled files as fallback, so no photo is used that is not already public.
-  const siteImages = await cachedQuery(
-    ["global", "site-images"],
-    [globalTag("site-images")],
-    async () => {
-      const payload = await getPayloadClient();
-      return payload.findGlobal({ slug: "site-images", depth: 1 });
-    },
-  );
-  const loewenSrc =
-    usableMediaSrc(siteImages.u8?.loewen as Media | number | null) ??
-    "/sport/u8/loewen.jpg";
-  const tigerSrc =
-    usableMediaSrc(siteImages.u8?.tiger as Media | number | null) ??
-    "/sport/u8/tiger.jpg";
 
   return (
     <>
@@ -487,13 +614,7 @@ export default async function JugendkonzeptPage() {
         <Section
           id="spielidee"
           title="Unsere Spielidee"
-          aside={
-            <Photo
-              src={loewenSrc}
-              alt="Die U9-Löwen des SV Nord mit ihren Trainern vor dem Vereinsbanner"
-              caption="U9 Löwen · F-Junioren"
-            />
-          }
+          aside={<PitchDiagram />}
         >
           <p>
             Die Spielidee beschreibt, wie wir in Spielen und Turnieren
@@ -562,17 +683,7 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section
-          id="trainer"
-          title="Unsere Trainer"
-          aside={
-            <Photo
-              src={tigerSrc}
-              alt="Vier Trainer und die U9-Tiger des SV Nord vor dem Vereinsbanner"
-              caption="Trainerteam mit den U9 Tigern"
-            />
-          }
-        >
+        <Section id="trainer" title="Unsere Trainer" aside={<TrainerFacts />}>
           <p>
             Unsere Trainerinnen und Trainer haben eine Lizenz (C oder höher) und
             bilden sich weiter. Alle Lizenzen stehen auf der Seite{" "}
