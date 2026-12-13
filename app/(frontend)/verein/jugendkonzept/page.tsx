@@ -941,7 +941,11 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section id="werte" title="Unsere Werte: Spieler, Trainer und Eltern">
+        <Section
+          id="werte"
+          title="Unsere Werte: Spieler, Trainer und Eltern"
+          wide
+        >
           <p>
             Fußball funktioniert, wenn sich alle an dieselben Regeln halten.
             Diese Punkte gelten für alle, die beim SV Nord dabei sind. Und für
@@ -985,7 +989,7 @@ export default async function JugendkonzeptPage() {
           </p>
         </Section>
 
-        <Section id="weg-nach-oben" title="Der Weg nach oben">
+        <Section id="weg-nach-oben" title="Der Weg nach oben" wide>
           <p>
             Wer Talent und Ehrgeiz hat, soll bei uns weiterkommen. Unsere 1.
             Mannschaft spielt in der Landesliga. Der Weg dorthin führt über die
