@@ -689,23 +689,103 @@ const TORWART_FACTS: { icon: Icon; title: string; text: string }[] = [
   },
 ];
 
-const GIRLS_STEPS: { icon: Icon; title: string; text: string }[] = [
+const GIRLS_PATH: {
+  age: string;
+  title: string;
+  text: string;
+  href?: string;
+}[] = [
   {
-    icon: LuUsers,
-    title: "Jüngere Jahrgänge",
-    text: "Mädchen und Jungen spielen gemeinsam.",
+    age: "Jüngere Jahrgänge",
+    title: "Gemeinsam am Ball",
+    text: "Mädchen und Jungen spielen zusammen.",
   },
   {
-    icon: LuHeart,
-    title: "Ab der E-Jugend",
-    text: "Eigenes E-Juniorinnen-Team, in dem wir gezielt fördern.",
+    age: "E-Jugend · U11",
+    title: "E-Juniorinnen",
+    text: "Eigenes Team, gezielte Förderung.",
+    href: "/fussball/e-juniorinnen-u11",
   },
   {
-    icon: LuShuffle,
-    title: "Bis zur B-Jugend",
-    text: "Gemischter Spielbetrieb ist laut BFV möglich.",
+    age: "D-Jugend · U13",
+    title: "D-Juniorinnen",
+    text: "Kreisklasse Nord.",
+    href: "/fussball/d-juniorinnen",
+  },
+  {
+    age: "C-Jugend · U15",
+    title: "C-Juniorinnen",
+    text: "Kreisklasse Nord.",
+    href: "/fussball/c-juniorinnen",
+  },
+  {
+    age: "B-Jugend · U17",
+    title: "B-Juniorinnen",
+    text: "Kreisklasse Nord.",
+    href: "/fussball/b-juniorinnen",
   },
 ];
+
+/** The girls' path through the club, from mixed teams to the B-Juniorinnen. */
+function GirlsPathDiagram() {
+  return (
+    <figure className="overflow-hidden rounded-card border border-nord-line bg-white">
+      <figcaption className="border-b border-nord-line px-5 py-3 font-mono text-meta font-bold uppercase tracking-[0.14em] text-nord-gold-ink">
+        Der Weg der Juniorinnen
+      </figcaption>
+      <ol className="relative px-5 py-5">
+        {/* Vertical line connecting the stations. */}
+        <span
+          aria-hidden
+          className="absolute bottom-9 left-[2.4rem] top-9 w-0.5 bg-nord-gold/60"
+        />
+        {GIRLS_PATH.map((step, i) => {
+          const body = (
+            <>
+              <span
+                aria-hidden
+                className="relative z-10 grid size-9 shrink-0 place-items-center rounded-full bg-nord-navy font-display text-meta font-black text-nord-gold ring-4 ring-white"
+              >
+                {i === 0 ? <LuUsers className="size-4" /> : i}
+              </span>
+              <span className="block">
+                <span className="block font-mono text-meta font-semibold uppercase tracking-[0.12em] text-nord-muted">
+                  {step.age}
+                </span>
+                <span className="block font-display text-body font-black text-nord-ink">
+                  {step.title}
+                </span>
+                <span className="block text-meta text-nord-muted">
+                  {step.text}
+                </span>
+              </span>
+            </>
+          );
+          return (
+            <li key={step.age} className="py-2">
+              {step.href ? (
+                <Link
+                  href={step.href}
+                  className="-mx-2 flex items-start gap-3 rounded-lg px-2 py-1 transition hover:bg-nord-paper"
+                >
+                  {body}
+                </Link>
+              ) : (
+                <div className="-mx-2 flex items-start gap-3 px-2 py-1">
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <div className="flex items-start gap-3 border-t border-nord-line bg-nord-gold/15 px-5 py-3 text-meta font-semibold text-nord-navy">
+        <LuShuffle aria-hidden className="mt-0.5 size-4 shrink-0" />
+        Gemischter Spielbetrieb ist laut BFV bis zur B-Jugend möglich.
+      </div>
+    </figure>
+  );
+}
 
 function IconList({
   items,
@@ -1091,20 +1171,84 @@ export default async function JugendkonzeptPage() {
         <Section
           id="maedchen"
           title="Mädchenfußball"
-          aside={<IconList items={GIRLS_STEPS} />}
+          aside={<GirlsPathDiagram />}
         >
           <p>
-            Mädchen spielen bei uns selbstverständlich Fußball. In den jüngeren
-            Jahrgängen spielen Mädchen und Jungen gemeinsam. Schon in der
-            E-Jugend gibt es Mädchen, die lieber unter sich spielen. Für sie
-            haben wir ein eigenes E-Juniorinnen-Team, in dem wir sie gezielt
-            fördern. Der BFV lässt gemischten Spielbetrieb bis zur B-Jugend zu.
-            Jede Spielerin kann deshalb mit ihren Eltern entscheiden, wo sie
-            sich wohlfühlt.
+            Mädchen spielen bei uns selbstverständlich Fußball. Jede Spielerin
+            soll den Rahmen finden, in dem sie sich wohlfühlt und besser wird.
+            Das kann eine gemischte Mannschaft sein oder ein reines Mädchenteam.
           </p>
+          <Bullets
+            items={[
+              {
+                icon: LuUsers,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Gemeinsam starten:
+                    </strong>{" "}
+                    In den jüngeren Jahrgängen spielen Mädchen und Jungen
+                    gemeinsam.
+                  </>
+                ),
+              },
+              {
+                icon: LuHeart,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Unter sich spielen:
+                    </strong>{" "}
+                    Schon in der E-Jugend gibt es Mädchen, die lieber unter sich
+                    spielen. Für sie haben wir ein eigenes E-Juniorinnen-Team,
+                    in dem wir sie gezielt fördern.
+                  </>
+                ),
+              },
+              {
+                icon: LuShuffle,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Freie Wahl:
+                    </strong>{" "}
+                    Der BFV lässt gemischten Spielbetrieb bis zur B-Jugend zu.
+                    Jede Spielerin kann deshalb mit ihren Eltern entscheiden, wo
+                    sie sich wohlfühlt.
+                  </>
+                ),
+              },
+              {
+                icon: LuTrophy,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Eigener Spielbetrieb:
+                    </strong>{" "}
+                    Die D-, C- und B-Juniorinnen spielen in der Kreisklasse
+                    Nord, die E-Juniorinnen in einer eigenen Gruppe.
+                  </>
+                ),
+              },
+              {
+                icon: LuCalendarCheck,
+                content: (
+                  <>
+                    <strong className="font-semibold text-nord-ink">
+                      Regelmäßig trainieren:
+                    </strong>{" "}
+                    Alle vier Juniorinnenteams trainieren dienstags und
+                    donnerstags.
+                  </>
+                ),
+              },
+            ]}
+          />
           <p>
-            Unsere <Int href="/fussball/juniorinnen">Juniorinnenteams</Int> und
-            das Probetraining finden Sie auf der Website.
+            Alle <Int href="/fussball/juniorinnen">Juniorinnenteams</Int> mit
+            Trainern und Trainingszeiten stehen auf der Website. Zum
+            Ausprobieren können Sie ein{" "}
+            <Int href="/kontakt">Probetraining anfragen</Int>.
           </p>
         </Section>
 
