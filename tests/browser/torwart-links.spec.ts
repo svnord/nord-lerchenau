@@ -16,10 +16,9 @@ async function expectTorwartPage(page: Page) {
 for (const source of ["/fussball", "/verein/jugendkonzept"]) {
   test(`Torwarttraining is reachable from ${source}`, async ({ page }) => {
     await page.goto(source);
-    await page
-      .locator("main")
-      .getByRole("link", { name: /torwart/i })
-      .click();
+    // The page may also have an in-page jump link called "Torwart" (#torwart),
+    // so match the link to the goalkeeper page by its target.
+    await page.locator(`main a[href="${torwart}"]`).first().click();
     await expectTorwartPage(page);
   });
 }
