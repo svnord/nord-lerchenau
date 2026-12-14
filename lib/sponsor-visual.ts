@@ -6,7 +6,11 @@
 export type SponsorTone = "light" | "dark";
 
 /** Sponsoren, deren Logo (weitgehend) weiß gezeichnet ist. */
-const DARK_TONE_SPONSORS = new Set(["a+b pertler", "get flashed media gmbh"]);
+const DARK_TONE_SPONSORS = new Set([
+  "a+b pertler",
+  "get flashed media gmbh",
+  "kijini gmbh",
+]);
 
 export function sponsorTone(name: string): SponsorTone {
   return DARK_TONE_SPONSORS.has(name.trim().toLowerCase()) ? "dark" : "light";
