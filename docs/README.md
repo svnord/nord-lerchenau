@@ -12,6 +12,7 @@ Developer documentation is in English. Documents written for or with the club
 
 ## Operations
 
+- [DIENSTE.md](DIENSTE.md): all external services and accounts (hosting, database, mail, domains), what fails without each, open ownership and renewal items (German, for the club)
 - [../video/README.md](../video/README.md): how to re-record and publish the admin tutorial video (German), plus the Remotion template notes
 - [../video/tools/README.md](../video/tools/README.md): the vendored narrate, assemble and finish pipeline used by the tutorial video
 - [../video/TEMPLATE.md](../video/TEMPLATE.md): contract of the Remotion launch-asset template the `video/` folder was created from
